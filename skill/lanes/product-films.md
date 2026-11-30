@@ -45,6 +45,18 @@ capabilities as pills stacking under one phrase.
 
 **Story shapes that work:**
 - The question answered by the number: open on the problem as a question, close on the number.
+- **The question, then everything it read** (2026-11-30, dnyxstudios' Macro ad, read frame by frame at 0.5 s; Jacob: "I like
+  the beginning... ask a question and then show all the sources and things we are looking at to give them that answer").
+  Structure, in 28 s: one typed line in a dark chat box, a real question, a cursor presses send (0 to 2.5 s). The screen
+  explodes into every window the answer drew from, pixels breaking apart into a full desktop of apps (3 to 5.5 s). The
+  hand-off to the product is an icon on a warm cream ground (6 to 7.5 s), then the name. Then two or three short real tasks,
+  each typed at large size with its inputs as tinted chips (the person, the file, the tool) before the real result fills
+  in. Close on three words, then the mark. The hook is the question plus the burst of sources: the viewer sees the work
+  before the answer. For CampusAI the sources are real: the student's classes, the events board, jobs, the planner, so
+  the question is a real student one ("what should I do this week to get an internship?") and every window is a real
+  capture. Never invent sources the product does not read. Story gate: the answer must resolve the SAME question typed in
+  frame one. Not built yet as a CampusAI film (Nov 30 pass); next step is a 9:16 cut from `Content/campusai/footage` plus
+  fresh demo captures.
 - Problem, silence, turn: the frustration, a hard cut to a beat of black, then the product solves
   the exact thing shown. The silence is a cut, never a fade.
 - The UI pulled apart into single cards, every press showing where its result lands.
