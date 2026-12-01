@@ -72,6 +72,16 @@ capabilities as pills stacking under one phrase.
   it (push to the number as it fills, ride down to the card that lifts, push into the one action and tap it), a hard cut
   to black, two short lines that track in (kit `TrackIn`, the second shrinking away), then the mark alone and the
   wordmark after it. Proof `ProofDeskSeries-9x16` (src/trials/proof-desk-series.tsx).
+  **Desk grid world** (2026-12-01, XZE Creative's desk reel; Jacob: "I love this look"; the sent reel was gone from
+  Instagram, the room read from XZE's sibling desk reel): inside the same room, a 3D world on the screen, a grid floor in
+  the brand colour flying toward camera, the real tool marks (ELMS-Canvas, Testudo, TerpLink, PlanetTerp) orbiting above
+  it and folding into the mark. Proof `ProofDeskGrid-9x16` (src/trials/muse-1201-proofs.tsx).
+  **Desk spec ad** (2026-12-01, Riccardo Bosso's AI Amazon spec ad, all 22.4 s at 0.5 s): a real filmed desk with a dusk
+  window, locked for the whole reel; inside the monitor ONE object chain carries the journey (the logo's arrow draws on,
+  becomes the phone search, the order buttons, a route line drawn across a dark 3D city map, a box rising out of the
+  route), then two short lines with an accent underline, then the logo. One accent colour only on black and white; a
+  five-line voiceover, one line per beat. Ours: the same chain in red on real captures (the question, the real answer
+  card, the walk on the campus map with kit `CampusWalk`, the plan), `ScreenStage` with a real plate, `TrackIn` lines.
 - **Keynote on a monitor** (2026-11-24, bemx.studio's RunInfra launch film, read frame by frame): the launch deck plays on
   a monitor in a dark room for the whole film, the camera drifting slowly, no voice. White slides, small quiet type built a
   word at a time, ONE phrase per slide in a red `HandleHighlight` box, numbers the only big type, real captures framed by
@@ -79,6 +89,21 @@ capabilities as pills stacking under one phrase.
   pointer presses a real control) before the logo. Room from `ScreenStage`. Worked example `PostKeynoteMonitor-9x16` stays local.
   Round 2 (Jacob, Nov 24: "It's clearly a screenshot... I like showing the data flowing"): never a flat screenshot on a slide.
   Each product piece is a real card cut out of the demo and played arriving with `LivePart` (frame lands, rows fill in, numbers count).
+  **Keynote beats for a phone** (2026-12-01, XZE Creative's Gemini film; Jacob: "great inspo and direction for mobile
+  launch vid"; the sent reel was gone from Instagram, so this is from Muse's read plus XZE's sibling reel in the same
+  room): one locked wide shot of the room, the film on the big screen, an Apple-keynote run of short beats ("Meet X",
+  "X can do it all", the phone in hand, then single words) into the name. Direction for the mobile coming-soon tease lives
+  in `films/mobile-coming-soon/brief.md` (outside this repo). Proof `ProofKeynotePocket-9x16`.
+- **Black and white beats** (2026-12-01, Venkk / AfterMagics' Cloudfit B2B teaser, a 2x2 grid of four shots, all 9.3 s at
+  0.25 s; Jacob: "These all look great"): the ground flips black and white every beat; on black, small white line icons
+  burst out from one short line into a drifting constellation; on white, real photo and UI cards float in as a loose
+  cluster, drift, and re-grid; a pill-shaped photo strip slides as a filmstrip; a person stands with UI cards popping in
+  beside them. Nothing holds still, a new composition about every 0.5 s. Proof `ProofConstellation-9x16` (the black beat
+  into the white beat).
+- **Page flight** (2026-12-01, Yassine's Plume spec trailer, all 10.4 s at 0.25 s; Jacob: "Love how this looks"): the
+  product's page laid down as one long floor tilted about 60 deg, the camera flying down it section by section (about
+  0.5 s a section, a quick move then a short dwell), each section's own headline standing up out of the floor as the
+  camera reaches it, a giant wordmark at the end, then a fast rewind up to the hero. Proof `ProofPageFlight-9x16`.
 - **Storyboard vs final** (2026-11-24, bemx.studio's "Storyboard vs. Final" reel for Linear; Jacob: "follow this for
   campusai"): use it when a film is worth showing as craft, the rough plan running above the finished cut so one post sells
   the process and the result. Kit part `StoryboardVsFinal` wraps any film (boards are your own `Rough*` sketches, one per
