@@ -55,8 +55,12 @@ capabilities as pills stacking under one phrase.
   before the answer. For CampusAI the sources are real: the student's classes, the events board, jobs, the planner, so
   the question is a real student one ("what should I do this week to get an internship?") and every window is a real
   capture. Never invent sources the product does not read. Story gate: the answer must resolve the SAME question typed in
-  frame one. Not built yet as a CampusAI film (Nov 30 pass); next step is a 9:16 cut from `Content/campusai/footage` plus
-  fresh demo captures.
+  frame one. **Built 2026-12-01 as `PostWhatItRead-9x16`** (src/whatitread/, own entry file; Muse sends from Calbby, Olaf
+  Klimasz, Skromatic and MCvisuals). What it adds to the shape: the sources are the product's OWN thinking steps (the chat
+  says what it is checking; record it once with `"live": true` to learn them, then author a true answer), each step is a real
+  page piece the question box turns into (MorphChain: squash to a line, open as the next thing, never a cut), and the
+  question stays on screen until the answer so the story never loses its problem. If the live answer and the page
+  disagree (the demo chat named different days than the Events page on Dec 1), the film follows the page.
 - Problem, silence, turn: the frustration, a hard cut to a beat of black, then the product solves
   the exact thing shown. The silence is a cut, never a fade.
 - The UI pulled apart into single cards, every press showing where its result lands.

@@ -220,6 +220,10 @@ Studio site so every later film can use it. This is how the kit grows from real 
   so only clone a voice whose owner said yes. It goes through the adoption gate and one test read
   on Jacob's Mac before any film uses it.
 - Licensed sound only: `Content/video-studio/shots/audio/` (Mixkit, commercial, no credit needed).
+- A stack per move, not one sound (12/01, from MCvisuals' Granola timeline, Jacob: "I love this"): every visible move gets
+  two or three layered sounds placed by each file's LOUDEST point (a swell peaking on the hit, the tap, a little air
+  after), three to five sounding at once at busy moments. `SoundStack` in the kit does the placing from a cue list;
+  `SoundTimeline` draws it as lanes when the sound design should be seen.
 - Music is never one shared bed (11/18, Jacob: every Muse pass film had "the same exact audio"). Named styles and kit
   effects pick one of the measured tracks per film (`src/system/sound/bed.ts`): from the composition id by default, or
   name it with `track` on `Bed` when the film's mood calls for one. It starts on the track's drop and is level-matched.

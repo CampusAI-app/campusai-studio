@@ -262,3 +262,14 @@ export { MeshWorld, FrostCard } from "./FrostDepth";
 // black whose words arrive spread wide and pull together, key words in red, the line re-centring as it grows and shrinking
 // away before the logo. Proof: src/trials/proof-desk-series.tsx (ProofDeskSeries-9x16, own entry file).
 export { TrackIn } from "./TrackIn";
+// Dec 1 Muse pass (four sends read frame by frame; our own builds). MorphChain: Calbby's reel, every UI piece squashing to
+// a line and opening as the next, no cuts. LaunchType: Skromatic's Lumen type (the hot word cooling to ink, the word stack,
+// the bracket that opens). Settle: MCvisuals' Opal, one card at a time on a long ease-out with the glow blooming after it
+// lands. SoundStack: MCvisuals' Granola sound timeline, a stack of sounds per move placed by each file's peak, and the
+// lanes drawn under a playhead. Worked example: PostWhatItRead-9x16 and two proofs (src/whatitread/, own entry file).
+export { MorphChain, morphGeometry, MORPH } from "./MorphChain";
+export type { MorphStop } from "./MorphChain";
+export { CoolWord, BracketLine, WordStack, LAUNCH_TYPE_FONT } from "./LaunchType";
+export { Settle, SettleCount, SETTLE, SETTLE_EASE } from "./Settle";
+export { SoundStack, SoundTimeline, soundClips, SOUND_RECIPES, SFX_PEAKS } from "./SoundStack";
+export type { SoundCue, SoundLayer } from "./SoundStack";
