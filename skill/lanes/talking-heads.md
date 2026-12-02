@@ -188,3 +188,29 @@ their words from the clip's `captions.json`, and take `clip`, the cutout `person
   behind the body and its lower band in front, while a two-part title lands with the big word behind the head.
 Tested on the CampusAI street interview IMG_5696 (`public/post-leftonread/`, git-ignored; the cutout holds both people,
 so every matte shows two silhouettes). Test entries are private: `src/private/person-effects/shaan-a.tsx`, `shaan-b.tsx`.
+
+## Formats from the feed (people on camera, measured frame by frame)
+Formats Jacob sent through Muse, with the timing measured off the frames, so a shoot can copy the shape and write our
+own story into it.
+- **The reporter (2026-12-02, Illinois Student Government's town hall promo, instagram.com/reel/DgY7fmrhTXW, 15.3 s,
+  953 likes on a 2,620-follower account; Jacob: "good inspo").** One costumed host (fedora, tweed, a tiny handheld mic)
+  asks one question, three people answer in one shouted breath each, then the host turns it into the reason to act.
+  Measured: frame 0 is the host wide with the school's name in big red serif over him (0.1 to 0.5 s), a punch-in to his
+  close-up by 0.6 s; the question as white phrase captions 0.8 to 2.9 s; a whip pan (about 3 frames of blur) into each
+  answer at 2.9, 4.5 and 6.0 s; each answer lasts 1.3 to 1.4 s, the shouted word in capitals in the caption ("BRIGHT",
+  "RENT", "HIGH"); back on the host at 7.5 s, a flyer pushed into the lens at 8.2 to 8.6 s; the ask 9.0 to 11.2 s; the
+  date, time and room as a red block over him 11.3 to 13.1 s; a last whip and a fist to the lens on "events first!" at
+  15.0 s. Wide fisheye phone lens throughout, the mic always in frame, dusk light on brick. Why it works: the costume
+  is the joke and the hook at once, every answer is a complaint the viewer already has, the cuts never rest longer than
+  1.4 s, and the pivot answers the complaints instead of changing the subject. For CampusAI the pivot is the product
+  answering the complaints on screen, so the complaints must be ones CampusAI really answers. First shoot sheet:
+  `~/Desktop/Desk/CampusAI reporter reel shoot sheet.pdf`.
+- **"You're missing these" (2026-12-02, @collegewithavery_, instagram.com/reel/DfqUZOzOH3d, 38.8 s, 572 likes and 322
+  comments on a 321-follower account; Jacob: "we should do one of those videos but be about using Campus AI").** A
+  talking head lists three programs with real pay and deadlines. Measured: a white strip with the three logos and
+  "freshmen & sophomores" pinned at the top for all 38.8 s; one caption phrase at a time just above chest height; a new
+  inset card in the same spot under it about every 1.6 s (24 in all: memes, then each program's own card with the pay
+  on a yellow highlight, then the deadline); ends on "comment PROGRAM and I'll send them". Why it works: the callout
+  names the viewer in the first line, every card is specific (a name, an hourly rate, a date), and the deadline gives a
+  reason to act today. Our version swaps the comment bait for the real chat answering the same question
+  (`films/post-programs-you-miss`). Check every program on its own page first: the reel's P&G role was already filled.
