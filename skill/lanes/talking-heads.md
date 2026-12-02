@@ -212,5 +212,9 @@ own story into it.
   inset card in the same spot under it about every 1.6 s (24 in all: memes, then each program's own card with the pay
   on a yellow highlight, then the deadline); ends on "comment PROGRAM and I'll send them". Why it works: the callout
   names the viewer in the first line, every card is specific (a name, an hourly rate, a date), and the deadline gives a
-  reason to act today. Our version swaps the comment bait for the real chat answering the same question
-  (`films/post-programs-you-miss`). Check every program on its own page first: the reel's P&G role was already filled.
+  reason to act today. Our version swaps the comment bait for the real chat answering the same question. Check every
+  program on its own page first: the reel's P&G role was already filled. **Only with a real student on camera
+  (2026-12-02, Jacob: "It was more of an actual student doing that... What you did there does not look good").** The
+  no-person motion cut with designed cards was rejected. She films on her own phone's front camera, asks CampusAI on
+  her own account, and the insets are her real screenshots of each program page and her real screen recording. Shoot
+  sheet: `~/Desktop/Desk/CampusAI programs you are missing talking head shoot sheet.pdf`.
