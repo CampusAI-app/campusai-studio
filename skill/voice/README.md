@@ -39,11 +39,15 @@ Rejected by Jacob on 2026-11-24 after hearing them on a real reel: `CampusAI stu
 Knox `cgLpYGyXZhkyalKZ0xeZ` (too deep, does not sound like a frat bro), and the workspace's `Fratboy_Campusai` (not frat
 enough). The plan of two girls and two guys is on hold until replacements are picked.
 
-**When a voiced reel has type on screen, the voice says exactly the type, and the type lands as it is said.**
+**When a voiced reel has type on screen, the voice follows the type closely but does not have to read it word for
+word, and it lands as the type does** (Jacob, 2026-12-03: "It doesn't have to be exactly that, but it should kind of be
+it"). It may also speak over the product where there is no type, saying what the product is doing. Never have it
+list a menu's options as if they were all there is (Jacob: not "Text, Cards and Compare", since the view switch has
+more options than those).
 - The voice starts at the hook and introduces the piece with the hook's own words, not only the end (round 2 note).
 - One generation per line (not a whole script in one call), each opened with a light delivery cue that fits the
   speaker (`[casually]`, `[curious]`, `[warmly]`, `[confident]`) and breath written in as ellipses or `[short pause]`.
-  The words stay exactly the screen's; cues and ellipses are not spoken. Read `creative_get_model_guide` for
+  Cues and ellipses are not spoken. Read `creative_get_model_guide` for
   `eleven_v4` first. This is the method from the Love Island voice tests, which Jacob said did not sound AI (Nov 24).
 - Transcribe each take with ElevenLabs Scribe (`mcp__elevenlabs__creative_transcribe_audio` on the take pinned with
   `creative_add_flow_asset_node`) and time each word on screen to its spoken start, two frames early. Measure where the

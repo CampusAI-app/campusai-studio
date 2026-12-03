@@ -22,12 +22,12 @@
  * page's own auto-scroll is measured frame by frame (events-<theme>/scroll.json) and taken out, so the page holds
  * still and only the camera moves. The big chat box is a rebuild of the current product box; it types the words the
  * recording sends.
- *   (round 8: rendered --muted, Jacob posts it with a trending song on Instagram; the sound beats stay in the source)
- *   npx remotion render src/trials/proof-screen-copy-entry.tsx ProofScreenCopy-16x9 out/proof-screen-copy.mp4 --muted
+ *   (round 9: the voiceover is the only sound; the bed and sound beats sit behind SOUND, off)
+ *   npx remotion render src/trials/proof-screen-copy-entry.tsx ProofScreenCopy-16x9 out/proof-screen-copy.mp4
  *   npx remotion render src/trials/proof-screen-copy-entry.tsx ProofScreenCopyLight-16x9 out/proof-screen-copy-light.mp4
  */
 import React from "react";
-import { AbsoluteFill, Img, random, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Img, random, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 import { Spark3D, SparkLockup } from "../kit/effects/DeskFlow";
 import { TrackIn } from "../kit/effects/TrackIn";
@@ -41,7 +41,7 @@ import scrollLight from "../../public/screen-copy/events-light/scroll.json";
 
 export type Theme = "dark" | "light";
 export const PSC_FPS = 30;
-export const PSC_FRAMES = 919;
+export const PSC_FRAMES = 808; // round 9: 919 less the hover's 111 frames
 const W = 1920;
 const H = 1080;
 const RED = "217, 32, 46"; // the product's red (the send gradient runs 217,32,46 to 182,27,40)
@@ -78,20 +78,34 @@ const T = {
   send1: 136,
   cutA: 142,
   secs: 148,
-  // round 7: the jobs answer arrives as Text; the pointer rests on a role and its card grows out of the name; then real
-  // taps in the answer's own view switch, Cards then Compare (jobs side by side), then the follow-up
-  hover: 329, // the pointer reaches the first role named
-  tapCards: 443,
-  tapC: 509, // Compare
-  tap: 587, // "How do I get in front of Evercore?" (each tap is the recording's real click)
-  pushB: [790, 814] as const, // only once the follow-up answer has finished and sat a beat
-  logo: 835,
-  type: 847,
-  home: 869,
+  // round 7: the jobs answer arrives as Text; then real taps in the answer's own view switch, Cards then Compare (jobs
+  // side by side), then the follow-up. Round 9 (Jacob: "we don't need to show the hover... we're showing everything
+  // else"): the hover on a role and its growing card are cut, so every beat after it is 111 frames earlier.
+  tapCards: 332,
+  tapC: 398, // Compare
+  tap: 476, // "How do I get in front of Evercore?" (each tap is the recording's real click)
+  pushB: [679, 703] as const, // only once the follow-up answer has finished and sat a beat
+  logo: 724,
+  type: 736,
+  home: 758,
   // round 8 (Jacob: it should say "switch between text, compare, cards"): a line over the top while the views switch
-  sw: 425,
-  swOut: 556,
+  sw: 314,
+  swOut: 445,
 };
+/** Round 9 voiceover (Jacob: "add in a voiceover from ElevenLabs"): Victor, Casual and Friendly (ArXfhUVzPRAarfbwzkDv),
+ *  eleven_v4, one line per generation, take b of each (ElevenLabs flow 2FW3cIDONOKhyB2fHcAj), levelled to -16 LUFS.
+ *  The voice follows the type loosely (Jacob: "it doesn't have to be exactly that, but it should kind of be it") and
+ *  never lists the view switch's options. The music bed and the sound beats are off: he posts it under a trending song. */
+const VO: { at: number; file: string; line: string }[] = [
+  { at: 2, file: "vo1", line: "See what's happening this week..." },
+  { at: 55, file: "vo2", line: "and what's actually worth your time." },
+  { at: 146, file: "vo3", line: "In seconds." },
+  { at: 186, file: "vo4", line: "It reads your profile, checks the new roles, and ranks the ones that fit you." },
+  { at: 312, file: "vo5", line: "Then see it however you want." },
+  { at: 470, file: "vo6", line: "Ask how to get in front of Evercore... and it writes your talking points from what it already knows about you." },
+  { at: 733, file: "vo7", line: "Campus AI." },
+];
+const SOUND = false; // the bed and the sound beats, kept in the source
 const LAG = 0.08; // the cut lands this long after the real send
 
 /* the real recording */
@@ -119,10 +133,9 @@ const pick = <V,>(list: { t: number; v: V }[], t: number, dflt: V) => {
  *  page sits still at every cut, so nothing jumps). [film frame it starts, recording time it starts at]. */
 const segments = (m: Record<string, number>): [number, number][] => [
   [T.cutA, m.send1 + LAG], // the question, the thinking, the answer streaming in as Text
-  [314, m.hover - 0.5], // the hover on a role, its card, and off again
-  [425, m.cards - 0.6], // the tap on Cards
-  [497, m.compare - 0.4], // the tap on Compare, and Compare held
-  [557, m.send2 - 1.0], // down to the follow-up, its tap, its answer
+  [314, m.cards - 0.6], // the tap on Cards (round 9: the recording's hover, between the answer and this, is skipped)
+  [386, m.compare - 0.4], // the tap on Compare, and Compare held
+  [446, m.send2 - 1.0], // down to the follow-up, its tap, its answer
 ];
 const recTime = (rec: Rec, theme: Theme, f: number) => {
   const seg = segments(rec.marks);
@@ -143,18 +156,15 @@ const KEYS: Key[] = [
   // the thinking and the answer come in under it
   { t: T.cutA, cx: 831, cy: 310, s: 1.75 },
   { t: 278, cx: 831, cy: 370, s: 1.75 }, // the whole answer as Text, names underlined, the question still above it
-  { t: 314, cx: 831, cy: 372, s: 1.75 },
-  { t: 345, cx: 720, cy: 304, s: 2.15 }, // in on the role as its card grows out of the name
-  { t: 392, cx: 720, cy: 308, s: 2.15 },
-  { t: 420, cx: 831, cy: 404, s: 1.75 }, // back out
+  { t: 300, cx: 831, cy: 372, s: 1.75 },
   { t: T.tapCards, cx: 831, cy: 414, s: 1.75 },
-  { t: 478, cx: 831, cy: 444, s: 1.75 }, // Cards
+  { t: 367, cx: 831, cy: 444, s: 1.75 }, // Cards
   { t: T.tapC, cx: 831, cy: 450, s: 1.75 },
-  { t: 545, cx: 831, cy: 534, s: 1.42 }, // Compare, jobs side by side; out a little to the whole response
-  { t: 557, cx: 831, cy: 538, s: 1.42 },
+  { t: 434, cx: 831, cy: 534, s: 1.42 }, // Compare, jobs side by side; out a little to the whole response
+  { t: 446, cx: 831, cy: 538, s: 1.42 },
   { t: T.tap, cx: 640, cy: 836, s: 2.3 }, // and in on the follow-up as it is pressed
-  { t: 618, cx: 831, cy: 948, s: 1.5 }, // out again: the follow-up question, its thinking, its answer
-  { t: 668, cx: 831, cy: 1048, s: 1.6 },
+  { t: 507, cx: 831, cy: 948, s: 1.5 }, // out again: the follow-up question, its thinking, its answer
+  { t: 557, cx: 831, cy: 1048, s: 1.6 },
   { t: T.pushB[0], cx: 831, cy: 1052, s: 1.6 },
   { t: T.pushB[1], cx: 740, cy: 1128, s: 2.1 }, // onto the talking points
   { t: T.logo, cx: 738, cy: 1128, s: 2.14 },
@@ -167,14 +177,11 @@ const camAt = (f: number) => {
 /** The pointer's path, page px: onto Compare in the view switch, then down to the follow-up button (both boxes measured
  *  as the recording clicked them). */
 const PTR: { t: number; x: number; y: number }[] = [
-  { t: 306, x: 1000, y: 574 },
-  { t: T.hover - 2, x: 446, y: 336 }, // onto the first role named (the recording's own hover)
-  { t: 394, x: 446, y: 336 },
-  { t: 412, x: 1100, y: 534 }, // off it
+  { t: 292, x: 1000, y: 534 },
   { t: T.tapCards - 2, x: 1264, y: 285 }, // Cards
-  { t: 472, x: 1272, y: 304 },
+  { t: 361, x: 1272, y: 304 },
   { t: T.tapC - 2, x: 1336, y: 285 }, // Compare
-  { t: 555, x: 1200, y: 514 },
+  { t: 444, x: 1200, y: 514 },
   { t: T.tap - 2, x: 442, y: 876 }, // the follow-up
 ];
 const TAPS = [T.tapCards, T.tapC, T.tap];
@@ -467,23 +474,23 @@ const Film: React.FC<{ theme: Theme }> = ({ theme }) => {
   return (
     <AbsoluteFill style={{ background: p.ground }}>
       {f < T.cutA ? <Opening f={f} p={p} /> : f < T.logo ? <Thread f={f} p={p} theme={theme} rec={rec} scroll={scroll} /> : <End f={f} p={p} />}
-      <Bed total={PSC_FRAMES} on volume={0.3} />
-      <Sfx at={T.l1} name="typewriter-hit-soft" volume={0.22} on />
-      <Sfx at={T.l2} name="typewriter-hit-soft" volume={0.22} on />
-      <Sfx at={T.box1} name="transition-soft" volume={0.28} on />
-      {[0, 14, 28].map((d) => <Sfx key={`a${d}`} at={T.type1 + d} name="typewriter-hit-soft" volume={0.18} on />)}
-      <Sfx at={T.send1} name="switch-tap" volume={0.4} on />
-      <Sfx at={T.secs} name="bass-hit-short" volume={0.3} on />
-      <Sfx at={209} name="data-scan" volume={0.2} on />
-      <Sfx at={245} name="paper-slide" volume={0.28} on />
-      <Sfx at={T.hover + 4} name="transition-soft" volume={0.18} on />
-      <Sfx at={T.tapCards} name="switch-tap" volume={0.35} on />
-      <Sfx at={T.tapC} name="switch-tap" volume={0.35} on />
-      <Sfx at={530} name="swoosh-slow" volume={0.22} on />
-      <Sfx at={T.tap} name="switch-tap" volume={0.4} on />
-      <Sfx at={T.pushB[0]} name="swoosh-slow" volume={0.25} on />
-      <Sfx at={T.logo + 8} name="bass-hit-short" volume={0.4} on />
-      <Sfx at={T.home} name="chime-crystal" volume={0.35} on />
+      <Bed total={PSC_FRAMES} on={SOUND} volume={0.3} />
+      {VO.map((v) => <Sequence key={v.file} from={v.at}><Audio src={staticFile(`screen-copy/vo/${v.file}.wav`)} /></Sequence>)}
+      <Sfx at={T.l1} name="typewriter-hit-soft" volume={0.22} on={SOUND} />
+      <Sfx at={T.l2} name="typewriter-hit-soft" volume={0.22} on={SOUND} />
+      <Sfx at={T.box1} name="transition-soft" volume={0.28} on={SOUND} />
+      {[0, 14, 28].map((d) => <Sfx key={`a${d}`} at={T.type1 + d} name="typewriter-hit-soft" volume={0.18} on={SOUND} />)}
+      <Sfx at={T.send1} name="switch-tap" volume={0.4} on={SOUND} />
+      <Sfx at={T.secs} name="bass-hit-short" volume={0.3} on={SOUND} />
+      <Sfx at={209} name="data-scan" volume={0.2} on={SOUND} />
+      <Sfx at={245} name="paper-slide" volume={0.28} on={SOUND} />
+      <Sfx at={T.tapCards} name="switch-tap" volume={0.35} on={SOUND} />
+      <Sfx at={T.tapC} name="switch-tap" volume={0.35} on={SOUND} />
+      <Sfx at={419} name="swoosh-slow" volume={0.22} on={SOUND} />
+      <Sfx at={T.tap} name="switch-tap" volume={0.4} on={SOUND} />
+      <Sfx at={T.pushB[0]} name="swoosh-slow" volume={0.25} on={SOUND} />
+      <Sfx at={T.logo + 8} name="bass-hit-short" volume={0.4} on={SOUND} />
+      <Sfx at={T.home} name="chime-crystal" volume={0.35} on={SOUND} />
     </AbsoluteFill>
   );
 };
