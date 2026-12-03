@@ -51,7 +51,9 @@ const SYS = 'ui-sans-serif, system-ui, -apple-system, "SF Pro Text", sans-serif'
 /** Round 7 (Jacob: "it shouldn't just be UMD logos, it should be clubs, jobs and other places"): a job (Evercore), a club
  *  (the Smith Investment Fund, Maya's own), a place (McKeldin Mall) and the Maryland flag, the same in dark and light.
  *  (smith-school.png is the Maryland flag; its name is wrong, kept so older rounds still render.) */
-const LOGOS = ["evercore.png", "club-smith-investment-fund.jpg", "place-mckeldin-mall.jpg", "smith-school.png"];
+// Round 10 (Jacob: "there also should be a little bit of UMD icons at the beginning"): the Maryland M and the UMD
+// mark join; the UMD mark sits last so it is on top and reads whole. The job, club and place stay.
+const LOGOS = ["evercore.png", "club-smith-investment-fund.jpg", "place-mckeldin-mall.jpg", "smith-school.png", "maryland-athletics.png", "umd.png"];
 const PAL = {
   dark: { ground: "rgb(14, 9, 10)", vignette: "rgba(0,0,0,0.55)", ink: "#f2f1ef", soft: "rgba(242,241,239,0.40)", key: "#ff4d5e",
     edge: "rgba(255,255,255,0.10)", icon: "rgba(242,241,239,0.50)", sendIdle: "rgba(255,255,255,0.05)", sendIdleIcon: "rgba(255,255,255,0.55)",
@@ -98,11 +100,12 @@ const T = {
  *  never lists the view switch's options. The music bed and the sound beats are off: he posts it under a trending song. */
 const VO: { at: number; file: string; line: string }[] = [
   { at: 2, file: "vo1", line: "See what's happening this week..." },
-  { at: 55, file: "vo2", line: "and what's actually worth your time." },
-  { at: 146, file: "vo3", line: "In seconds." },
+  // round 10 (Jacob: not "in seconds" by itself): one line, "in seconds" landing as the type does
+  { at: 55, file: "vo2", line: "and what's worth your time... letting you know in seconds." },
   { at: 186, file: "vo4", line: "It reads your profile, checks the new roles, and ranks the ones that fit you." },
   { at: 312, file: "vo5", line: "Then see it however you want." },
-  { at: 470, file: "vo6", line: "Ask how to get in front of Evercore... and it writes your talking points from what it already knows about you." },
+  // round 10 (Jacob didn't like "it writes your talking points from what it already knows about you"): the question only
+  { at: 470, file: "vo6", line: "Ask how to get in front of Evercore." },
   { at: 733, file: "vo7", line: "Campus AI." },
 ];
 const SOUND = false; // the bed and the sound beats, kept in the source
