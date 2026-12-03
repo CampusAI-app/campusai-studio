@@ -33,7 +33,10 @@ export const TrackIn: React.FC<{
   shrinkAt?: number;
   shrinkTo?: number;
   style?: React.CSSProperties;
-}> = ({ f, at, text, font, size, weight = 600, ink = "#f4f1ee", accent = "#e0313d", stagger = 5, close = 16, shrinkAt, shrinkTo = 0.62, style }) => {
+  /** Inline pictures standing in for a word, written in the text as "[name]" (the reference's avatar stack in
+   *  "See what your [faces] are playing."). They arrive in their turn with a small pop. */
+  chips?: Record<string, React.ReactNode>;
+}> = ({ f, at, text, font, size, weight = 600, ink = "#f4f1ee", accent = "#e0313d", stagger = 5, close = 16, shrinkAt, shrinkTo = 0.62, style, chips = {} }) => {
   if (f < at) return null;
   const words = text.split(" ");
   const out = shrinkAt === undefined ? 0 : interpolate(f, [shrinkAt, shrinkAt + 14], [0, 1], { ...clamp, easing: Easing.bezier(0.65, 0, 0.35, 1) });
@@ -48,6 +51,14 @@ export const TrackIn: React.FC<{
         if (f < a) return null; // a word takes no room until it arrives, so the line re-centres as it grows (as the reference did)
         const t = interpolate(f, [a, a + close], [0, 1], { ...clamp, easing: CLOSE });
         const o = interpolate(f, [a, a + close * 0.55], [0, 1], clamp);
+        const chip = /^\[(\w+)\]$/.exec(w);
+        if (chip && chips[chip[1]] !== undefined) {
+          return (
+            <span key={i} style={{ display: "inline-flex", alignSelf: "center", opacity: o, transform: `scale(${0.6 + 0.4 * t})` }}>
+              {chips[chip[1]]}
+            </span>
+          );
+        }
         return (
           <span key={i} style={{ color: key ? accent : ink, letterSpacing: `${0.6 * (1 - t) - 0.01}em`, opacity: o, textShadow: key ? `0 0 ${size * 0.5}px ${accent}55` : undefined }}>
             {word}
