@@ -147,8 +147,8 @@ export const Spark3D: React.FC<{ size: number; rx?: number; ry?: number; rz?: nu
  * The spark tumbles in at `at`, the wordmark types in from `typeAt`, and the spark hops home over the i at `homeAt`.
  * Drawn centred on (cx, cy) in the parent's px, `width` the wordmark's width. `out` (0 to 1) fades it all.
  */
-export const SparkLockup: React.FC<{ f: number; at: number; typeAt: number; homeAt: number; cx: number; cy: number; width: number; id: string; out?: number }> = ({
-  f, at, typeAt, homeAt, cx, cy, width, id, out = 0,
+export const SparkLockup: React.FC<{ f: number; at: number; typeAt: number; homeAt: number; cx: number; cy: number; width: number; id: string; out?: number; ink?: string }> = ({
+  f, at, typeAt, homeAt, cx, cy, width, id, out = 0, ink = LETTER_INK, // ink: the letters' colour, dark on a light ground (2026-12-03)
 }) => {
   if (f < at) return null;
   const s = width / WORDMARK.w;
@@ -175,7 +175,7 @@ export const SparkLockup: React.FC<{ f: number; at: number; typeAt: number; home
           const dx = ((i - 3.5) * tr) / s;
           return (
             <g key={i} opacity={la} transform={`translate(${dx} ${(1 - la) * 3})`} style={{ filter: la < 1 ? `blur(${(1 - la) * 3}px)` : undefined }}>
-              <path d={L.d} fill={LETTER_INK} />
+              <path d={L.d} fill={ink} />
             </g>
           );
         })}

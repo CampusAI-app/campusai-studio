@@ -10,8 +10,9 @@
  *
  * Smooth by construction (2026-12-03, Jacob: "the way the texts come in here is not smooth"). The first build let the
  * browser lay the line out, so each arriving word took its full width in one frame and the whole line jumped to
- * re-centre, and the closing letter spacing nudged it every frame. Now every word is placed by hand: its room grows in
- * over `grow` frames and its width follows its own spacing, so the line glides to its new centre.
+ * re-centre, and the closing letter spacing nudged it every frame. Now every word is placed by hand, side by side at
+ * its own current width (never overlapping), and only the line's centring eases in over `grow` frames per word, so
+ * the line glides to its new centre.
  *
  * Words are split on spaces; mark a key word with a leading `*` ("See what's *left"). A picture can stand in for a word,
  * written "[name]" with the node in `chips` (the reference's avatar stack). `f` is the current frame.
@@ -74,6 +75,8 @@ export const TrackIn: React.FC<{
   });
   const live = items.filter((it) => it.on);
   const last = live[live.length - 1];
+  // words sit side by side at their full width, so they never overlap; only the line's centring follows the eased
+  // rooms, so the whole line glides left as each word opens in
   const total = live.reduce((s, it) => s + it.room, 0) - (last ? gap * last.e : 0);
   let x = -total / 2;
 
@@ -81,7 +84,7 @@ export const TrackIn: React.FC<{
     <div style={{ position: "relative", width: 0, height: lineH, transform: `scale(${scale})`, opacity: fade, ...style }}>
       {live.map((it) => {
         const left = x;
-        x += it.room;
+        x += it.width + gap;
         const blur = (1 - it.o) * size * 0.08;
         if (it.chip) {
           return (
