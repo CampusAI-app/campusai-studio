@@ -312,13 +312,15 @@ const SCRAMBLE: { x: number; y: number; at: number; dx: number; dy: number }[] =
   { x: 1540, y: 210, at: 10, dx: 30, dy: -10 }, // the search
   { x: 390, y: 845, at: 18, dx: -30, dy: 10 }, // the email to an advisor
   { x: 1530, y: 850, at: 26, dx: 30, dy: 10 }, // the forum post
-  // round 11 (Jacob: "I could rather show UMD logos... like the floaty things around"): UMD marks float in the gaps too
-  { x: 960, y: 150, at: 6, dx: 0, dy: -14 }, // the UMD mark
+  // round 11 (Jacob: "I could rather show UMD logos... like the floaty things around"): UMD marks float in the gaps too. The UMD tile that sat top middle is out (Jacob: "does not look good"); a Testudo goes there next
+  // round 12 (Jacob: "Maybe do a Terp or Testudo"): the Testudo statue by McKeldin, public domain photo from Wikimedia
+  // Commons (File:UMD_Testudo_Statue.JPG), cropped to the turtle and its plaque
+  { x: 960, y: 160, at: 6, dx: 0, dy: -14 }, // Testudo
   { x: 175, y: 530, at: 14, dx: -24, dy: 0 }, // the Maryland M
   { x: 960, y: 890, at: 22, dx: 0, dy: 14 }, // the flag
 ];
-const Badge: React.FC<{ src: string; round?: boolean; tilt: number; shadow: string }> = ({ src, round, tilt, shadow }) => (
-  <div style={{ width: 112, height: 112, borderRadius: round ? "50%" : 26, overflow: "hidden", background: "#fff", boxShadow: shadow, transform: `rotate(${tilt}deg)` }}>
+const Badge: React.FC<{ src: string; round?: boolean; tilt: number; shadow: string; size?: number }> = ({ src, round, tilt, shadow, size = 112 }) => (
+  <div style={{ width: size, height: size, borderRadius: round ? "50%" : size * 0.23, overflow: "hidden", background: "#fff", boxShadow: shadow, transform: `rotate(${tilt}deg)` }}>
     <Img src={staticFile(`screen-copy/logos/${src}`)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
   </div>
 );
@@ -376,7 +378,7 @@ const Scramble: React.FC<{ f: number; p: Pal; outAt: number; to: { x: number; y:
           <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinejoin="round"><path d="M4 5h16v11H9l-5 4z" /></svg>14</span>
       </div>
     </div>,
-    <Badge key="umd" src="umd.png" tilt={-6} shadow={shadow} />,
+    <Badge key="testudo" src="testudo-statue.jpg" tilt={-4} shadow={shadow} size={164} />,
     <Badge key="m" src="maryland-athletics.png" tilt={5} shadow={shadow} />,
     <Badge key="flag" src="smith-school.png" round tilt={0} shadow={shadow} />,
   ];

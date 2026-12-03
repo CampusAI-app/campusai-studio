@@ -34,6 +34,11 @@ It returns two takes on a flow. Get the files with `mcp__elevenlabs__creative_ge
 
 ## Trial reels: the voice (Jacob, 2026-11-24)
 
+**Victor is the trial reel voice, and stays the product film voice too** (Jacob, 2026-12-03, after hearing six designed
+"college" voices on the XZE screen copy film: the first three "too adulty", then a younger round of three guys and three
+girls, none picked: "I should just keep it with what we had originally of Victor"). Don't design a new voice to make a
+film sound younger; write the lines more casually instead.
+
 **Victor is the trial reel voice.** Victor, Casual and Friendly (library), `ArXfhUVzPRAarfbwzkDv`, on `eleven_v4`.
 Rejected by Jacob on 2026-11-24 after hearing them on a real reel: `CampusAI student` and Jessa ("really don't like"),
 Knox `cgLpYGyXZhkyalKZ0xeZ` (too deep, does not sound like a frat bro), and the workspace's `Fratboy_Campusai` (not frat
