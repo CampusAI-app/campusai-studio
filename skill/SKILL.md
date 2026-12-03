@@ -251,7 +251,8 @@ Studio site so every later film can use it. This is how the kit grows from real 
 - `remotion-transitions`: `TransitionSeries` mechanics only. Its overshoot and flash recipes are
   not our taste.
 - `hook-retention-psychology`: when writing the hook and the first three seconds.
-- `video-to-superprompt`: to break down a reference video Jacob sends.
+- `copy-a-video` (in `companion-skills/`, everyone has it): when someone sends a link or a video
+  to copy its look and motion. `npm run grab` downloads it and makes a contact sheet to read.
 - `content-engine`: owns WHAT a social post says (copy, levers, scoring). The Studio owns how
   it looks and moves; for CampusAI, the Graphics lane is content-engine's renderer.
 - **Never** `remotion-create` (it starts a blank project) and never the web-motion skills
