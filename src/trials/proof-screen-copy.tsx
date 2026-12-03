@@ -40,7 +40,7 @@ import scrollLight from "../../public/screen-copy/events-light/scroll.json";
 
 export type Theme = "dark" | "light";
 export const PSC_FPS = 30;
-export const PSC_FRAMES = 889;
+export const PSC_FRAMES = 919;
 const W = 1920;
 const H = 1080;
 const RED = "217, 32, 46"; // the product's red (the send gradient runs 217,32,46 to 182,27,40)
@@ -83,10 +83,13 @@ const T = {
   tapCards: 443,
   tapC: 509, // Compare
   tap: 587, // "How do I get in front of Evercore?" (each tap is the recording's real click)
-  pushB: [760, 784] as const, // only once the follow-up answer has finished and sat a beat
-  logo: 805,
-  type: 817,
-  home: 839,
+  pushB: [790, 814] as const, // only once the follow-up answer has finished and sat a beat
+  logo: 835,
+  type: 847,
+  home: 869,
+  // round 8 (Jacob: it should say "switch between text, compare, cards"): a line over the top while the views switch
+  sw: 425,
+  swOut: 556,
 };
 const LAG = 0.08; // the cut lands this long after the real send
 
@@ -98,8 +101,8 @@ const RAW: Record<Theme, [number, number][]> = {
   // read off every frame with Apple Vision text recognition (the page's own log lagged the paint): [last clean, first clean]
   // then widened where the same check on the rendered film still caught one ("**Equity Research...", the last frames of
   // "**Evercore Coffee Chat" in light)
-  dark: [[8.133, 8.747], [25.049, 25.266]],
-  light: [[7.033, 7.383], [7.633, 7.8], [7.883, 8.143], [24.816, 25.097]],
+  dark: [[6.333, 6.633], [6.883, 7.35], [25.849, 26.1]],
+  light: [[6.516, 6.783], [7.033, 7.5], [25.316, 25.65]],
 };
 const pick = <V,>(list: { t: number; v: V }[], t: number, dflt: V) => {
   let lo = 0, hi = list.length - 1;
@@ -135,10 +138,11 @@ const recTime = (rec: Rec, theme: Theme, f: number) => {
    the whole response column is in frame at about 2x; the 8 and the 3 still read at that size. */
 type Key = { t: number; cx: number; cy: number; s: number };
 const KEYS: Key[] = [
-  { t: T.cutA, cx: 735, cy: 380, s: 2.15 }, // the thinking at the top of the response, room below for the answer
-  { t: 250, cx: 762, cy: 400, s: 2.0 }, // the logos and 6, then the 3, with the answer starting under them
-  { t: 278, cx: 831, cy: 420, s: 1.75 }, // the whole answer as Text, names underlined
-  { t: 314, cx: 831, cy: 420, s: 1.75 },
+  // round 8 (Jacob: "show the question when the answer is responded to"): the question stays in frame, top right, while
+  // the thinking and the answer come in under it
+  { t: T.cutA, cx: 831, cy: 330, s: 1.75 },
+  { t: 278, cx: 831, cy: 390, s: 1.75 }, // the whole answer as Text, names underlined, the question still above it
+  { t: 314, cx: 831, cy: 392, s: 1.75 },
   { t: 345, cx: 720, cy: 330, s: 2.15 }, // in on the role as its card grows out of the name
   { t: 392, cx: 720, cy: 334, s: 2.15 },
   { t: 420, cx: 831, cy: 430, s: 1.75 }, // back out
@@ -148,11 +152,11 @@ const KEYS: Key[] = [
   { t: 545, cx: 831, cy: 560, s: 1.42 }, // Compare, jobs side by side; out a little to the whole response
   { t: 557, cx: 831, cy: 564, s: 1.42 },
   { t: T.tap, cx: 640, cy: 862, s: 2.3 }, // and in on the follow-up as it is pressed
-  { t: 618, cx: 831, cy: 1000, s: 1.5 }, // out again as the follow-up turn appears
-  { t: 660, cx: 831, cy: 1150, s: 1.75 }, // its steps and its answer
-  { t: T.pushB[0], cx: 831, cy: 1152, s: 1.75 },
-  { t: T.pushB[1], cx: 740, cy: 1192, s: 2.1 }, // onto the questions worth asking
-  { t: T.logo, cx: 738, cy: 1192, s: 2.14 },
+  { t: 618, cx: 831, cy: 1000, s: 1.5 }, // out again: the follow-up question, its thinking, its answer
+  { t: 668, cx: 831, cy: 1100, s: 1.6 },
+  { t: T.pushB[0], cx: 831, cy: 1104, s: 1.6 },
+  { t: T.pushB[1], cx: 740, cy: 1180, s: 2.1 }, // onto the talking points
+  { t: T.logo, cx: 738, cy: 1180, s: 2.14 },
 ];
 const camAt = (f: number) => {
   const keys = KEYS.map((q) => ({ t: q.t, cam: { cx: q.cx, cy: q.cy, cw: W / q.s } as PageCam }));
@@ -429,6 +433,14 @@ const Thread: React.FC<{ f: number; p: Pal; theme: Theme; rec: Rec; scroll: { t:
         <Center y={H / 2 - 64}>
           <TrackIn f={f} at={T.secs} text="In *seconds." font={inter} size={124} weight={500} stagger={6} ink={p.ink} accent={p.key} shrinkAt={secsOut - 6} shrinkTo={0.6} />
         </Center>
+      ) : null}
+      {f >= T.sw - 4 && f < T.swOut + 16 ? (
+        <>
+          <AbsoluteFill style={{ background: `linear-gradient(180deg, ${p.ground} 0%, ${p.ground} 18%, transparent 36%)`, opacity: k(f, T.sw - 4, T.sw + 8) * (1 - k(f, T.swOut, T.swOut + 12)) }} />
+          <Center y={112} style={{ opacity: 1 - k(f, T.swOut, T.swOut + 12) }}>
+            <TrackIn f={f} at={T.sw} text="Switch between *Text, *Cards and *Compare." font={inter} size={64} weight={500} stagger={5} ink={p.ink} accent={p.key} />
+          </Center>
+        </>
       ) : null}
       {pOn > 0 ? <PointerAt x={px} y={py} since={lastTap !== null ? (f - lastTap) / PSC_FPS : null} accent={`rgb(${RED})`} size={60} opacity={pOn} /> : null}
     </Ground>
