@@ -22,7 +22,8 @@
  * page's own auto-scroll is measured frame by frame (events-<theme>/scroll.json) and taken out, so the page holds
  * still and only the camera moves. The big chat box is a rebuild of the current product box; it types the words the
  * recording sends.
- *   npx remotion render src/trials/proof-screen-copy-entry.tsx ProofScreenCopy-16x9 out/proof-screen-copy.mp4
+ *   (round 8: rendered --muted, Jacob posts it with a trending song on Instagram; the sound beats stay in the source)
+ *   npx remotion render src/trials/proof-screen-copy-entry.tsx ProofScreenCopy-16x9 out/proof-screen-copy.mp4 --muted
  *   npx remotion render src/trials/proof-screen-copy-entry.tsx ProofScreenCopyLight-16x9 out/proof-screen-copy-light.mp4
  */
 import React from "react";
@@ -101,8 +102,8 @@ const RAW: Record<Theme, [number, number][]> = {
   // read off every frame with Apple Vision text recognition (the page's own log lagged the paint): [last clean, first clean]
   // then widened where the same check on the rendered film still caught one ("**Equity Research...", the last frames of
   // "**Evercore Coffee Chat" in light)
-  dark: [[6.333, 6.633], [6.883, 7.35], [25.849, 26.1]],
-  light: [[6.516, 6.783], [7.033, 7.5], [25.316, 25.65]],
+  dark: [[6.083, 6.333], [6.583, 7.05], [23.882, 24.13]],
+  light: [[6.1, 6.333], [6.583, 7.05], [23.915, 24.12]],
 };
 const pick = <V,>(list: { t: number; v: V }[], t: number, dflt: V) => {
   let lo = 0, hi = list.length - 1;
@@ -140,23 +141,23 @@ type Key = { t: number; cx: number; cy: number; s: number };
 const KEYS: Key[] = [
   // round 8 (Jacob: "show the question when the answer is responded to"): the question stays in frame, top right, while
   // the thinking and the answer come in under it
-  { t: T.cutA, cx: 831, cy: 330, s: 1.75 },
-  { t: 278, cx: 831, cy: 390, s: 1.75 }, // the whole answer as Text, names underlined, the question still above it
-  { t: 314, cx: 831, cy: 392, s: 1.75 },
-  { t: 345, cx: 720, cy: 330, s: 2.15 }, // in on the role as its card grows out of the name
-  { t: 392, cx: 720, cy: 334, s: 2.15 },
-  { t: 420, cx: 831, cy: 430, s: 1.75 }, // back out
-  { t: T.tapCards, cx: 831, cy: 440, s: 1.75 },
-  { t: 478, cx: 831, cy: 470, s: 1.75 }, // Cards
-  { t: T.tapC, cx: 831, cy: 476, s: 1.75 },
-  { t: 545, cx: 831, cy: 560, s: 1.42 }, // Compare, jobs side by side; out a little to the whole response
-  { t: 557, cx: 831, cy: 564, s: 1.42 },
-  { t: T.tap, cx: 640, cy: 862, s: 2.3 }, // and in on the follow-up as it is pressed
-  { t: 618, cx: 831, cy: 1000, s: 1.5 }, // out again: the follow-up question, its thinking, its answer
-  { t: 668, cx: 831, cy: 1100, s: 1.6 },
-  { t: T.pushB[0], cx: 831, cy: 1104, s: 1.6 },
-  { t: T.pushB[1], cx: 740, cy: 1180, s: 2.1 }, // onto the talking points
-  { t: T.logo, cx: 738, cy: 1180, s: 2.14 },
+  { t: T.cutA, cx: 831, cy: 310, s: 1.75 },
+  { t: 278, cx: 831, cy: 370, s: 1.75 }, // the whole answer as Text, names underlined, the question still above it
+  { t: 314, cx: 831, cy: 372, s: 1.75 },
+  { t: 345, cx: 720, cy: 304, s: 2.15 }, // in on the role as its card grows out of the name
+  { t: 392, cx: 720, cy: 308, s: 2.15 },
+  { t: 420, cx: 831, cy: 404, s: 1.75 }, // back out
+  { t: T.tapCards, cx: 831, cy: 414, s: 1.75 },
+  { t: 478, cx: 831, cy: 444, s: 1.75 }, // Cards
+  { t: T.tapC, cx: 831, cy: 450, s: 1.75 },
+  { t: 545, cx: 831, cy: 534, s: 1.42 }, // Compare, jobs side by side; out a little to the whole response
+  { t: 557, cx: 831, cy: 538, s: 1.42 },
+  { t: T.tap, cx: 640, cy: 836, s: 2.3 }, // and in on the follow-up as it is pressed
+  { t: 618, cx: 831, cy: 948, s: 1.5 }, // out again: the follow-up question, its thinking, its answer
+  { t: 668, cx: 831, cy: 1048, s: 1.6 },
+  { t: T.pushB[0], cx: 831, cy: 1052, s: 1.6 },
+  { t: T.pushB[1], cx: 740, cy: 1128, s: 2.1 }, // onto the talking points
+  { t: T.logo, cx: 738, cy: 1128, s: 2.14 },
 ];
 const camAt = (f: number) => {
   const keys = KEYS.map((q) => ({ t: q.t, cam: { cx: q.cx, cy: q.cy, cw: W / q.s } as PageCam }));
@@ -166,15 +167,15 @@ const camAt = (f: number) => {
 /** The pointer's path, page px: onto Compare in the view switch, then down to the follow-up button (both boxes measured
  *  as the recording clicked them). */
 const PTR: { t: number; x: number; y: number }[] = [
-  { t: 306, x: 1000, y: 600 },
-  { t: T.hover - 2, x: 446, y: 362 }, // onto the first role named (the recording's own hover)
-  { t: 394, x: 446, y: 362 },
-  { t: 412, x: 1100, y: 560 }, // off it
-  { t: T.tapCards - 2, x: 1264, y: 311 }, // Cards
-  { t: 472, x: 1272, y: 330 },
-  { t: T.tapC - 2, x: 1336, y: 311 }, // Compare
-  { t: 555, x: 1200, y: 540 },
-  { t: T.tap - 2, x: 442, y: 902 }, // the follow-up
+  { t: 306, x: 1000, y: 574 },
+  { t: T.hover - 2, x: 446, y: 336 }, // onto the first role named (the recording's own hover)
+  { t: 394, x: 446, y: 336 },
+  { t: 412, x: 1100, y: 534 }, // off it
+  { t: T.tapCards - 2, x: 1264, y: 285 }, // Cards
+  { t: 472, x: 1272, y: 304 },
+  { t: T.tapC - 2, x: 1336, y: 285 }, // Compare
+  { t: 555, x: 1200, y: 514 },
+  { t: T.tap - 2, x: 442, y: 876 }, // the follow-up
 ];
 const TAPS = [T.tapCards, T.tapC, T.tap];
 
