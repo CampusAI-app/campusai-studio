@@ -41,22 +41,49 @@ Before making anything new, check `src/copies/`: if this look was already copied
 Ask what they liked most if they didn't say, then go on with the studio skill's order: the idea
 and structure first, build after they pick.
 
-## 3. Make ours
+## 3. Make ours, in their look
 
-We copy the look and the moves. The story, words, facts and ending are ours, built by the
-studio's rules (the real product only from captures, every fact sourced, the logo ending). Never
-reuse their clips, music, voice, characters, faces or logos: rebuild the look in our own code.
+**Keep their look. Don't turn it into ours.** The reason someone sends a video is that it looks
+good the way it is, and the copies that came out worse were the ones pulled into our near-black,
+red gradient and Zodiak. So a copy takes the reference's own:
+
+- **ground, palette and texture**, even when there's no red in it at all
+- **typeface**: the same font, or the closest free one (Google Fonts through `@remotion/google-fonts`)
+- **layout, spacing and pace**
+- **the way it says things**: how words land (how many at a time, size, case, where on screen),
+  the tone (deadpan, hype, a question), how short the lines are. Our facts, in their voice.
+
+CampusAI shows up through the real product (captures keep the product's own look) and the logo
+ending, drawn in the copy's language on the copy's ground. Only Jacob's laws stay on top of their
+look: no monospace (swap in the closest non-monospace font), no all-caps wide-tracked labels, no
+em dashes, no fake browser chrome.
+
+The story, facts and ending are ours, built by the studio's rules (the real product only from
+captures, every fact sourced). Never reuse their clips, music, voice, characters, faces or logos:
+rebuild the look in our own code.
 
 Build it in its own folder, `src/copies/<short-name>/`, with its own Remotion entry file (like
 `src/templates/laptop-night-entry.tsx`) and the content as props in an `example.json`, so the
 same look can take new content later. Never edit shared files (`Root.tsx`, `src/styles/`,
 `src/kit/`) for a copy: a changed shared file stops the studio updating on this computer.
 
-Add `src/copies/<short-name>/README.md` with three lines: what the look is, the reference link,
-and the render command. That is what makes it reusable: next time, "the <short-name> look" means
-read that file and swap the content.
+Add `src/copies/<short-name>/README.md` with a few lines: the look (ground, palette, font, voice),
+the reference link, and the render command. That is what makes it reusable: next time, "the
+<short-name> look" means read that file and swap the content.
 
-## 4. Hand it over
+## 4. Variations, and anything else
+
+After the first render, offer variations once. Each one changes one thing so they're easy to
+compare: the palette, the pace, the hook, the structure, the font, or the same look on a
+different topic. Make 2 or 3, render them, and put them side by side (a contact sheet of each)
+so the person can pick. Because the content lives in props, a variation is usually a new props
+file, not new code.
+
+Anything else they ask for is fine too: a shorter or longer cut, feed or wide, a still from it,
+a different topic in the same look, mixing two copied looks, or pushing it further from the
+reference. It's their piece. The only things that don't bend are the ones in step 3.
+
+## 5. Hand it over
 
 Render, review, and deliver the way the studio skill says (for a teammate, a Base task to Jacob
 with the file attached). Put the reference link in the task note too, so Jacob can add the look to

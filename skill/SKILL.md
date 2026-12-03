@@ -137,7 +137,8 @@ format beats one described from scratch. Only when none fits does the order belo
    viewer knows by its end, and the state it starts and ends on. A list of effects is not a
    structure. Draft three different structures before pitching one and say why the pick won.
    If it starts from a reference or a past film, at least 4 of these 6 differ from it:
-   structure, opening, signature shot, camera path, sound shape, ending. Two or three real forks
+   structure, opening, signature shot, camera path, sound shape, ending. (Not for `copy-a-video`,
+   which keeps the reference's look and moves on purpose; only its story and ending are ours.) Two or three real forks
    at most, each with my pick. In plain chat, never a popup.
 3. **He chooses.**
 4. **Write it down, then build.** Every piece, every lane, gets `films/<name>/` (next to the studio):
@@ -190,6 +191,11 @@ Studio site so every later film can use it. This is how the kit grows from real 
 - **Exception, named styles (Jacob, 11/08):** each named style is its own world, with its own ground, palette,
   typeface, layout and ending. Fonts are experimented with per style, colour leans red, and grounds are not black or
   white by default. The brand lives in the logo. Full note in `rules/campusai.md`, "Named styles are each their own world".
+- **Exception, copies (Jacob, 12/03):** a piece made with `copy-a-video` keeps the reference's own ground, palette,
+  font, layout, pace and voice, even with no red in it. Wins over the lines above, over "colour leans red", over the
+  near-black and red-black gradient in `rules/campusai.md`, and over "take the discipline, not the beige" in
+  `lanes/motion.md`. Jacob: copies "pulled into ours" looked worse than the reference. Only the laws in the first
+  bullet and no fake browser chrome still apply. The brand lives in the real product and the logo ending.
 - No fake browser chrome, ever: no traffic-light dots, URL bars or window frames. The product is
   shown frameless or on the realistic device (`studio/src/four/real-laptop.tsx`), never the old
   drawn `Laptop3D`.
