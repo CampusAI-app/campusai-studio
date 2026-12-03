@@ -99,9 +99,11 @@ const T = {
  *  The voice follows the type loosely (Jacob: "it doesn't have to be exactly that, but it should kind of be it") and
  *  never lists the view switch's options. The music bed and the sound beats are off: he posts it under a trending song. */
 const VO: { at: number; file: string; line: string }[] = [
-  { at: 2, file: "vo1", line: "See what's happening this week..." },
-  // round 10 (Jacob: not "in seconds" by itself): one line, "in seconds" landing as the type does
-  { at: 55, file: "vo2", line: "and what's worth your time... letting you know in seconds." },
+  // round 13 (Jacob: "shouldn't we phrase it as a question... making it more like a hook"): the hook is the question
+  // students already ask (the r/UMD post on screen); the second line runs on as one sentence, not "Just ask." / "In
+  // seconds." as separate bits
+  { at: 2, file: "vo1", line: "What's actually worth your time this week?" },
+  { at: 86, file: "vo2", line: "Just ask, and it'll tell you in seconds." }, // "seconds" lands with the In seconds. type
   { at: 186, file: "vo4", line: "It reads your profile, checks the new roles, and ranks the ones that fit you." },
   { at: 312, file: "vo5", line: "Then see it however you want." },
   // round 11 (Jacob: "go straight into asking how you get into Evercore... follow questions based on the context"): starts
@@ -316,7 +318,7 @@ const SCRAMBLE: { x: number; y: number; at: number; dx: number; dy: number }[] =
   // round 12 (Jacob: "Maybe do a Terp or Testudo"): the Testudo statue by McKeldin, public domain photo from Wikimedia
   // Commons (File:UMD_Testudo_Statue.JPG), cropped to the turtle and its plaque
   { x: 960, y: 160, at: 6, dx: 0, dy: -14 }, // Testudo
-  { x: 175, y: 530, at: 14, dx: -24, dy: 0 }, // the Maryland M
+  { x: 150, y: 350, at: 14, dx: -24, dy: 0 }, // the Maryland M (round 13: above the longer first line)
   { x: 960, y: 890, at: 22, dx: 0, dy: 14 }, // the flag
 ];
 const Badge: React.FC<{ src: string; round?: boolean; tilt: number; shadow: string; size?: number }> = ({ src, round, tilt, shadow, size = 112 }) => (
@@ -415,12 +417,12 @@ const Opening: React.FC<{ f: number; p: Pal }> = ({ f, p }) => {
       <Scramble f={f} p={p} outAt={T.box1 - 8} to={{ x: W / 2, y: 560 }} />
       {f < T.l2 ? (
         <Center y={H / 2 - 42}>
-          <TrackIn f={f} at={T.l1} text="See what's happening [logos] this week." font={inter} size={68} weight={500} stagger={6} ink={p.ink} accent={p.key}
-            chips={{ logos: <LogoChip p={p} size={68} /> }} chipWidth={chipW(68)} />
+          <TrackIn f={f} at={T.l1} text="What's actually *worth *your *time [logos] this week?" font={inter} size={54} weight={500} stagger={6} ink={p.ink} accent={p.key}
+            chips={{ logos: <LogoChip p={p} size={54} /> }} chipWidth={chipW(54)} />
         </Center>
       ) : (
         <Center y={mix(H / 2 - 38, 330, lift) - l2out * 30} style={{ opacity: 1 - l2out, filter: l2out > 0 ? `blur(${l2out * 8}px)` : undefined }}>
-          <TrackIn f={f} at={T.l2} text="And what's *worth *your *time" font={inter} size={62} weight={500} stagger={5} ink={p.ink} accent={p.key} />
+          <TrackIn f={f} at={T.l2} text="*Just *ask." font={inter} size={62} weight={500} stagger={5} ink={p.ink} accent={p.key} />
         </Center>
       )}
       <ChatBox f={f} p={p} q={Q1} riseAt={T.box1} typeAt={T.type1} sendAt={T.send1} cy={560} />
