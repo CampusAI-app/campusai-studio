@@ -14,6 +14,10 @@ here and add `talking-heads.md`.
   because an even cut length reads flat. Sound lands on the moments the contrast makes, a hit on every fast cut and
   weight on the slow turn. Write the rhythm first (for example "s f f f f f f s s"), then fill it. Parts that do this
   with type: `src/muse1125/triangle/parts.tsx`.
+- **When a cut feels off, fix the feeling, not the match (2026-12-03, Walter Murch's Rule of Six, Muse send).** Ask in
+  order: does it make the viewer feel the right thing, does it move the story, does it land on the beat. Eye-trace,
+  screen direction and matching the space come last, even though they are what most editors check first. The critic
+  uses the same order (`review.md`, step 3).
 
 ## Captions (word level)
 **Not set up yet (2026-10-23):** WhisperX is installed on no machine, Jacob's included, and the

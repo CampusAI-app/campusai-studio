@@ -24,6 +24,13 @@ watching a render ten times hides.
    9 award) and returns the three worst defects, each with its frame, what is wrong on the sheet,
    and the local fix, plus whether the three signature moments land. Nothing ships under 7
    anywhere. Fix only those, re-sheet only those frames, repeat until nothing serious is left.
+   **The critic judges every cut in Walter Murch's order (his Rule of Six, Muse send 2026-12-03).**
+   First emotion: does the cut make the viewer feel what this beat is for. Then story: does it move
+   things forward. Then rhythm: does it land at the right moment. Only after those three come the
+   technical ones: where the eye is looking, screen direction, matching the space. A defect in the
+   first three outranks any in the last three when picking the three worst, and the fix for a cut
+   that feels off starts with the feeling (what the beat is for, what sits before it), not the match.
+   No one notices a mismatch. Everyone feels a cut that is emotionally wrong.
 4. **The hardest seconds.** Before the first full render, render only the hardest 2 to 4 seconds
    and look at every frame in a row: a sheet catches composition, only a strip catches a
    one-frame pop.
