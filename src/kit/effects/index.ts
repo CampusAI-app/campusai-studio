@@ -170,7 +170,7 @@ export type { Section as SectionFrameSection } from "./SectionFrame";
 // Worked example PostKeynoteMonitor-9x16 (src/trials/, on ScreenStage) stays local.
 export { PixelDissolve } from "./PixelDissolve";
 export type { PixelDissolveProps } from "./PixelDissolve";
-export { HandleHighlight, CompFrame, COMP_RED, COMP_BLUE } from "./HandleHighlight";
+export { HandleHighlight } from "./HandleHighlight";
 export type { HandleHighlightProps } from "./HandleHighlight";
 
 // Living map parts (2026-11-24, from Gur's Waze brand film "The Living Map", instagram.com/reel/Df4eC2iIxQC, Muse Nov 24;

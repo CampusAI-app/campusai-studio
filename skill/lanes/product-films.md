@@ -107,15 +107,14 @@ capabilities as pills stacking under one phrase.
   cluster, drift, and re-grid; a pill-shaped photo strip slides as a filmstrip; a person stands with UI cards popping in
   beside them. Nothing holds still, a new composition about every 0.5 s. Proof `ProofConstellation-9x16` (the black beat
   into the white beat).
-- **Comp view** (2026-12-03, Venkk / AfterMagics' CloudFit B2B wireframes, the same project's behind-the-scenes pass; Jacob:
-  "I love how this looks"; all of slides 1 to 3 watched at 0.5 s, beats at 0.1 s): the finished film with the After Effects
-  scaffolding left on. Every layer (a word, a photo card, a chat bubble, a UI card) wears its full transform box, eight small
-  squares at corners and edge midpoints with no hairline, and an anchor-point crosshair at its centre; the selected layer
-  goes blue with a hairline; elements inside a layer carry their own smaller tan boxes; the comp frame shows eight red ticks.
-  Pale warm canvas (#EFEEEA), real photos and real UI, hard cuts every 0.5 to 2 s, a word's letters parting to the edges as
-  cards rise out of the centre into the gap, a chat thread building bubble by bubble. `HandleHighlight handles="transform"
-  anchor` on each layer inside `CompFrame`. Proof `ProofCompView-9x16` (src/trials/muse-1203-proofs.tsx). The original
-  boxes nearly every word and sub-element, so it reads busier than the proof: add nested boxes freely when using it.
+- **Part and rise** (2026-12-03, Venkk / AfterMagics' CloudFit B2B film; all of slides 1 to 3 watched at 0.5 s, beats at
+  0.1 s). How words and cards come up: one word alone on a pale warm canvas (#EFEEEA), then its letters part out to the
+  edges while real cards rise out of the centre into the gap (start at 0.55 scale on the centre, land on a grid over about
+  0.5 s, 0.1 s apart, a slow drift once landed); hard cuts every 0.5 to 2 s; a question slides in from the side and its
+  answer cards rise from below; a chat thread builds bubble by bubble. Proof `ProofPartAndRise-9x16`
+  (src/trials/muse-1203-proofs.tsx). **No editor handles, anchor points or selection boxes on CampusAI films** (Jacob, Dec
+  3, on the first proof that kept them: "I liked how the words and things came up. I didn't really like the dots around it,
+  and that doesn't really make sense for that"). The original shows its After Effects scaffolding; take the motion only.
 - **Page flight** (2026-12-01, Yassine's Plume spec trailer, all 10.4 s at 0.25 s; Jacob: "Love how this looks"): the
   product's page laid down as one long floor tilted about 60 deg, the camera flying down it section by section (about
   0.5 s a section, a quick move then a short dwell), each section's own headline standing up out of the floor as the
