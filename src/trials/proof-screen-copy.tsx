@@ -40,26 +40,30 @@ import scrollLight from "../../public/screen-copy/events-light/scroll.json";
 
 export type Theme = "dark" | "light";
 export const PSC_FPS = 30;
-export const PSC_FRAMES = 813;
+export const PSC_FRAMES = 889;
 const W = 1920;
 const H = 1080;
 const RED = "217, 32, 46"; // the product's red (the send gradient runs 217,32,46 to 182,27,40)
 const inter = loadInter("normal", { weights: ["500", "600"], subsets: ["latin"] }).fontFamily;
 const SYS = 'ui-sans-serif, system-ui, -apple-system, "SF Pro Text", sans-serif'; // the chat's own font (computed on /ai)
 
+/** Round 7 (Jacob: "it shouldn't just be UMD logos, it should be clubs, jobs and other places"): a job (Evercore), a club
+ *  (the Smith Investment Fund, Maya's own), a place (McKeldin Mall) and the Maryland flag, the same in dark and light.
+ *  (smith-school.png is the Maryland flag; its name is wrong, kept so older rounds still render.) */
+const LOGOS = ["evercore.png", "club-smith-investment-fund.jpg", "place-mckeldin-mall.jpg", "smith-school.png"];
 const PAL = {
   dark: { ground: "rgb(14, 9, 10)", vignette: "rgba(0,0,0,0.55)", ink: "#f2f1ef", soft: "rgba(242,241,239,0.40)", key: "#ff4d5e",
     edge: "rgba(255,255,255,0.10)", icon: "rgba(242,241,239,0.50)", sendIdle: "rgba(255,255,255,0.05)", sendIdleIcon: "rgba(255,255,255,0.55)",
     bubble: "rgb(38, 31, 33)", bubbleInk: "rgba(242,241,239,0.92)", scrim: "rgba(14, 9, 10, 0.78)", chipBg: "rgba(255,255,255,0.06)", chipEdge: "rgba(255,255,255,0.14)", logoInk: "#f7efe6", grain: 0.07,
-    logos: ["evercore.png", "deloitte.png", "smith-school.png"] }, // the product's own step chip: Evercore, Deloitte, the Maryland flag
+    logos: LOGOS },
   light: { ground: "rgb(244, 241, 236)", vignette: "rgba(120,90,80,0.10)", ink: "#1a1214", soft: "rgba(26,18,20,0.38)", key: "#d9202e",
     edge: "rgba(0,0,0,0.10)", icon: "rgba(26,18,20,0.45)", sendIdle: "rgba(0,0,0,0.05)", sendIdleIcon: "rgba(26,18,20,0.50)",
     bubble: "rgb(229, 225, 219)", bubbleInk: "rgba(26,18,20,0.88)", scrim: "rgba(244, 241, 236, 0.80)", chipBg: "#ffffff", chipEdge: "rgba(0,0,0,0.10)", logoInk: "#1a1214", grain: 0.05,
-    logos: ["maryland-athletics.png", "smith-school.png", "umd.png"] }, // UMD marks (Jacob): the block M, the flag, UMD
+    logos: LOGOS },
 };
 type Pal = (typeof PAL)["dark"];
 
-const Q1 = "What's happening on campus this week?";
+const Q1 = "What should I apply to this week?"; // round 7: jobs, so Compare pairs jobs
 
 /* beats, film frames */
 const T = {
@@ -73,28 +77,29 @@ const T = {
   send1: 136,
   cutA: 142,
   secs: 148,
-  // round 6 (Jacob: "show the normal response first, then switch to cards, then switch to compare"): the answer
-  // arrives as Text, then real taps in its own view switch, Cards then Compare, then the follow-up
-  tapCards: 386,
-  tapC: 448, // Compare
-  tap: 529, // the follow-up button (each tap is the recording's real click)
-  pushB: [676, 706] as const, // only once the follow-up answer has finished and sat a beat
-  logo: 729,
-  type: 741,
-  home: 763,
+  // round 7: the jobs answer arrives as Text; the pointer rests on a role and its card grows out of the name; then real
+  // taps in the answer's own view switch, Cards then Compare (jobs side by side), then the follow-up
+  hover: 329, // the pointer reaches the first role named
+  tapCards: 443,
+  tapC: 509, // Compare
+  tap: 587, // "How do I get in front of Evercore?" (each tap is the recording's real click)
+  pushB: [760, 784] as const, // only once the follow-up answer has finished and sat a beat
+  logo: 805,
+  type: 817,
+  home: 839,
 };
 const LAG = 0.08; // the cut lands this long after the real send
-const SEG_B = 366; // the page sits idle between the Text answer finishing and the Cards tap: cut that wait out here
 
 /* the real recording */
 type Rec = { vh: number; marks: Record<string, number>; frames: { t: number; name: string }[] };
-/** The product can paint a raw "**" for a moment as a bold run starts streaming. The recorder logs every stretch it is
- *  on screen (events-run.mjs, marks.raw); hold the frame before, so the bold text simply appears. Round 6: the Text
- *  view streams the event names in bold, so up to 0.24 s each (padded a frame either side). Everything else plays at real speed. */
+/** The product can paint a raw "**" for a moment as a bold run starts streaming; hold the last clean frame over it, so
+ *  the bold text simply appears. Everything else plays at real speed. */
 const RAW: Record<Theme, [number, number][]> = {
   // read off every frame with Apple Vision text recognition (the page's own log lagged the paint): [last clean, first clean]
-  dark: [[6.133, 6.433], [7.099, 7.349], [7.849, 8.0]],
-  light: [[5.966, 6.233], [6.983, 7.149], [7.699, 7.849]],
+  // then widened where the same check on the rendered film still caught one ("**Equity Research...", the last frames of
+  // "**Evercore Coffee Chat" in light)
+  dark: [[8.133, 8.747], [25.049, 25.266]],
+  light: [[7.033, 7.383], [7.633, 7.8], [7.883, 8.143], [24.816, 25.097]],
 };
 const pick = <V,>(list: { t: number; v: V }[], t: number, dflt: V) => {
   let lo = 0, hi = list.length - 1;
@@ -106,9 +111,20 @@ const pick = <V,>(list: { t: number; v: V }[], t: number, dflt: V) => {
   }
   return list[lo].v;
 };
+/** Where the film is in the recording: real speed throughout, with the page's idle waits cut out between beats (the
+ *  page sits still at every cut, so nothing jumps). [film frame it starts, recording time it starts at]. */
+const segments = (m: Record<string, number>): [number, number][] => [
+  [T.cutA, m.send1 + LAG], // the question, the thinking, the answer streaming in as Text
+  [314, m.hover - 0.5], // the hover on a role, its card, and off again
+  [425, m.cards - 0.6], // the tap on Cards
+  [497, m.compare - 0.4], // the tap on Compare, and Compare held
+  [557, m.send2 - 1.0], // down to the follow-up, its tap, its answer
+];
 const recTime = (rec: Rec, theme: Theme, f: number) => {
-  const m = rec.marks;
-  let t = f < SEG_B ? m.send1 + LAG + (f - T.cutA) / PSC_FPS : m.cards + (f - T.tapCards) / PSC_FPS;
+  const seg = segments(rec.marks);
+  let i = 0;
+  while (i < seg.length - 1 && f >= seg[i + 1][0]) i++;
+  let t = seg[i][1] + (f - seg[i][0]) / PSC_FPS;
   const hit = RAW[theme].find(([a, b]) => t >= a && t < b);
   if (hit) t = hit[0] - 0.001;
   return t;
@@ -119,19 +135,24 @@ const recTime = (rec: Rec, theme: Theme, f: number) => {
    the whole response column is in frame at about 2x; the 8 and the 3 still read at that size. */
 type Key = { t: number; cx: number; cy: number; s: number };
 const KEYS: Key[] = [
-  { t: T.cutA, cx: 735, cy: 390, s: 2.15 }, // the thinking at the top of the response, room below for the answer
-  { t: 238, cx: 762, cy: 420, s: 2.0 }, // the logos and 8, then the 3, with the answer starting under them
-  { t: 272, cx: 831, cy: 452, s: 1.75 }, // the whole answer as Text
-  { t: T.tapCards, cx: 831, cy: 462, s: 1.75 },
-  { t: T.tapC, cx: 831, cy: 486, s: 1.75 }, // Cards
-  { t: 478, cx: 831, cy: 522, s: 1.45 }, // Compare; then out a little to the whole response (Jacob: zoom out, not scroll)
-  { t: 500, cx: 831, cy: 528, s: 1.45 },
-  { t: T.tap, cx: 640, cy: 800, s: 2.3 }, // and in on the follow-up as it is pressed
-  { t: 560, cx: 831, cy: 900, s: 1.5 }, // out again as the follow-up turn appears
-  { t: 600, cx: 831, cy: 1044, s: 1.75 }, // its steps and its answer
-  { t: T.pushB[0], cx: 831, cy: 1046, s: 1.75 },
-  { t: T.pushB[1], cx: 740, cy: 1066, s: 2.1 }, // onto the questions worth asking
-  { t: T.logo, cx: 738, cy: 1066, s: 2.14 },
+  { t: T.cutA, cx: 735, cy: 380, s: 2.15 }, // the thinking at the top of the response, room below for the answer
+  { t: 250, cx: 762, cy: 400, s: 2.0 }, // the logos and 6, then the 3, with the answer starting under them
+  { t: 278, cx: 831, cy: 420, s: 1.75 }, // the whole answer as Text, names underlined
+  { t: 314, cx: 831, cy: 420, s: 1.75 },
+  { t: 345, cx: 720, cy: 330, s: 2.15 }, // in on the role as its card grows out of the name
+  { t: 392, cx: 720, cy: 334, s: 2.15 },
+  { t: 420, cx: 831, cy: 430, s: 1.75 }, // back out
+  { t: T.tapCards, cx: 831, cy: 440, s: 1.75 },
+  { t: 478, cx: 831, cy: 470, s: 1.75 }, // Cards
+  { t: T.tapC, cx: 831, cy: 476, s: 1.75 },
+  { t: 545, cx: 831, cy: 560, s: 1.42 }, // Compare, jobs side by side; out a little to the whole response
+  { t: 557, cx: 831, cy: 564, s: 1.42 },
+  { t: T.tap, cx: 640, cy: 862, s: 2.3 }, // and in on the follow-up as it is pressed
+  { t: 618, cx: 831, cy: 1000, s: 1.5 }, // out again as the follow-up turn appears
+  { t: 660, cx: 831, cy: 1150, s: 1.75 }, // its steps and its answer
+  { t: T.pushB[0], cx: 831, cy: 1152, s: 1.75 },
+  { t: T.pushB[1], cx: 740, cy: 1192, s: 2.1 }, // onto the questions worth asking
+  { t: T.logo, cx: 738, cy: 1192, s: 2.14 },
 ];
 const camAt = (f: number) => {
   const keys = KEYS.map((q) => ({ t: q.t, cam: { cx: q.cx, cy: q.cy, cw: W / q.s } as PageCam }));
@@ -141,12 +162,15 @@ const camAt = (f: number) => {
 /** The pointer's path, page px: onto Compare in the view switch, then down to the follow-up button (both boxes measured
  *  as the recording clicked them). */
 const PTR: { t: number; x: number; y: number }[] = [
-  { t: 362, x: 1020, y: 560 },
-  { t: T.tapCards - 2, x: 1228, y: 286 }, // Cards
-  { t: 420, x: 1236, y: 300 },
-  { t: T.tapC - 2, x: 1300, y: 286 }, // Compare
-  { t: 488, x: 1180, y: 430 },
-  { t: T.tap - 2, x: 462, y: 851 }, // the follow-up
+  { t: 306, x: 1000, y: 600 },
+  { t: T.hover - 2, x: 446, y: 362 }, // onto the first role named (the recording's own hover)
+  { t: 394, x: 446, y: 362 },
+  { t: 412, x: 1100, y: 560 }, // off it
+  { t: T.tapCards - 2, x: 1264, y: 311 }, // Cards
+  { t: 472, x: 1272, y: 330 },
+  { t: T.tapC - 2, x: 1336, y: 311 }, // Compare
+  { t: 555, x: 1200, y: 540 },
+  { t: T.tap - 2, x: 442, y: 902 }, // the follow-up
 ];
 const TAPS = [T.tapCards, T.tapC, T.tap];
 
@@ -186,7 +210,7 @@ const LogoChip: React.FC<{ p: Pal; size: number }> = ({ p, size }) => {
     </div>
   );
 };
-const chipW = (size: number) => size * 0.86 * (1 + 2 * 0.7) + size * 0.32 + 3;
+const chipW = (size: number) => size * 0.86 * (1 + (LOGOS.length - 1) * 0.7) + size * 0.32 + 3;
 
 const Icon: React.FC<{ d: string[]; size: number; color: string; stroke?: number }> = ({ d, size, color, stroke = 2 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round">
@@ -235,11 +259,37 @@ const ChatBox: React.FC<{ f: number; p: Pal; q: string; riseAt: number; typeAt: 
  *  to advisors"). How a student hunts for this today, four places at once, each in its own shape and crisp: a group
  *  chat, a search, an email to an advisor, a campus forum post. When the CampusAI box rises they all fly into it: all of
  *  that, in one box. Generic on purpose: no search-engine logo, no mail-app screen, no browser around anything. */
-const Piece: React.FC<{ p: Pal; w: number; children: React.ReactNode }> = ({ p, w, children }) => (
-  <div style={{ width: w, padding: "18px 22px", borderRadius: 22, background: p.bubble, border: `1.5px solid ${p.edge}`, fontFamily: SYS, color: p.ink,
-    boxShadow: p === PAL.dark ? "0 18px 40px rgba(0,0,0,0.35)" : "0 18px 40px rgba(60,30,30,0.10)" }}>
-    {children}
-  </div>
+/** Round 7, second note (Jacob: "I want those to look like a real Gmail notification, a message, a Reddit thread...
+ *  people just see random posts and it looks worse, they want to see what they know"). So each piece is drawn the way the
+ *  real app draws it, in that app's own colours: a Gmail notification, an iMessage group chat, a Google search, a Reddit
+ *  post. (This replaced the tinted cards in Muse hues from the same round.) */
+const SF = '-apple-system, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif';
+const GmailM: React.FC<{ size: number }> = ({ size }) => (
+  <svg width={size} height={size * 0.75} viewBox="0 0 48 36">
+    <path d="M3 36h8V16.6L0 8.4V33a3 3 0 0 0 3 3z" fill="#4285F4" />
+    <path d="M37 36h8a3 3 0 0 0 3-3V8.4l-11 8.2z" fill="#34A853" />
+    <path d="M37 2.4v14.2l11-8.2V4.4c0-4.1-4.7-6.4-7.9-4z" fill="#FBBC04" />
+    <path d="M11 16.6V2.4l13 9.8 13-9.8v14.2l-13 9.8z" fill="#EA4335" />
+    <path d="M0 4.4v4l11 8.2V2.4L7.9.4C4.7-2 0 .3 0 4.4z" fill="#C5221F" />
+  </svg>
+);
+const GoogleG: React.FC<{ size: number }> = ({ size }) => (
+  <svg width={size} height={size} viewBox="0 0 48 48">
+    <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z" />
+    <path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.7 6c4.5-4.1 7-10.2 7-17.4z" />
+    <path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z" />
+    <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z" />
+  </svg>
+);
+const Snoo: React.FC<{ size: number }> = ({ size }) => (
+  <svg width={size} height={size} viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="20" fill="#FF4500" />
+    <ellipse cx="20" cy="23" rx="11" ry="7.5" fill="#fff" />
+    <circle cx="29" cy="12" r="2.4" fill="#fff" />
+    <path d="M20 15.5 22 9l7 3" stroke="#fff" strokeWidth={1.6} fill="none" />
+    <circle cx="16" cy="22" r="1.7" fill="#FF4500" /><circle cx="24" cy="22" r="1.7" fill="#FF4500" />
+    <path d="M16 26.2c2.3 1.6 5.7 1.6 8 0" stroke="#FF4500" strokeWidth={1.3} fill="none" strokeLinecap="round" />
+  </svg>
 );
 const SCRAMBLE: { x: number; y: number; at: number; dx: number; dy: number }[] = [
   { x: 380, y: 200, at: 2, dx: -30, dy: -10 }, // the group chat
@@ -251,32 +301,56 @@ const SEARCH_Q = "umd finance events this week";
 const Scramble: React.FC<{ f: number; p: Pal; outAt: number; to: { x: number; y: number } }> = ({ f, p, outAt, to }) => {
   const sq = SCRAMBLE[1];
   const typed = Math.max(0, Math.min(SEARCH_Q.length, Math.floor((f - sq.at - 8) * 1.2)));
+  const dark = p === PAL.dark;
+  const ink = dark ? "#f5f5f7" : "#111";
+  const sub = dark ? "rgba(235,235,245,0.6)" : "rgba(60,60,67,0.6)";
+  const shadow = dark ? "0 20px 44px rgba(0,0,0,0.45)" : "0 20px 44px rgba(40,20,20,0.12)";
   const pieces = [
-    <div key="chat" style={{ display: "flex", gap: 14, alignItems: "flex-end" }}>
-      <div style={{ width: 44, height: 44, borderRadius: "50%", background: `rgba(${RED},0.85)`, color: "#fff", fontFamily: SYS, fontSize: 20, fontWeight: 600,
-        display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>P</div>
-      <div>
-        <div style={{ fontFamily: SYS, fontSize: 18, color: p.soft, marginBottom: 6, marginLeft: 6 }}>Priya · finance kids</div>
-        <Piece p={p} w={440}><div style={{ fontSize: 27, lineHeight: 1.3 }}>anyone know what's actually going on this week?</div></Piece>
+    // iMessage, a group chat: the incoming grey bubble with the sender's name, then a blue reply
+    <div key="chat" style={{ fontFamily: SF, width: 470 }}>
+      <div style={{ fontSize: 17, color: sub, marginLeft: 58, marginBottom: 4 }}>Priya</div>
+      <div style={{ display: "flex", alignItems: "flex-end", gap: 10 }}>
+        <div style={{ width: 42, height: 42, borderRadius: "50%", background: "linear-gradient(180deg,#a8adb8,#868b96)", color: "#fff", fontSize: 18, fontWeight: 600,
+          display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>P</div>
+        <div style={{ padding: "12px 18px", borderRadius: 22, borderBottomLeftRadius: 6, background: dark ? "#3a3a3c" : "#e9e9eb", color: ink, fontSize: 26, lineHeight: 1.28, maxWidth: 400 }}>
+          anyone know what's actually going on this week?
+        </div>
+      </div>
+      <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 8 }}>
+        <div style={{ padding: "10px 18px", borderRadius: 22, borderBottomRightRadius: 6, background: "#0A84FF", color: "#fff", fontSize: 26 }}>no idea lol</div>
       </div>
     </div>,
-    <Piece key="search" p={p} w={500}>
-      <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 27 }}>
-        <svg width={26} height={26} viewBox="0 0 24 24" fill="none" stroke={p.icon} strokeWidth={2.2} strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-        <span>{SEARCH_Q.slice(0, typed)}</span>
-        {typed < SEARCH_Q.length || Math.floor(f / 15) % 2 === 0 ? <span style={{ width: 2.5, height: 30, background: p.ink, opacity: 0.8, marginLeft: -10 }} /> : null}
+    // Google search
+    <div key="search" style={{ width: 520, height: 66, borderRadius: 33, background: dark ? "#303134" : "#fff", boxShadow: dark ? shadow : "0 2px 10px rgba(32,33,36,0.18), " + shadow,
+      border: dark ? "none" : "1px solid #dfe1e5", display: "flex", alignItems: "center", gap: 16, padding: "0 22px", fontFamily: "Arial, Helvetica, sans-serif", fontSize: 25, color: dark ? "#e8eaed" : "#202124" }}>
+      <GoogleG size={28} />
+      <span style={{ whiteSpace: "nowrap" }}>{SEARCH_Q.slice(0, typed)}</span>
+      {typed < SEARCH_Q.length || Math.floor(f / 15) % 2 === 0 ? <span style={{ width: 2, height: 30, background: dark ? "#e8eaed" : "#202124", marginLeft: -12 }} /> : null}
+    </div>,
+    // a Gmail notification, the way the phone shows it
+    <div key="mail" style={{ width: 500, borderRadius: 26, padding: "16px 18px", fontFamily: SF, background: dark ? "rgba(44,44,46,0.96)" : "rgba(255,255,255,0.97)", boxShadow: shadow,
+      display: "flex", gap: 14, color: ink }}>
+      <div style={{ width: 46, height: 46, borderRadius: 11, background: "#fff", boxShadow: "0 0 0 1px rgba(0,0,0,0.06)", display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}><GmailM size={32} /></div>
+      <div style={{ minWidth: 0, flex: 1 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 18, color: sub, marginBottom: 2 }}><span>Gmail</span><span>now</span></div>
+        <div style={{ fontSize: 21, fontWeight: 600 }}>Smith Career Center</div>
+        <div style={{ fontSize: 20, fontWeight: 500 }}>Re: Any recruiting events this week?</div>
+        <div style={{ fontSize: 19, color: sub, lineHeight: 1.3 }}>Thanks for reaching out! We'll get back to you within 3 to 5 business days...</div>
       </div>
-    </Piece>,
-    <Piece key="mail" p={p} w={500}>
-      <div style={{ fontSize: 19, color: p.soft, marginBottom: 8 }}>To: Smith Career Center</div>
-      <div style={{ fontSize: 26, fontWeight: 600, marginBottom: 8 }}>Any recruiting events this week?</div>
-      <div style={{ fontSize: 21, color: p.soft, lineHeight: 1.35 }}>Hi, I'm a junior in finance and wanted to ask what's worth going to before break...</div>
-    </Piece>,
-    <Piece key="post" p={p} w={480}>
-      <div style={{ fontSize: 19, color: p.soft, marginBottom: 8 }}>r/UMD · 2h</div>
-      <div style={{ fontSize: 26, fontWeight: 600, lineHeight: 1.3, marginBottom: 10 }}>What's actually worth going to this week?</div>
-      <div style={{ fontSize: 19, color: p.soft }}>14 comments</div>
-    </Piece>,
+    </div>,
+    // a Reddit post
+    <div key="post" style={{ width: 500, borderRadius: 18, padding: "16px 20px", fontFamily: SF, background: dark ? "#0e1113" : "#fff", border: `1px solid ${dark ? "#2a3236" : "#e5ebee"}`, boxShadow: shadow, color: dark ? "#eef1f3" : "#0f1a1c" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 9, fontSize: 18, marginBottom: 8 }}>
+        <Snoo size={26} /><span style={{ fontWeight: 700 }}>r/UMD</span><span style={{ color: dark ? "#8ba2ad" : "#576f76" }}>· 2 hr. ago</span>
+      </div>
+      <div style={{ fontSize: 25, fontWeight: 700, lineHeight: 1.28, marginBottom: 12 }}>What's actually worth going to this week?</div>
+      <div style={{ display: "flex", gap: 10, fontSize: 17, fontWeight: 600 }}>
+        <span style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 20, background: dark ? "#1f2a2e" : "#e5ebee" }}>
+          <svg width={16} height={16} viewBox="0 0 24 24" fill="#FF4500"><path d="M12 3 3 13h5.5v8h7v-8H21z" /></svg>48</span>
+        <span style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 20, background: dark ? "#1f2a2e" : "#e5ebee" }}>
+          <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinejoin="round"><path d="M4 5h16v11H9l-5 4z" /></svg>14</span>
+      </div>
+    </div>,
   ];
   return (
     <>
@@ -387,11 +461,12 @@ const Film: React.FC<{ theme: Theme }> = ({ theme }) => {
       {[0, 14, 28].map((d) => <Sfx key={`a${d}`} at={T.type1 + d} name="typewriter-hit-soft" volume={0.18} on />)}
       <Sfx at={T.send1} name="switch-tap" volume={0.4} on />
       <Sfx at={T.secs} name="bass-hit-short" volume={0.3} on />
-      <Sfx at={202} name="data-scan" volume={0.2} on />
-      <Sfx at={237} name="paper-slide" volume={0.28} on />
+      <Sfx at={209} name="data-scan" volume={0.2} on />
+      <Sfx at={245} name="paper-slide" volume={0.28} on />
+      <Sfx at={T.hover + 4} name="transition-soft" volume={0.18} on />
       <Sfx at={T.tapCards} name="switch-tap" volume={0.35} on />
       <Sfx at={T.tapC} name="switch-tap" volume={0.35} on />
-      <Sfx at={470} name="swoosh-slow" volume={0.22} on />
+      <Sfx at={530} name="swoosh-slow" volume={0.22} on />
       <Sfx at={T.tap} name="switch-tap" volume={0.4} on />
       <Sfx at={T.pushB[0]} name="swoosh-slow" volume={0.25} on />
       <Sfx at={T.logo + 8} name="bass-hit-short" volume={0.4} on />
