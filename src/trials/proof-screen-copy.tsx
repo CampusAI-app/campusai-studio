@@ -104,8 +104,9 @@ const VO: { at: number; file: string; line: string }[] = [
   { at: 55, file: "vo2", line: "and what's worth your time... letting you know in seconds." },
   { at: 186, file: "vo4", line: "It reads your profile, checks the new roles, and ranks the ones that fit you." },
   { at: 312, file: "vo5", line: "Then see it however you want." },
-  // round 10 (Jacob didn't like "it writes your talking points from what it already knows about you"): the question only
-  { at: 470, file: "vo6", line: "Ask how to get in front of Evercore." },
+  // round 11 (Jacob: "go straight into asking how you get into Evercore... follow questions based on the context"): starts
+  // as Compare lands, and "like how to get in front of Evercore" begins as the follow-up is tapped
+  { at: 401, file: "vo6", line: "Ask follow-ups based on the context... like how to get in front of Evercore." },
   { at: 733, file: "vo7", line: "Campus AI." },
 ];
 const SOUND = false; // the bed and the sound beats, kept in the source
@@ -311,7 +312,16 @@ const SCRAMBLE: { x: number; y: number; at: number; dx: number; dy: number }[] =
   { x: 1540, y: 210, at: 10, dx: 30, dy: -10 }, // the search
   { x: 390, y: 845, at: 18, dx: -30, dy: 10 }, // the email to an advisor
   { x: 1530, y: 850, at: 26, dx: 30, dy: 10 }, // the forum post
+  // round 11 (Jacob: "I could rather show UMD logos... like the floaty things around"): UMD marks float in the gaps too
+  { x: 960, y: 150, at: 6, dx: 0, dy: -14 }, // the UMD mark
+  { x: 175, y: 530, at: 14, dx: -24, dy: 0 }, // the Maryland M
+  { x: 960, y: 890, at: 22, dx: 0, dy: 14 }, // the flag
 ];
+const Badge: React.FC<{ src: string; round?: boolean; tilt: number; shadow: string }> = ({ src, round, tilt, shadow }) => (
+  <div style={{ width: 112, height: 112, borderRadius: round ? "50%" : 26, overflow: "hidden", background: "#fff", boxShadow: shadow, transform: `rotate(${tilt}deg)` }}>
+    <Img src={staticFile(`screen-copy/logos/${src}`)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+  </div>
+);
 const SEARCH_Q = "umd finance events this week";
 const Scramble: React.FC<{ f: number; p: Pal; outAt: number; to: { x: number; y: number } }> = ({ f, p, outAt, to }) => {
   const sq = SCRAMBLE[1];
@@ -366,6 +376,9 @@ const Scramble: React.FC<{ f: number; p: Pal; outAt: number; to: { x: number; y:
           <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinejoin="round"><path d="M4 5h16v11H9l-5 4z" /></svg>14</span>
       </div>
     </div>,
+    <Badge key="umd" src="umd.png" tilt={-6} shadow={shadow} />,
+    <Badge key="m" src="maryland-athletics.png" tilt={5} shadow={shadow} />,
+    <Badge key="flag" src="smith-school.png" round tilt={0} shadow={shadow} />,
   ];
   return (
     <>
