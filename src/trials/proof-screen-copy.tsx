@@ -16,7 +16,7 @@
  * Product: the real /ai page of campusai-demo recorded at real speed on 2026-11-25 (public/post-desk-flow/chat2, from
  * post-desk-flow). The question and answer are the demo's own (films/post-desk-flow/facts.md). Never sped up, so
  * "In seconds." is what the recording shows: about 2.2 s from send to the first words of the answer.
- *   npx remotion render src/trials/proof-screen-copy-entry.tsx ProofScreenCopy-9x16 out/proof-screen-copy.mp4
+ *   npx remotion render src/trials/proof-screen-copy-entry.tsx ProofScreenCopy-16x9 out/proof-screen-copy.mp4
  */
 import React from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
@@ -29,8 +29,8 @@ import rec from "../../public/post-desk-flow/chat2/frames.json";
 
 export const PSC_FPS = 30;
 export const PSC_FRAMES = 410;
-const W = 1080;
-const H = 1920;
+const W = 1920; // 16:9 (Jacob, 2026-12-03: "maybe we do the 16x9 format instead for this")
+const H = 1080;
 const RED = "217, 32, 46";
 const inter = loadInter("normal", { weights: ["500", "600"], subsets: ["latin"] }).fontFamily;
 
@@ -67,17 +67,15 @@ const recAt = (t: number) => {
 /* the camera over the 1440 x 900 page (CSS px): centre and scale, eased between keys */
 type Key = { t: number; cx: number; cy: number; s: number };
 const KEYS: Key[] = [
-  { t: T.chat, cx: 500, cy: 815, s: 2.4 }, // the chat box, the question typing
-  { t: 176, cx: 520, cy: 815, s: 2.5 },
-  { t: T.whip[0], cx: 520, cy: 815, s: 2.5 },
-  { t: T.whip[1], cx: 1120, cy: 135, s: 2.4 }, // whip up onto the sent question
-  { t: 214, cx: 1110, cy: 138, s: 2.45 },
-  { t: 236, cx: 560, cy: 178, s: 2.4 }, // across to the steps ("Checking your degree audit")
-  { t: T.stream, cx: 565, cy: 185, s: 2.35 },
-  { t: T.ride[1], cx: 590, cy: 300, s: 2.05 }, // ride down with the answer as it streams
-  { t: T.push[0], cx: 590, cy: 310, s: 2.05 },
-  { t: T.push[1], cx: 540, cy: 262, s: 2.6 }, // push onto BMGT434, its start on the left edge
-  { t: T.cut, cx: 534, cy: 262, s: 2.7 },
+  { t: T.chat, cx: 640, cy: 812, s: 2.3 }, // the chat box, the question typing
+  { t: 176, cx: 660, cy: 812, s: 2.4 },
+  { t: T.whip[0], cx: 660, cy: 812, s: 2.4 },
+  { t: T.whip[1], cx: 900, cy: 190, s: 1.75 }, // whip up onto the sent question and the steps beside it
+  { t: T.stream, cx: 880, cy: 200, s: 1.8 },
+  { t: T.ride[1], cx: 760, cy: 340, s: 1.6 }, // ride down with the answer as it streams
+  { t: T.push[0], cx: 760, cy: 345, s: 1.6 },
+  { t: T.push[1], cx: 650, cy: 262, s: 2.35 }, // push onto BMGT434, its start near the left edge
+  { t: T.cut, cx: 645, cy: 262, s: 2.45 },
 ];
 const camAt = (f: number) => {
   // camAlong works on {cx, cy, cw}; carry the scale as a view width
@@ -94,9 +92,9 @@ const SparkChip: React.FC<{ f: number; size: number }> = ({ f, size }) => (
 
 const Words: React.FC<{ f: number }> = ({ f }) => (
   <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 45% at 50% 50%, #12070a 0%, #050304 70%)`, justifyContent: "center", alignItems: "center" }}>
-    {f < T.l2 ? <TrackIn f={f} at={T.l1} text="Ask [spark] what to *take *next." font={inter} size={58} weight={500} stagger={6} chips={{ spark: <SparkChip f={f} size={58} /> }} /> : null}
-    {f >= T.l2 && f < T.l3 ? <TrackIn f={f} at={T.l2} text="And get a *real answer" font={inter} size={46} weight={500} stagger={4} /> : null}
-    {f >= T.l3 ? <TrackIn f={f} at={T.l3} text="In seconds." font={inter} size={104} weight={500} stagger={5} shrinkAt={T.l3Out} shrinkTo={0.6} /> : null}
+    {f < T.l2 ? <TrackIn f={f} at={T.l1} text="Ask [spark] what to *take *next." font={inter} size={66} weight={500} stagger={6} chips={{ spark: <SparkChip f={f} size={66} /> }} chipWidth={99} /> : null}
+    {f >= T.l2 && f < T.l3 ? <TrackIn f={f} at={T.l2} text="And get a *real answer" font={inter} size={52} weight={500} stagger={4} /> : null}
+    {f >= T.l3 ? <TrackIn f={f} at={T.l3} text="In seconds." font={inter} size={118} weight={500} stagger={5} shrinkAt={T.l3Out} shrinkTo={0.6} /> : null}
   </AbsoluteFill>
 );
 
@@ -111,7 +109,7 @@ const Chat: React.FC<{ f: number }> = ({ f }) => {
     <AbsoluteFill style={{ background: "#050304" }}>
       <div style={{ position: "absolute", left: W / 2 - cx * s, top: H / 2 - cy * s, width: 1440 * s, height: 900 * s, opacity: fadeIn,
         filter: blur > 0.2 ? `blur(${blur}px)` : undefined, transform: `scale(${1 - press * 0.012})`, transformOrigin: `${cx * s}px ${cy * s}px`,
-        WebkitMaskImage: "linear-gradient(180deg, transparent 0%, #000 7%, #000 93%, transparent 100%)", maskImage: "linear-gradient(180deg, transparent 0%, #000 7%, #000 93%, transparent 100%)" }}>
+        WebkitMaskImage: "linear-gradient(180deg, transparent 0%, #000 4%, #000 96%, transparent 100%)", maskImage: "linear-gradient(180deg, transparent 0%, #000 4%, #000 96%, transparent 100%)" }}>
         <Img src={staticFile(recAt(t))} style={{ width: "100%", height: "100%" }} />
       </div>
     </AbsoluteFill>
@@ -123,7 +121,7 @@ const End: React.FC<{ f: number }> = ({ f }) => {
   return (
     <AbsoluteFill style={{ background: "#050304" }}>
       <AbsoluteFill style={{ background: `radial-gradient(ellipse 60% 25% at 50% 52%, rgba(${RED},${0.35 * glow}) 0%, rgba(0,0,0,0) 70%)` }} />
-      <SparkLockup f={f} at={T.star} typeAt={T.type} homeAt={T.home} cx={W / 2} cy={H / 2} width={620} id="e" />
+      <SparkLockup f={f} at={T.star} typeAt={T.type} homeAt={T.home} cx={W / 2} cy={H / 2} width={560} id="e" />
     </AbsoluteFill>
   );
 };

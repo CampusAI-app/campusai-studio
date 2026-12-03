@@ -78,7 +78,7 @@ capabilities as pills stacking under one phrase.
   wordmark after it. Proof `ProofDeskSeries-9x16` (src/trials/proof-desk-series.tsx).
   Jacob, 2026-12-03: copy only what plays on the screen, full frame, no room: the words tracking in (a picture can
   stand in for a word, as their faces did), a hard cut into the real chat answering at real speed, then the logo.
-  Worked example `ProofScreenCopy-9x16` (src/trials/proof-screen-copy.tsx).
+  Worked example `ProofScreenCopy-16x9` (src/trials/proof-screen-copy.tsx), wide because the chat is a desktop page.
   **Desk grid world** (2026-12-01, XZE Creative's desk reel; Jacob: "I love this look"; the sent reel was gone from
   Instagram, the room read from XZE's sibling desk reel): inside the same room, a 3D world on the screen, a grid floor in
   the brand colour flying toward camera, the real tool marks (ELMS-Canvas, Testudo, TerpLink, PlanetTerp) orbiting above
