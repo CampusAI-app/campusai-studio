@@ -29,6 +29,25 @@ ask for the video saved or screen-recorded and run it with the file.
 
 Before making anything new, check `src/copies/`: if this look was already copied, reuse it.
 
+**Then check the shelf.** About 80 parts in `src/kit/effects/` were built from reels Jacob sent
+to Muse, read frame by frame. The top of each file names the reel and what he loved about it.
+Scan them with `head -4 src/kit/effects/*.tsx`. If a part already does the move in this video,
+start from it instead of building it again. Where to look first, by what the video does:
+
+- **How things move:** `MorphChain` (every element turns into the next, no cuts), `IslandMorph`
+  (one pill that morphs), `OneTake` (one continuous camera move), `ConstantMotion` (always
+  something moving to catch the eye), `Settle` (ultra-smooth dark UI motion), `TrackIn` (words
+  that glide into place)
+- **Backgrounds and settings:** `PastelLaunch` (its `PastelVoid` is the soft drifting pastel
+  background), `FrostDepth` (frosted depth), `ScreenStage` (a film playing on a monitor in a real
+  room), `DotGlobe`
+- **Icons and words:** `InlineIcon` (an app icon dropping into a sentence), `LaunchType` (bold
+  display type that builds), `KaraokeKeyword` and `PlacedCaptions` (captions)
+- **Sound:** `SoundStack` (many small sounds placed on every move) and `src/system/sound/`
+
+These parts default to our colours and fonts. In a copy, restyle them to the reference's look
+(step 3); never let a part's defaults pull it back to ours.
+
 ## 2. Say what you see, in a few lines
 
 - **The look:** the background, colours, type, texture, how full the frame is.
