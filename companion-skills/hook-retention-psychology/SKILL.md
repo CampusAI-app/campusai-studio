@@ -42,6 +42,26 @@ Write ten openings, keep three, post one. Each opening should pull at least one 
 
 **The 5-part story in about 45 s (2026-11-25, @byjacksonsword).** Hook with a specific goal or problem; rising action (show the effort, most b-roll here); a second conflict that re-hooks (something goes wrong, the timeline shrinks); the climax where it is pulled off, on the music's lift; the resolution that pays it off. The second conflict is the part most people skip.
 
+**Paint the scene, not the features (2026-12-04, Muse send, TikTok @pr0ject47, a talk to camera framed as David
+Ogilvy).** People forget a list and keep a picture. Say the product two ways in one video: first the feature list,
+fast and flat, then "or I could tell you about" and one real moment the viewer can see (the time, the place, the small
+physical detail, the thought they have). End on the line that names what they are really after. The contrast is the
+hook: the list is the setup, the scene is the payoff. Rules for ours:
+- The scene is one moment, present tense, second person or first person, no product words in it until the product
+  quietly does its part. Three or four concrete details, each one a thing the product really did.
+- The feature list is real too. Read it like a spec sheet so the scene lands harder, never mock it.
+- CampusAI is free to students, so never "what you're paying for". Say what they get back (their Sunday night).
+- A time or result in the scene is a claim. Use the real one from the real run.
+
+Applied once, the CampusAI line "what does CampusAI do?":
+- Before: "It reads your degree audit, ranks jobs against your profile, pulls every campus event and plans your
+  semester." True, and gone from memory in five seconds.
+- After: "Or I could tell you about Sunday. Nine at night, registration opens Monday, and I haven't looked. I open one
+  tab and spring is already laid out, every class still counting toward my degree. Under it, two events this week
+  worth leaving my room for, and an internship that fits my major, with the reason why. I close the laptop before
+  ten." Close: "Nobody wants a list of features. You want your Sunday night back." Format and shoot notes are in
+  `skill/lanes/talking-heads.md`, "Two ways to say it".
+
 ## Hook formulas, tools and the swipe loop (harvested 2026-10-25)
 
 From Jake Schincariol's Instagram agent pack (MIT). Vendored, not installed:

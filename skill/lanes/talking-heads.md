@@ -218,3 +218,19 @@ own story into it.
   no-person motion cut with designed cards was rejected. She films on her own phone's front camera, asks CampusAI on
   her own account, and the insets are her real screenshots of each program page and her real screen recording. Shoot
   sheet: `~/Desktop/Desk/CampusAI programs you are missing talking head shoot sheet.pdf`.
+- **Two ways to say it (2026-12-04, TikTok @pr0ject47/video/7709835771955432734, 52.3 s, framed as David Ogilvy on
+  brand storytelling; Jacob: "let's do one of these for campus ai").** One person talks to camera and says the product
+  twice: a feature list, then a painted scene, then the moral. Measured: only three shots in 52 s. Wide, standing at
+  the window, 0 to 8.6 s, for the problem ("Don't give me a list of features... paint me a picture"); a hard cut to
+  wide seated in an armchair 8.6 to 43.6 s, one held shot for both versions; a hard cut to a tighter seated framing
+  43.6 to 52.3 s for the moral ("stop describing what your product does"). The body does the cutting the edit does
+  not: hands clasped and leaning in for the spec list (18 to 25 s, "foam, seven zones of support, 10-year warranty"),
+  then leaning back with eyes up as the scene starts (25.3 s, "Or you could say it's six in the morning", peaking at
+  31 to 36 s). Captions are two or three words a phrase, yellow italic, low in the picture, a new phrase every 0.5 to
+  1 s; a two-line title (white with one blue key word) sits in the black band above for the whole video. Why it works:
+  the words are the visual change, so it breaks our "change something every 2 to 3 s" rule and still holds; the list
+  sets up the scene and the scene is the payoff. For CampusAI: a UMD student, own words, three framings on a phone,
+  the spec list read flat, the scene told leaning back, the product's real screens only as two or three short inserts
+  inside the scene (the planned spring, the event, the job with its why), never during the list. Script and rule:
+  `companion-skills/hook-retention-psychology`, "Paint the scene, not the features". Shoot sheet:
+  `~/Desktop/Desk/CampusAI two ways to say it shoot sheet.pdf`.
