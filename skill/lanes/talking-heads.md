@@ -229,8 +229,12 @@ own story into it.
   31 to 36 s). Captions are two or three words a phrase, yellow italic, low in the picture, a new phrase every 0.5 to
   1 s; a two-line title (white with one blue key word) sits in the black band above for the whole video. Why it works:
   the words are the visual change, so it breaks our "change something every 2 to 3 s" rule and still holds; the list
-  sets up the scene and the scene is the payoff. For CampusAI: a UMD student, own words, three framings on a phone,
-  the spec list read flat, the scene told leaning back, the product's real screens only as two or three short inserts
-  inside the scene (the planned spring, the event, the job with its why), never during the list. Script and rule:
-  `companion-skills/hook-retention-psychology`, "Paint the scene, not the features". Shoot sheet:
-  `~/Desktop/Desk/CampusAI two ways to say it shoot sheet.pdf`.
+  sets up the scene and the scene is the payoff. **For CampusAI it is a series, "The Advisor" (Jacob, 2026-12-04: "I want
+  to take that video idea of this AI speaking in this thing that looks old... about advice... and how you could use
+  these tools").** An invented 1960s man (Gemini still, never a lookalike of a real actor: Gemini drifts every
+  "handsome 1960s ad man" prompt to one famous face, so describe the face, not the type) gives one piece of college
+  advice per episode, and CampusAI enters two-thirds in as how you do it today. Talking clips come from Flow, Omni 1.2
+  Flash, start frame = the still, 8 s per line, 24 credits each, one take per prompt. Kept from the original: the
+  title band, yellow italic phrase captions, three framings with hard cuts. Added: real product pop-ups (never
+  mockups) below the picture only while he names CampusAI, then the logo. Post with the AI-generated label on.
+  Episode 1 (internships): `src/advisor/`, timings from `scripts/advisor-edit.py`.

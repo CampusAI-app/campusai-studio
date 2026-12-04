@@ -1,0 +1,200 @@
+{
+ "segments": [
+  {
+   "src": "clip1.mp4",
+   "from": 0.34,
+   "to": 7.72
+  },
+  {
+   "src": "clip2.mp4",
+   "from": 0.26,
+   "to": 7.15
+  },
+  {
+   "src": "clip3.mp4",
+   "from": 1.48,
+   "to": 6.54
+  },
+  {
+   "src": "clip4.mp4",
+   "from": 0.5,
+   "to": 7.02
+  },
+  {
+   "src": "clip4b.mp4",
+   "from": 0.8,
+   "to": 4.92
+  },
+  {
+   "src": "clip5.mp4",
+   "from": 1.26,
+   "to": 7.99,
+   "zoom": 1.45,
+   "fx": 0.5,
+   "fy": 0.28
+  }
+ ],
+ "captions": [
+  {
+   "text": "You want the internship?",
+   "start": 0.11,
+   "end": 1.36
+  },
+  {
+   "text": "Then stop applying",
+   "start": 1.36,
+   "end": 2.38
+  },
+  {
+   "text": "to everything.",
+   "start": 2.38,
+   "end": 3.81
+  },
+  {
+   "text": "Two hundred applications",
+   "start": 3.81,
+   "end": 4.86
+  },
+  {
+   "text": "isn't a plan.",
+   "start": 4.86,
+   "end": 6.31
+  },
+  {
+   "text": "It's a lottery ticket.",
+   "start": 6.31,
+   "end": 7.38
+  },
+  {
+   "text": "Here's what I'd do.",
+   "start": 7.52,
+   "end": 8.67
+  },
+  {
+   "text": "Pick ten.",
+   "start": 8.67,
+   "end": 10.07
+  },
+  {
+   "text": "Ten roles",
+   "start": 10.07,
+   "end": 10.72
+  },
+  {
+   "text": "that actually fit",
+   "start": 10.72,
+   "end": 11.5
+  },
+  {
+   "text": "who you are.",
+   "start": 11.5,
+   "end": 12.72
+  },
+  {
+   "text": "Know why each one fits.",
+   "start": 12.72,
+   "end": 14.27
+  },
+  {
+   "text": "Now, in my day,",
+   "start": 14.39,
+   "end": 16.14
+  },
+  {
+   "text": "you'd spend",
+   "start": 16.14,
+   "end": 16.74
+  },
+  {
+   "text": "a whole semester",
+   "start": 16.74,
+   "end": 17.49
+  },
+  {
+   "text": "in the career office,",
+   "start": 17.49,
+   "end": 18.34
+  },
+  {
+   "text": "finding those ten.",
+   "start": 18.34,
+   "end": 19.33
+  },
+  {
+   "text": "Today, you ask CampusAI.",
+   "start": 19.43,
+   "end": 22.63
+  },
+  {
+   "text": "It reads your major,",
+   "start": 22.63,
+   "end": 23.78
+  },
+  {
+   "text": "your classes,",
+   "start": 23.78,
+   "end": 24.93
+  },
+  {
+   "text": "your resume,",
+   "start": 24.93,
+   "end": 25.85
+  },
+  {
+   "text": "And it tells you",
+   "start": 26.0,
+   "end": 26.95
+  },
+  {
+   "text": "which roles fit you,",
+   "start": 26.95,
+   "end": 29.1
+  },
+  {
+   "text": "and why.",
+   "start": 29.1,
+   "end": 29.97
+  },
+  {
+   "text": "So stop counting",
+   "start": 30.06,
+   "end": 30.91
+  },
+  {
+   "text": "applications.",
+   "start": 30.91,
+   "end": 32.86
+  },
+  {
+   "text": "Start counting",
+   "start": 32.86,
+   "end": 33.61
+  },
+  {
+   "text": "the ones that fit.",
+   "start": 33.61,
+   "end": 36.7
+  }
+ ],
+ "pops": [
+  {
+   "src": "pop-match.jpg",
+   "start": 20.03,
+   "end": 25.85,
+   "w": 900
+  },
+  {
+   "src": "pop-why.jpg",
+   "start": 26.95,
+   "end": 29.97,
+   "w": 980
+  }
+ ],
+ "logoAt": 34.66,
+ "total": 36.7,
+ "title": [
+  "He explains internships",
+  "in 40 seconds"
+ ],
+ "accent": "internships"
+}
