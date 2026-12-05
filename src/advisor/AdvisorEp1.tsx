@@ -57,22 +57,45 @@ const Title: React.FC = () => {
   );
 };
 
+// Old-footage look (2026-12-05, Jacob: "too good a quality... see how it's a little grainy?"). Measured on the
+// original: about 3 to 10 times less fine detail than the Flow clips (Laplacian variance at the same size), the look
+// of standard-definition film blown up, darker and warmer than the clips. So the picture is softened, darkened and warmed,
+// and carries moving grain and a soft vignette. Type and pop-ups stay sharp, as the original's overlays are.
+const SOFT = 1.7; // px blur at 1080 wide: soft, not out of focus
+const GRAIN = 0.65;
+
+const Grain: React.FC = () => {
+  const f = useCurrentFrame();
+  const seed = (f * 7919) % 997; // new grain every frame
+  const id = `adv-grain-${seed}`;
+  return (
+    <svg width={W} height={PIC_H} style={{ position: "absolute", inset: 0, opacity: GRAIN, mixBlendMode: "overlay" }}>
+      <filter id={id}><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves={2} seed={seed} /><feColorMatrix type="saturate" values="0" /><feComponentTransfer><feFuncR type="linear" slope="2.6" intercept="-0.8" /><feFuncG type="linear" slope="2.6" intercept="-0.8" /><feFuncB type="linear" slope="2.6" intercept="-0.8" /></feComponentTransfer></filter>
+      <rect width={W} height={PIC_H} filter={`url(#${id})`} />
+    </svg>
+  );
+};
+
 const Picture: React.FC = () => {
   let at = 0;
   return (
     <div style={{ position: "absolute", top: PIC_TOP, left: 0, width: W, height: PIC_H, overflow: "hidden", background: "#000" }}>
-      {E.segments.map((s, i) => {
-        const dur = sec(s.to - s.from);
-        const from = at;
-        at += dur;
-        const z = s.zoom ?? 1;
-        return (
-          <Sequence key={i} from={from} durationInFrames={dur}>
-            <OffthreadVideo src={staticFile(`${DIR}/${s.src}`)} startFrom={sec(s.from)}
-              style={{ width: W, height: PIC_H, transform: `scale(${z})`, transformOrigin: `${(s.fx ?? 0.5) * 100}% ${(s.fy ?? 0.5) * 100}%` }} />
-          </Sequence>
-        );
-      })}
+      <div style={{ position: "absolute", inset: 0, filter: `blur(${SOFT}px) contrast(1.06) saturate(0.95) sepia(0.2) brightness(0.88)`, transform: "scale(1.03)" }}>
+        {E.segments.map((s, i) => {
+          const dur = sec(s.to - s.from);
+          const from = at;
+          at += dur;
+          const z = s.zoom ?? 1;
+          return (
+            <Sequence key={i} from={from} durationInFrames={dur}>
+              <OffthreadVideo src={staticFile(`${DIR}/${s.src}`)} startFrom={sec(s.from)}
+                style={{ width: W, height: PIC_H, transform: `scale(${z})`, transformOrigin: `${(s.fx ?? 0.5) * 100}% ${(s.fy ?? 0.5) * 100}%` }} />
+            </Sequence>
+          );
+        })}
+      </div>
+      <Grain />
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(20,10,0,0.5) 100%)" }} />
     </div>
   );
 };
