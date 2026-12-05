@@ -235,6 +235,8 @@ own story into it.
   "handsome 1960s ad man" prompt to one famous face, so describe the face, not the type) gives one piece of college
   advice per episode, and CampusAI enters two-thirds in as how you do it today. Talking clips come from Flow, Omni 1.2
   Flash, start frame = the still, 8 s per line, 24 credits each, one take per prompt. Kept from the original: the
-  title band, yellow italic phrase captions, three framings with hard cuts. Added: real product pop-ups (never
+  title band, yellow italic phrase captions, three framings with hard cuts, and the old-film picture (Jacob,
+  2026-12-05: "too good a quality... a little grainy"): soften about 1.7 px, darken and warm, moving grain on top, type
+  and pop-ups left sharp. Added: real product pop-ups (never
   mockups) below the picture only while he names CampusAI, then the logo. Post with the AI-generated label on.
   Episode 1 (internships): `src/advisor/`, timings from `scripts/advisor-edit.py`.
