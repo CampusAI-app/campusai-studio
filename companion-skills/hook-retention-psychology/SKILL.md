@@ -42,6 +42,28 @@ Write ten openings, keep three, post one. Each opening should pull at least one 
 
 **The 5-part story in about 45 s (2026-11-25, @byjacksonsword).** Hook with a specific goal or problem; rising action (show the effort, most b-roll here); a second conflict that re-hooks (something goes wrong, the timeline shrinks); the climax where it is pulled off, on the music's lift; the resolution that pays it off. The second conflict is the part most people skip.
 
+**Three in-person hooks, shot as one take each (2026-12-05, Muse send, TikTok @thecreatorquest_, a 23 s compilation
+of three viral clips).** All three are filmed in person, with no edit tricks, which is why they suit a campus. Each one
+is a different way to open a loop in the first frame:
+- **Curiosity: an odd thing in frame that nobody explains.** A donut lies on the floor at a gym door while two men shake
+  hands and walk in past it (@elvisfisher). The action is ordinary; the object is the question. Keep the odd thing in
+  the first frame and in the foreground, and never point at it. Honest version: the object is really there, and it
+  belongs to the story even if the clip never says how.
+- **Delayed payoff: the sentence lands with the picture.** A man stands in a yard while captions go word by word, one
+  word about every half second, then he squats and waits, and a Subaru drives in behind him on the final word
+  (@_robertburger). Locked-off camera, the subject waiting, the payoff entering from the background on the last word.
+  The viewer stays to finish the sentence. Honest version: what arrives is the real thing the sentence promised.
+- **Stitch, then re-stage.** A stranger's viral fall onto a sidewalk A-frame, cut on the same pose to a librarian lying
+  next to her own library's A-frame, who stands up holding it: "Library cards are for everyone" (@cityofmarionlibraries).
+  Borrow a moment people already know, match the pose exactly on the cut, then turn it into your message. Use it within
+  days of the original peaking, credit it with the platform's stitch or a tag, and copy the pose, never the footage.
+- **How the label lands.** In the compilation each type name punches in over the clip at about 1.5 times size and
+  settles in half a second, two lines, the key word in a heavy italic. A part for explainers, not for our own posts.
+For CampusAI the delayed payoff fits best: a student waits on McKeldin Mall while the captions say what CampusAI told
+them this week, and the real thing (the event, the free food, the club) arrives behind them on the last word. The
+thing that arrives has to be a real recommendation from a real run. Research and the full idea:
+`~/Desktop/Desk/Three in-person hooks for CampusAI (Dec 5).docx`.
+
 **Paint the scene, not the features (2026-12-04, Muse send, TikTok @pr0ject47, a talk to camera framed as David
 Ogilvy).** People forget a list and keep a picture. Say the product two ways in one video: first the feature list,
 fast and flat, then "or I could tell you about" and one real moment the viewer can see (the time, the place, the small
