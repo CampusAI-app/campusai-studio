@@ -64,7 +64,15 @@ ideas on shares, comments, saves and follows. Wait 48 hours.
    names what it borrows and from whom (a post link), the opening line or first shot, what it
    tests, and which reel type it is. Ideas are hers to take or leave.
 5. Rewrite the playbook if any lesson moved, any trial finished, or a new idea is worth keeping.
-6. Tell her in two or three lines, plain words, no numbers dump.
+6. Tell her in two or three lines, plain words, no numbers dump. If any reel is due for its Story
+   share (below), say which, first.
+
+**The Story share waits a day (Jacob, 12/06).** Our own share of a reel to the CampusAI Story
+happens the day after it posts, never the same day, so day-one numbers come from strangers on the
+Reels tab. In the daily read, list every reel posted to followers in the last 20 to 48 hours and
+ask her whether each has gone to the Story yet; she shares it in the Instagram app. A reel posted
+today is not shared today, even if she asks: remind her of the rule, and if she still wants it, it
+is her call. A precaution, not a proven lesson (the playbook's "Posting rules" says why).
 
 **Once a week** (Mondays, or when she asks): the pages the API cannot read, listed under
 `watch_by_hand` in `competitors.json` (UMD meme pages). Open each with Claude in Chrome on her
