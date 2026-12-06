@@ -16,8 +16,7 @@ import React from "react";
 import { AbsoluteFill, Composition, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { loadFont as loadPoppins } from "@remotion/google-fonts/Poppins";
 import { loadFont as loadMontserrat } from "@remotion/google-fonts/Montserrat";
-import { brand as getBrand, camAlong, clampCam, FlowRecording, LogoEnd, PointerAt, pointerAt, toCanvas } from "../kit";
-import type { PageCam } from "../kit";
+import { brand as getBrand, FlowRecording, LogoEnd, PointerAt, pointerAt } from "../kit";
 import chatRec from "../../public/advisor-ep1-chat/flow/frames.json";
 import jobsRec from "../../public/advisor-ep1-jobs/flow/frames.json";
 import edit from "../../public/advisor-ep1/edit.json";
@@ -103,8 +102,8 @@ const Picture: React.FC = () => {
   );
 };
 
-// over the product the captions sit low, clear of what the camera is showing
-const CAP_AWAY = 1480;
+// over the product the captions sit in the black under it
+const CAP_AWAY = 1560;
 
 const Caption: React.FC = () => {
   const f = useCurrentFrame();
@@ -113,52 +112,26 @@ const Caption: React.FC = () => {
   if (!c) return null;
   const away = E.cutaways.some((x) => t >= x.start && t < x.end);
   return (
-    <>
-    {away && <div style={{ position: "absolute", left: 0, right: 0, top: CAP_AWAY - 90, height: 250,
-      background: "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.62) 35%, rgba(0,0,0,0.62) 65%, rgba(0,0,0,0) 100%)" }} />}
     <div style={{ position: "absolute", top: away ? CAP_AWAY : PIC_TOP + PIC_H - 104, left: 40, right: 40, textAlign: "center", fontFamily: MONT,
       fontStyle: "italic", fontWeight: 600, fontSize: 50, color: "#F5E663",
       textShadow: "0 2px 0 rgba(0,0,0,0.85), 0 0 12px rgba(0,0,0,0.75)" }}>
       {c.text}
     </div>
-    </>
   );
 };
 
-// The cutaway: the real CampusAI web page, full screen and never shrunk (2026-12-05, Jacob on round 4: "you're trying to
-// fit it into a screen... it shrinks it... make sure you don't try to shrink it", then "this is supposed to be a web").
-// The demo is recorded as a laptop page (1280 x 800, 3x sharp, npm run flow advisor-ep1-chat / advisor-ep1-jobs) and a
-// camera moves over it, filling the 9:16 frame: the view is at most 450 page px wide, so the page shows at 2.4x or more,
-// bigger than it looks on a laptop. The camera goes where he is talking: the question, the pipeline, the cards, Text,
-// Compare, then Job Match. Camera keys are in recording seconds, so a re-cut of the edit keeps them.
-// Job Match (1180 x 800 page, so "Why this fits you" fits the view): the list's top match, then across to its
-// "Why this fits you" as the page scrolls (2.8 s)
-const JOBS_CAM: { t: number; cam: PageCam }[] = [
-  { t: 0, cam: { cx: 435, cy: 400, cw: 450 } },
-  { t: 2.3, cam: { cx: 435, cy: 400, cw: 450 } },
-  { t: 3.0, cam: { cx: 872, cy: 400, cw: 450 } },
-];
-// The chat (1280 x 800 page, recording seconds): the box as the question is typed, then along the pipeline, the
-// Capital One card then Deloitte's, the Text answer's first role, and Compare's Capital One column then Deloitte's.
-const at = (cx: number, cw = 450, cy = 400): PageCam => ({ cx, cy, cw });
-const CHAT_CAM: { t: number; cam: PageCam }[] = [
-  { t: 0, cam: at(450, 400, 445) },
-  { t: 4.55, cam: at(450, 400, 445) },
-  { t: 4.75, cam: at(490) },
-  { t: 5.15, cam: at(490) },
-  { t: 5.65, cam: at(660) },
-  { t: 6.2, cam: at(535) },
-  { t: 7.3, cam: at(535) },
-  { t: 8.0, cam: at(1013) },
-  { t: 16.8, cam: at(512) },
-  { t: 20.7, cam: at(535) },
-  { t: 21.7, cam: at(535) },
-  { t: 22.4, cam: at(1010) },
-];
+// The cutaway: the real CampusAI web page (2026-12-05). Round 5 filled the screen with a camera panning over it; Jacob:
+// "the zoom is a little weird, especially on the compare, the list and the cards... I'd rather just be small... it could
+// just be a black screen to actually make it fit". So each recording is shown whole across the width, one fixed
+// framing, no zoom and no pan, on black, under the title band, with the captions in the black below. The demo is
+// recorded as a laptop page at 3x (npm run flow advisor-ep1-chat / advisor-ep1-jobs). Nothing is cropped off the side.
+const CUT_TOP = 600;
 type Rec = { vw: number; vh: number; moves?: Parameters<typeof pointerAt>[0] };
-const RECS: Record<Cut["kind"], { src: string; file: Rec; keys: { t: number; cam: PageCam }[] }> = {
-  chat: { src: "advisor-ep1-chat/flow/frames.json", file: chatRec as Rec, keys: CHAT_CAM },
-  jobs: { src: "advisor-ep1-jobs/flow/frames.json", file: jobsRec as Rec, keys: JOBS_CAM },
+// the framing: the page from x0 to x1 fills the width (the chat: 1280 wide, the conversation and its box; Job Match:
+// 1180 wide, the list and the job beside it)
+const RECS: Record<Cut["kind"], { src: string; file: Rec; x0: number; x1: number }> = {
+  chat: { src: "advisor-ep1-chat/flow/frames.json", file: chatRec as Rec, x0: 250, x1: 1250 },
+  jobs: { src: "advisor-ep1-jobs/flow/frames.json", file: jobsRec as Rec, x0: 240, x1: 1160 },
 };
 
 const Cutaway: React.FC<{ c: Cut }> = ({ c }) => {
@@ -168,19 +141,18 @@ const Cutaway: React.FC<{ c: Cut }> = ({ c }) => {
   if (f < a || f >= b) return null;
   const r = RECS[c.kind];
   const rt = (c.from ?? 0) + ((f - a) / FPS) * (c.speed ?? 1);
-  const view = { x: 0, y: 0, w: W, h: H };
-  const cam = clampCam(camAlong(rt, r.keys), { w: r.file.vw, h: r.file.vh }, { w: W, h: H });
-  const s = W / cam.cw;
+  const s = W / (r.x1 - r.x0);
   const pt = r.file.moves?.length ? pointerAt(r.file.moves, rt) : null;
-  const at = pt?.p ? toCanvas(cam, view, pt.p.x, pt.p.y) : null;
   return (
-    <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
-      <div style={{ position: "absolute", left: W / 2 - cam.cx * s, top: H / 2 - cam.cy * s, width: r.file.vw * s, height: r.file.vh * s }}>
-        <Sequence from={a} layout="none">
-          <FlowRecording src={r.src} from={c.from ?? 0} speed={c.speed ?? 1} fit="cover" pointer={false} />
-        </Sequence>
+    <AbsoluteFill style={{ background: "#000" }}>
+      <div style={{ position: "absolute", left: 0, top: CUT_TOP, width: W, height: r.file.vh * s, overflow: "hidden" }}>
+        <div style={{ position: "absolute", left: -r.x0 * s, top: 0, width: r.file.vw * s, height: r.file.vh * s }}>
+          <Sequence from={a} layout="none">
+            <FlowRecording src={r.src} from={c.from ?? 0} speed={c.speed ?? 1} fit="cover" pointer={false} />
+          </Sequence>
+        </div>
+        {pt?.p && <PointerAt x={(pt.p.x - r.x0) * s} y={pt.p.y * s} since={pt.since} accent={B.color.accent} size={34} />}
       </div>
-      {at && <PointerAt x={at.x} y={at.y} since={pt!.since} accent={B.color.accent} size={56} />}
     </AbsoluteFill>
   );
 };
@@ -190,8 +162,8 @@ export const AdvisorEp1: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <Picture />
-      <Title />
       {E.cutaways.map((c, i) => <Cutaway key={i} c={c} />)}
+      <Title />
       <Caption />
       <LogoEnd brand={B} at={Math.min(sec(E.logoAt), durationInFrames - 1)} x={W / 2} y={PIC_TOP + PIC_H + 240} width={420} />
     </AbsoluteFill>
