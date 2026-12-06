@@ -84,6 +84,18 @@ Applied once, the CampusAI line "what does CampusAI do?":
   ten." Close: "Nobody wants a list of features. You want your Sunday night back." Format and shoot notes are in
   `skill/lanes/talking-heads.md`, "Two ways to say it".
 
+**Design it in reverse, three seconds at a time (2026-12-06, Muse send, TikTok @adley of Viralish, 36 s talk to
+camera).** A pitch that names the topic ("how to pick your classes") describes the payoff, and most viewers never get
+there. So pitch and plan a video as the viewer lives it: what happens in the first three seconds, then the next three,
+then the next. At every beat ask "do I care?" from the seat of someone who has never heard of us. A beat that fails is
+re-staged or cut, never explained. The cheapest fix is often where it happens: cracking eggs in a kitchen loses them,
+the same eggs in a Target aisle keeps them. For us the same line said in a dorm room is weaker than said in the
+McKeldin line at noon or outside Testudo on a Thursday. The payoff is designed last, once every beat before it earns
+the next. Applied once, the Dec 5 delayed-payoff idea: 0 to 3 s, a student standing still on McKeldin Mall while the
+crowd moves past (do I care? yes, why are they waiting); 3 to 6 s, the caption starts "CampusAI told me" (do I care? only
+if the next words are specific, so it names the real thing, not "something cool"); 6 to 9 s, it lands behind them on the
+last word. Any beat that is only setup gets cut.
+
 ## Hook formulas, tools and the swipe loop (harvested 2026-10-25)
 
 From Jake Schincariol's Instagram agent pack (MIT). Vendored, not installed:
