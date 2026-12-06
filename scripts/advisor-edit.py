@@ -133,16 +133,25 @@ for k, c in enumerate(CLIPS):
         en = ph[i + 1][1] if i + 1 < len(ph) else b
         captions.append({"text": text, "start": round(t0 + st - a, 3), "end": round(t0 + en - a, 3)})
     p = {t: st for t, st in ph}
-    # the chat recording's marks: send 2.13, done 9.63, cards 10.83, text 13.52, compare 16.82 (s, recording time)
-    if c["src"] == "clip4.mp4":  # typed, then the pipeline while he lists major, classes, resume (played 1.6x)
+    # round 5 (2026-12-05): the web page full screen, never shrunk. The chat recording's marks (recording seconds):
+    # typing 2.2, send 4.64, pipeline to about 5.9 (the live demo answered fast), cards from 5.9, Text 16.99,
+    # Compare 20.95. Job Match: list 1.4, across to "Why this fits you" 2.3 to 3.0, page scrolls 2.8 to 3.6.
+    if c["src"] == "clip4.mp4":  # typed on "Today, you ask CampusAI", then the pipeline under major, classes, resume
         st = t0 + p["Today, you ask CampusAI."] - a + 0.55
-        cutaways.append({"kind": "chat", "start": round(st, 3), "end": round(t0 + b - a, 3), "from": 0.3, "speed": 1.6})
-    if c["src"] == "clip4b.mp4":  # cards on "which roles fit you", Text on "and why" (real time)
-        cutaways.append({"kind": "chat", "start": round(t0, 3), "end": round(t0 + b - a, 3), "from": 10.3, "speed": 1.0})
-    if c["src"] == "clip4c.mp4":  # Compare on "side by side", then the whole Job Match page on "open the one that fits"
+        rd = t0 + p["It reads your major,"] - a
+        cutaways.append({"kind": "chat", "start": round(st, 3), "end": round(rd, 3), "from": round(4.64 - (rd - st), 3), "speed": 1.0})
+        en = t0 + b - a
+        cutaways.append({"kind": "chat", "start": round(rd, 3), "end": round(en, 3), "from": 4.64, "speed": round((5.9 - 4.64) / (en - rd), 3)})
+    if c["src"] == "clip4b.mp4":  # the cards on "which roles fit you", Text on "and why"
+        why = t0 + p["and why."] - a
+        cutaways.append({"kind": "chat", "start": round(t0, 3), "end": round(why, 3), "from": 5.9, "speed": 1.0})
+        text_at = why
+    if c["src"] == "clip4c.mp4":  # Text runs on to "Line them up", Compare on "side by side", Job Match on "open the one"
+        ln = t0 + p["Line them up side by side,"] - a
         jm = t0 + p["and open the one that fits."] - a
-        cutaways.append({"kind": "chat", "start": round(t0, 3), "end": round(jm, 3), "from": 16.5, "speed": 1.0})
-        cutaways.append({"kind": "jobs", "start": round(jm, 3), "end": round(t0 + b - a, 3), "from": 1.2, "speed": 1.0})
+        cutaways.append({"kind": "chat", "start": round(text_at, 3), "end": round(ln, 3), "from": 16.95, "speed": 1.0})
+        cutaways.append({"kind": "chat", "start": round(ln, 3), "end": round(jm, 3), "from": 20.8, "speed": 1.0})
+        cutaways.append({"kind": "jobs", "start": round(jm, 3), "end": round(t0 + b - a, 3), "from": 1.3, "speed": 1.0})
     if k == len(CLIPS) - 1:
         logo_at = t0 + 5.95 - a  # just after "the ones that fit."
     t0 += b - a
