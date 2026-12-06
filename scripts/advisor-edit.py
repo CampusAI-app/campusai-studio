@@ -19,10 +19,13 @@ CLIPS = [
     {"src": "clip1.mp4", "keep": [0.34, 7.72],
      "phrases": [["You want the internship?", 0.45], ["Then stop applying", 1.70], ["to everything.", 2.72],
                  ["Two hundred applications", 4.15], ["isn't a plan.", 5.20], ["It's a lottery ticket.", 6.65]]},
-    # Flow ran out of time on "and say it when they ask" (transcript: "and s~"), so the line ends on "fits."
-    {"src": "clip2.mp4", "keep": [0.26, 7.15],
+    # Flow ran out of time on "and say it when they ask", and the first cut clipped "fits" (Jacob, 2026-12-05: "it
+    # skips that part"), so clip2 ends on "who you are." and clip2b says the whole line.
+    {"src": "clip2.mp4", "keep": [0.26, 5.65],
      "phrases": [["Here's what I'd do.", 0.40], ["Pick ten.", 1.55], ["Ten roles", 2.95], ["that actually fit", 3.60],
-                 ["who you are.", 4.38], ["Know why each one fits.", 5.60]]},
+                 ["who you are.", 4.38]]},
+    {"src": "clip2b.mp4", "keep": [1.15, 4.75],
+     "phrases": [["Know why each one fits,", 1.30], ["and say it", 3.10], ["when they ask.", 3.70]]},
     {"src": "clip3.mp4", "keep": [1.48, 6.54],
      "phrases": [["Now, in my day,", 1.60], ["you'd spend", 3.35], ["a whole semester", 3.95],
                  ["in the career office,", 4.70], ["finding those ten.", 5.55]]},
@@ -114,7 +117,7 @@ def place(phrases, isl):
     return list(zip(phrases, starts, ends))
 
 
-segments, captions, pops, t0 = [], [], [], 0.0
+segments, captions, cutaways, t0 = [], [], [], 0.0
 for k, c in enumerate(CLIPS):
     a, b = c["keep"]
     seg = {"src": c["src"], "from": a, "to": b}
@@ -127,17 +130,17 @@ for k, c in enumerate(CLIPS):
         en = ph[i + 1][1] if i + 1 < len(ph) else b
         captions.append({"text": text, "start": round(t0 + st - a, 3), "end": round(t0 + en - a, 3)})
     p = {t: st for t, st in ph}
-    if c["src"] == "clip4.mp4":  # the CampusAI line: the real match card while it reads you
-        pops.append({"src": "pop-match.jpg", "start": round(t0 + p["Today, you ask CampusAI."] - a + 0.6, 3), "end": round(t0 + b - a, 3), "w": 900})
-    if c["src"] == "clip4b.mp4":  # then its "why this fits you"
-        pops.append({"src": "pop-why.jpg", "start": round(t0 + p["which roles fit you,"] - a, 3), "end": round(t0 + b - a, 3), "w": 980})
+    if c["src"] == "clip4.mp4":  # "Today, you ask CampusAI...": cut to the recorded chat
+        cutaways.append({"kind": "chat", "start": round(t0 + p["Today, you ask CampusAI."] - a + 0.55, 3), "end": round(t0 + b - a, 3), "from": 0.3})
+    if c["src"] == "clip4b.mp4":  # "...which roles fit you, and why": the match card
+        cutaways.append({"kind": "match", "start": round(t0, 3), "end": round(t0 + b - a, 3)})
     if k == len(CLIPS) - 1:
         logo_at = t0 + 5.95 - a  # just after "the ones that fit."
     t0 += b - a
 
 total = round(t0, 3)
 secs = 40 if total <= 45 else 60
-edit = {"segments": segments, "captions": captions, "pops": pops, "logoAt": round(logo_at, 3), "total": total,
+edit = {"segments": segments, "captions": captions, "cutaways": cutaways, "logoAt": round(logo_at, 3), "total": total,
         "title": ["He explains internships", f"in {secs} seconds"], "accent": "internships"}
 json.dump(edit, open(os.path.join(DIR, "edit.json"), "w"), indent=1)
 print(f"total {total}s, logo at {logo_at:.2f}s, {len(captions)} captions")

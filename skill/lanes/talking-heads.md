@@ -237,6 +237,8 @@ own story into it.
   Flash, start frame = the still, 8 s per line, 24 credits each, one take per prompt. Kept from the original: the
   title band, yellow italic phrase captions, three framings with hard cuts, and the old-film picture (Jacob,
   2026-12-05: "too good a quality... a little grainy"): soften about 1.7 px, darken and warm, moving grain on top, type
-  and pop-ups left sharp. Added: real product pop-ups (never
-  mockups) below the picture only while he names CampusAI, then the logo. Post with the AI-generated label on.
+  and pop-ups left sharp. Added: when he names CampusAI the film cuts away
+  to the real product, big (Jacob, 2026-12-05: small pop-ups "don't look so good... rather show it"): a recorded chat
+  answering the question, then the Job Match card, his voice carrying on; never mockups. Then the logo. Keep every line
+  short enough to finish in 8 s: a line that runs out of time gets cut mid-word. Post with the AI-generated label on.
   Episode 1 (internships): `src/advisor/`, timings from `scripts/advisor-edit.py`.

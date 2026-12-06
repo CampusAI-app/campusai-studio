@@ -2,8 +2,10 @@
  * The Advisor, episode 1: internships (2026-12-04, Muse send: the @pr0ject47 "brand storytelling in 60 seconds" TikTok,
  * Jacob: "let's do one of these for campus ai"). Same format as the original: a vintage man talks to camera in an old
  * office, a two-line title band above the picture, yellow italic phrase captions on the picture, hard cuts between three
- * framings (standing, seated, seated closer). Ours adds two pop-ups of the REAL Job Match screen (campusai-demo capture,
- * public/print/job-2-why.jpg) only while he names CampusAI, then the logo.
+ * framings (standing, seated, seated closer). When he names CampusAI the film cuts away to the REAL product, big
+ * (2026-12-05, Jacob: the small pop-ups "don't look so good... rather show it, maybe asking the chat or showing the job
+ * match"): the recorded chat answering "Any jobs that fit me?" (public/pkm-chat-jobs, npm run chat), then the Goldman
+ * Sachs match card from Job Match (campusai-demo capture, public/print/job-2-why.jpg), while his voice carries on.
  *
  * The man is an invented character (Gemini image, Flow / Omni 1.2 Flash for the talking clips). He is not modelled on
  * any real person. Post with the platform's AI-generated label on.
@@ -15,7 +17,7 @@ import React from "react";
 import { AbsoluteFill, Composition, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { loadFont as loadPoppins } from "@remotion/google-fonts/Poppins";
 import { loadFont as loadMontserrat } from "@remotion/google-fonts/Montserrat";
-import { brand as getBrand, LogoEnd } from "../kit";
+import { brand as getBrand, ChatRecording, LogoEnd } from "../kit";
 import edit from "../../public/advisor-ep1/edit.json";
 
 const { fontFamily: POPPINS } = loadPoppins("normal", { weights: ["700"] });
@@ -34,8 +36,8 @@ const PIC_TOP = 620;
 
 type Seg = { src: string; from: number; to: number; zoom?: number; fx?: number; fy?: number };
 type Cap = { text: string; start: number; end: number };
-type Pop = { src: string; start: number; end: number; w: number };
-type Edit = { segments: Seg[]; captions: Cap[]; pops: Pop[]; logoAt: number; total: number; title: [string, string]; accent: string };
+type Cut = { kind: "chat" | "match"; start: number; end: number; from?: number };
+type Edit = { segments: Seg[]; captions: Cap[]; cutaways: Cut[]; logoAt: number; total: number; title: [string, string]; accent: string };
 const E = edit as Edit;
 
 const sec = (s: number) => Math.round(s * FPS);
@@ -105,8 +107,9 @@ const Caption: React.FC = () => {
   const t = f / FPS;
   const c = E.captions.find((x) => t >= x.start && t < x.end);
   if (!c) return null;
+  const away = E.cutaways.some((x) => t >= x.start && t < x.end);
   return (
-    <div style={{ position: "absolute", top: PIC_TOP + PIC_H - 104, left: 40, right: 40, textAlign: "center", fontFamily: MONT,
+    <div style={{ position: "absolute", top: away ? CUT_TOP + CUT_H + 40 : PIC_TOP + PIC_H - 104, left: 40, right: 40, textAlign: "center", fontFamily: MONT,
       fontStyle: "italic", fontWeight: 600, fontSize: 50, color: "#F5E663",
       textShadow: "0 2px 0 rgba(0,0,0,0.85), 0 0 12px rgba(0,0,0,0.75)" }}>
       {c.text}
@@ -114,20 +117,37 @@ const Caption: React.FC = () => {
   );
 };
 
-const PopUp: React.FC<{ p: Pop }> = ({ p }) => {
+// The cutaway: product big, crisp (no film look), on the black, from just under the title to above the captions.
+const CUT_TOP = 600;
+const CUT_H = 910;
+// chat recording page is 1440 x 900 CSS; show its conversation, x 318..1342, at full width, the header bar cropped off
+const CHAT_X = 318;
+const CHAT_Y = 78;
+const CHAT_S = W / (1342 - CHAT_X);
+
+const Cutaway: React.FC<{ c: Cut }> = ({ c }) => {
   const f = useCurrentFrame();
-  const a = sec(p.start);
-  const b = sec(p.end);
-  // in 300 ms out of a small rise, out 200 ms (exits a third faster)
-  const inK = interpolate(f, [a, a + 9], [0, 1], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) });
-  const outK = interpolate(f, [b - 6, b], [0, 1], { ...clamp, easing: (x) => x * x });
-  if (f < a || f > b) return null;
-  const k = inK * (1 - outK);
+  const a = sec(c.start);
+  const b = sec(c.end);
+  if (f < a || f >= b) return null;
+  // a quick settle in (250 ms), cut out; motion stays small so the product reads
+  const k = interpolate(f, [a, a + 8], [0, 1], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) });
+  const push = interpolate(f, [a, b], [1, 1.03], clamp);
   return (
-    <div style={{ position: "absolute", top: PIC_TOP + PIC_H + 70, left: (W - p.w) / 2, width: p.w, opacity: k,
-      transform: `translateY(${(1 - inK) * 24 + outK * 8}px) scale(${0.97 + 0.03 * inK})`,
-      borderRadius: 22, overflow: "hidden", boxShadow: "0 24px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.08)" }}>
-      <Img src={staticFile(`${DIR}/${p.src}`)} style={{ display: "block", width: "100%", height: "auto" }} />
+    <div style={{ position: "absolute", top: CUT_TOP, left: 0, width: W, height: CUT_H, overflow: "hidden", background: "#000",
+      opacity: k, transform: `scale(${(0.98 + 0.02 * k) * push})` }}>
+      {c.kind === "chat" ? (
+        <Sequence from={a} layout="none">
+          <div style={{ position: "absolute", left: -CHAT_X * CHAT_S, top: -CHAT_Y * CHAT_S, width: 1440 * CHAT_S, height: 900 * CHAT_S }}>
+            <ChatRecording src="pkm-chat-jobs/chat/frames.json" from={c.from ?? 0} fit="contain" />
+          </div>
+        </Sequence>
+      ) : (
+        <div style={{ position: "absolute", left: 30, right: 30, top: (CUT_H - 450) / 2, borderRadius: 28, overflow: "hidden",
+          boxShadow: `0 30px 80px rgba(0,0,0,0.7), 0 0 60px rgba(${B.color.glowRgb}, 0.25)` }}>
+          <Img src={staticFile(`${DIR}/match-card.jpg`)} style={{ display: "block", width: "100%", height: "auto" }} />
+        </div>
+      )}
     </div>
   );
 };
@@ -139,7 +159,7 @@ export const AdvisorEp1: React.FC = () => {
       <Picture />
       <Title />
       <Caption />
-      {E.pops.map((p, i) => <PopUp key={i} p={p} />)}
+      {E.cutaways.map((c, i) => <Cutaway key={i} c={c} />)}
       <LogoEnd brand={B} at={Math.min(sec(E.logoAt), durationInFrames - 1)} x={W / 2} y={PIC_TOP + PIC_H + 240} width={420} />
     </AbsoluteFill>
   );
