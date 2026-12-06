@@ -84,7 +84,8 @@ fonts. The colors should be more red, but it shouldn't always just be a black ba
   wide-tracked labels.
 - **Colour leans red, and grounds vary.** Reds, oxbloods, pinks, corals, terracottas, warm papers, wood, deep water at
   dusk. Not black or white by default. Brand red `#D9202E` stays the anchor, and a style may use a family of reds around it.
-- **The brand lives in the logo.** The logo still arrives inside two seconds and every piece still ends on it, but drawn
+- **The brand lives in the logo.** Every piece still ends on it (and a product film still has it inside two seconds;
+  a social post need not, `SKILL.md`, "Logo", 2026-12-06), drawn
   in the style's own language on the style's own ground (stamped, flapped, printed), not on the shared dark card.
 - Product films, captures and chat recordings keep the product's own look; this note is about named styles.
 - **A world style shows the product or makes a joke (11/17).** Jacob, on the first Brick World and CGI Calm cuts: "For
@@ -165,7 +166,8 @@ Street-interview clips that hand off into the real product. Ashley picks what to
   what they are after ("Junior at Maryland. Finance. Where do I even start?"), then the product answers. Never open on
   a company name or a feature. Product films keep the dark product ground below, never a paper or grid look.
 - Logo near the start and always at the end (10/22). Earlier: "any cut gets a short logo
-  intro" (10/16) and "logo at 0.5 s with the watermark held top-left" (Job Match, 09/16).
+  intro" (10/16) and "logo at 0.5 s with the watermark held top-left" (Job Match, 09/16). Changed for social posts
+  12/06 (Jacob's yes): the first three seconds belong to the viewer, the logo at the end; product films keep it early.
 - The hook is in the first 0.5 s; the opening is never slow (10/21).
 - **Never open on an empty screen (11/24).** Jacob: "I don't like when they start with nothing on the screen, because
   then people don't really know much... and they skip." Frame 0 already carries the hook: the first line set, the UMD M

@@ -125,17 +125,23 @@ re-made.
 
 The one exception (2026-11-01): a named style (`/teardown`, `/paper-desk`, `/headline`, `/stat-chart`,
 `/map-route`, `/ink-wash`, see `lanes/motion.md`) is already a chosen structure, so steps 1 to 3 are skipped.
-Its facts file and the review loop are not.
+Its facts file and the review loop are not, and neither is the do-I-care walk (step 2) on the beats the person fills
+in: the style is the shape, the beats are still ours to earn.
 
 **A topic with no style named (2026-11-06, from HyperFrames' style-sampling, Muse send).** Before drafting
 structures, check the named styles in `lanes/motion.md`. If one or more fit the topic, show them as a short list
 (name, what it makes, what the person brings), name the one that fits best and why, and wait for the pick. A proven
 format beats one described from scratch. Only when none fits does the order below start at step 1.
 
-1. **The idea**, in one or two lines: what it says and to whom.
-2. **The structure**: beats, each with its part or shot, its length, its real material, what the
-   viewer knows by its end, and the state it starts and ends on. A list of effects is not a
-   structure. Draft three different structures before pitching one and say why the pick won.
+1. **The idea and its first three seconds**, in one or two lines each: what it says and to whom, then what is on
+   screen in the first three seconds, where it happens, and the first words. The topic is the payoff and most viewers
+   never reach it, so the pitch starts where the viewer starts (2026-12-06, Adley of Viralish, Muse send;
+   `hook-retention-psychology`, "Design it in reverse").
+2. **The structure**: beats in the order the viewer lives them, about three seconds each, each with its part or shot,
+   its length, its real material, what the viewer knows by its end, the state it starts and ends on, and one line on
+   why a UMD student who has never heard of us stays for the next beat ("do I care?"). A beat with no answer is
+   re-staged (a better place on campus is often the fix) or cut, never explained. Write the payoff last. A list of
+   effects is not a structure. Draft three different structures before pitching one and say why the pick won.
    If it starts from a reference or a past film, at least 4 of these 6 differ from it:
    structure, opening, signature shot, camera path, sound shape, ending. (Not for `copy-a-video`,
    which keeps the reference's look and moves on purpose; only its story and ending are ours.) Two or three real forks
@@ -148,7 +154,7 @@ format beats one described from scratch. Only when none fits does the order belo
      3 to 5 references, and the composition id(s) it renders from.
    - `facts.md`: the only source for any number, name, feature or claim on screen, each checked
      against `main`, not the demo. Not in the file, not on screen.
-   - `shotlist.md`: each beat with its time, its reads, start and end state, and its motion in
+   - `shotlist.md`: each beat with its time, its reads, why they stay (the do-I-care line), start and end state, and its motion in
      numbers (frames, easing or spring, px) with the move's dictionary name and one-line
      definition beside it. "Snappy" is not a spec.
 5. **Review loop** (`review.md`) before any full render.
@@ -168,11 +174,15 @@ Studio site so every later film can use it. This is how the kit grows from real 
   mockup makes it unpostable. Every claim on screen is true of the product today.
 - Never invent a number, name or logo. Placeholder faces (`kit/faces/`) are never posted.
 
-**Logo** (Jacob, 2026-10-22)
-- The logo appears near the start (a short bumper, or a mark that arrives inside the first two
-  seconds and holds, the way Job Match put it in at 0.5 s) and **every piece ends on the logo.**
-- The hook still comes first: something worth watching inside 0.5 s. The logo can share that
-  opening; it never delays the hook. (Settles "logo first" against "hook in 0.5 s".)
+**Logo** (Jacob, 2026-10-22; social posts changed 2026-12-06)
+- **Every piece ends on the logo.**
+- **Social posts (reels, TikToks, trial reels): the first three seconds belong to the viewer.** The CampusAI logo is
+  not required by 2 s; a small corner mark may sit there, but it is never the subject of an opening beat. Jacob's yes
+  on 2026-12-06, from the Nov 30 Instagram read (brand-first openings skipped 86 to 90%) and the design-in-reverse send.
+  The UMD M opener (`rules/campusai.md`, "UMD in the first second") stays: it tells a student this is for them.
+- **Product films and launch pieces** keep the old rule: the logo near the start (a short bumper, or a mark that
+  arrives inside the first two seconds and holds, the way Job Match put it in at 0.5 s).
+- Either way the hook comes first: something worth watching inside 0.5 s. The logo never delays the hook.
 - Make it loop when the last frame can hand back to the first. Nice to have, not required.
 
 **Time on screen**

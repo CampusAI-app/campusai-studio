@@ -13,7 +13,8 @@ watching a render ten times hides.
    - only real product: no invented screen, number or logo
    - type, colour and accent the same in every scene, all from `kit/brand.ts`
    - no frame caught half-way through a transition looking broken
-   - a real hook inside the first 0.5 s, and the logo by 2 s
+   - a real hook inside the first 0.5 s; the logo by 2 s for product films and launch pieces only (a social post's
+     first three seconds belong to the viewer, `SKILL.md`, "Logo")
    - the last frame ends on the logo and is strong enough to be the poster
    - house rules: no em dashes, no monospace, captions below the UI, every number true today
    **`npm run gate <Composition>` runs before the critic** and must pass (2026-11-18, from Stageshow; what it checks is at the top of `scripts/gate.mjs`).
@@ -31,6 +32,11 @@ watching a render ten times hides.
    first three outranks any in the last three when picking the three worst, and the fix for a cut
    that feels off starts with the feeling (what the beat is for, what sits before it), not the match.
    No one notices a mismatch. Everyone feels a cut that is emotionally wrong.
+   **Then the stranger's pass (2026-12-06, design it in reverse).** The critic reads the sheet again three seconds at
+   a time, as a UMD student who has never heard of CampusAI, and marks each window yes or no: do I care enough to
+   watch the next three seconds? A no is one of the three worst defects, and outranks any craft defect. Its fix starts
+   with the beat (re-stage it, often in a better place on campus, or cut it), not the polish. For this pass the sheet
+   needs a frame every 1.5 s at least.
 4. **The hardest seconds.** Before the first full render, render only the hardest 2 to 4 seconds
    and look at every frame in a row: a sheet catches composition, only a strip catches a
    one-frame pop.

@@ -176,7 +176,7 @@ got the offer" for a story that did not happen.
 ## Diagnose a struggling post
 - **Reach but no watch-through →** the hook is the problem. Rewrite the first 2 seconds; test 3 new openings.
 - **Drop at ~3s →** the first frame raised no question, or the promise felt generic. Add specificity or stakes.
-- **Drop in the middle →** it got predictable or slow. Add a loop or a visual change where the graph dips.
+- **Drop in the middle →** walk it three seconds at a time as a stranger and find the first window where the answer to "do I care?" is no (it is usually just before the dip). Re-stage or cut that beat first; a loop or a visual change only helps a beat that already earns its place.
 - **Watched but no saves/shares →** the payoff was fine but forgettable. Sharpen the ending into one quotable/savable line.
 - **Good on one platform, dead on another →** native mismatch. Re-cut the opening to that feed's rhythm.
 
@@ -185,12 +185,14 @@ got the offer" for a story that did not happen.
 - **First frame — stops the scroll on its own, muted?** (visual + text both carry it)
 - **Honesty — is the curiosity real and the promise kept?** (any bait = automatic fail, rewrite)
 - **Retention — change/beat every 2–3s, no dead air?**
+- **Every window — does each three seconds pass "do I care?" for a student who has never heard of us?** (0 a window fails / 1 one is only setup / 2 every one earns the next)
 - **Payoff — promise cashed, plus one, savable ending?**
 - **Relevance — right viewer feels addressed without narrowing to nothing?**
 
 Any bait/misleading element fails the whole post regardless of other scores.
 
 ## How this plugs into our system
+- **The studio** (`skill/SKILL.md`, "The order" steps 1 and 2, and `skill/review.md`, the stranger's pass) is where "Design it in reverse" is enforced: pitches start with the first three seconds, the shotlist carries a do-I-care line per beat, and the critic marks every three-second window.
 - **content-engine** runs plan → research → copy → render → **score**; this skill is the depth behind the hook/retention part of that score. Run it on the opening before rendering, and again on the near-final cut.
 - **humanizer**, if you have it installed (otherwise use the copy tells in the anti-slop check), cleans the language so the hook doesn't read as AI. Order: draft → hook-retention pass → humanizer → anti-slop check.
 - **content-engine** `reference/copy-levers.md` carries the caption rules and the scripted clean pass from the same harvest.
