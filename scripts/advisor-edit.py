@@ -35,6 +35,9 @@ CLIPS = [
                  ["your resume,", 6.10]]},
     {"src": "clip4b.mp4", "keep": [0.80, 4.92],
      "phrases": [["And it tells you", 0.95], ["which roles fit you,", 1.90], ["and why.", 4.05]]},
+    # round 4: a line for Compare and Job Match, so the product beats are not silent; the tail holds Job Match
+    {"src": "clip4c.mp4", "keep": [1.05, 6.4],
+     "phrases": [["Line them up side by side,", 1.20], ["and open the one that fits.", 3.40]]},
     {"src": "clip5.mp4", "keep": [1.26, 7.99], "zoom": 1.45, "fx": 0.5, "fy": 0.28,
      "phrases": [["So stop counting", 1.35], ["applications.", 2.20], ["Start counting", 4.15], ["the ones that fit.", 4.90]]},
 ]
@@ -130,10 +133,16 @@ for k, c in enumerate(CLIPS):
         en = ph[i + 1][1] if i + 1 < len(ph) else b
         captions.append({"text": text, "start": round(t0 + st - a, 3), "end": round(t0 + en - a, 3)})
     p = {t: st for t, st in ph}
-    if c["src"] == "clip4.mp4":  # "Today, you ask CampusAI...": cut to the recorded chat
-        cutaways.append({"kind": "chat", "start": round(t0 + p["Today, you ask CampusAI."] - a + 0.55, 3), "end": round(t0 + b - a, 3), "from": 0.3})
-    if c["src"] == "clip4b.mp4":  # "...which roles fit you, and why": the match card
-        cutaways.append({"kind": "match", "start": round(t0, 3), "end": round(t0 + b - a, 3)})
+    # the chat recording's marks: send 2.13, done 9.63, cards 10.83, text 13.52, compare 16.82 (s, recording time)
+    if c["src"] == "clip4.mp4":  # typed, then the pipeline while he lists major, classes, resume (played 1.6x)
+        st = t0 + p["Today, you ask CampusAI."] - a + 0.55
+        cutaways.append({"kind": "chat", "start": round(st, 3), "end": round(t0 + b - a, 3), "from": 0.3, "speed": 1.6})
+    if c["src"] == "clip4b.mp4":  # cards on "which roles fit you", Text on "and why" (real time)
+        cutaways.append({"kind": "chat", "start": round(t0, 3), "end": round(t0 + b - a, 3), "from": 10.3, "speed": 1.0})
+    if c["src"] == "clip4c.mp4":  # Compare on "side by side", then the whole Job Match page on "open the one that fits"
+        jm = t0 + p["and open the one that fits."] - a
+        cutaways.append({"kind": "chat", "start": round(t0, 3), "end": round(jm, 3), "from": 16.5, "speed": 1.0})
+        cutaways.append({"kind": "jobs", "start": round(jm, 3), "end": round(t0 + b - a, 3), "from": 1.2, "speed": 1.0})
     if k == len(CLIPS) - 1:
         logo_at = t0 + 5.95 - a  # just after "the ones that fit."
     t0 += b - a

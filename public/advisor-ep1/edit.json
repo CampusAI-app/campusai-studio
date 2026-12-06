@@ -31,6 +31,11 @@
    "to": 4.92
   },
   {
+   "src": "clip4c.mp4",
+   "from": 1.05,
+   "to": 6.4
+  },
+  {
    "src": "clip5.mp4",
    "from": 1.26,
    "to": 7.99,
@@ -171,24 +176,34 @@
    "end": 32.07
   },
   {
+   "text": "Line them up side by side,",
+   "start": 32.22,
+   "end": 34.42
+  },
+  {
+   "text": "and open the one that fits.",
+   "start": 34.42,
+   "end": 37.42
+  },
+  {
    "text": "So stop counting",
-   "start": 32.16,
-   "end": 33.01
+   "start": 37.51,
+   "end": 38.36
   },
   {
    "text": "applications.",
-   "start": 33.01,
-   "end": 34.96
+   "start": 38.36,
+   "end": 40.31
   },
   {
    "text": "Start counting",
-   "start": 34.96,
-   "end": 35.71
+   "start": 40.31,
+   "end": 41.06
   },
   {
    "text": "the ones that fit.",
-   "start": 35.71,
-   "end": 38.8
+   "start": 41.06,
+   "end": 44.15
   }
  ],
  "cutaways": [
@@ -196,16 +211,33 @@
    "kind": "chat",
    "start": 22.08,
    "end": 27.95,
-   "from": 0.3
+   "from": 0.3,
+   "speed": 1.6
   },
   {
-   "kind": "match",
+   "kind": "chat",
    "start": 27.95,
-   "end": 32.07
+   "end": 32.07,
+   "from": 10.3,
+   "speed": 1.0
+  },
+  {
+   "kind": "chat",
+   "start": 32.07,
+   "end": 34.42,
+   "from": 16.5,
+   "speed": 1.0
+  },
+  {
+   "kind": "jobs",
+   "start": 34.42,
+   "end": 37.42,
+   "from": 1.2,
+   "speed": 1.0
   }
  ],
- "logoAt": 36.76,
- "total": 38.8,
+ "logoAt": 42.11,
+ "total": 44.15,
  "title": [
   "He explains internships",
   "in 40 seconds"

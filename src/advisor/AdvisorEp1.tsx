@@ -4,8 +4,7 @@
  * office, a two-line title band above the picture, yellow italic phrase captions on the picture, hard cuts between three
  * framings (standing, seated, seated closer). When he names CampusAI the film cuts away to the REAL product, big
  * (2026-12-05, Jacob: the small pop-ups "don't look so good... rather show it, maybe asking the chat or showing the job
- * match"): the recorded chat answering "Any jobs that fit me?" (public/pkm-chat-jobs, npm run chat), then the Goldman
- * Sachs match card from Job Match (campusai-demo capture, public/print/job-2-why.jpg), while his voice carries on.
+ * match"), and round 4 the live demo chat (pipeline, cards, Text, Compare) and the whole Job Match page, see Cutaway.
  *
  * The man is an invented character (Gemini image, Flow / Omni 1.2 Flash for the talking clips). He is not modelled on
  * any real person. Post with the platform's AI-generated label on.
@@ -17,7 +16,7 @@ import React from "react";
 import { AbsoluteFill, Composition, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { loadFont as loadPoppins } from "@remotion/google-fonts/Poppins";
 import { loadFont as loadMontserrat } from "@remotion/google-fonts/Montserrat";
-import { brand as getBrand, ChatRecording, LogoEnd } from "../kit";
+import { brand as getBrand, ChatRecording, FlowRecording, LogoEnd } from "../kit";
 import edit from "../../public/advisor-ep1/edit.json";
 
 const { fontFamily: POPPINS } = loadPoppins("normal", { weights: ["700"] });
@@ -36,7 +35,7 @@ const PIC_TOP = 620;
 
 type Seg = { src: string; from: number; to: number; zoom?: number; fx?: number; fy?: number };
 type Cap = { text: string; start: number; end: number };
-type Cut = { kind: "chat" | "match"; start: number; end: number; from?: number };
+type Cut = { kind: "chat" | "jobs"; start: number; end: number; from?: number; speed?: number };
 type Edit = { segments: Seg[]; captions: Cap[]; cutaways: Cut[]; logoAt: number; total: number; title: [string, string]; accent: string };
 const E = edit as Edit;
 
@@ -117,37 +116,41 @@ const Caption: React.FC = () => {
   );
 };
 
-// The cutaway: product big, crisp (no film look), on the black, from just under the title to above the captions.
+// The cutaway: the real product big and crisp (no film look) on the black, from under the title to above the captions.
+// Round 4 (2026-12-05, Jacob: show the pipeline on "your classes", the best cards, "switch to text and compare", and
+// "the whole job match page", not a small screenshot): a live recording of the demo's dashboard chat
+// (public/advisor-ep1-chat, npm run chat advisor-ep1-chat) cut into beats, then Job Match recorded whole
+// (public/advisor-ep1-jobs, npm run flow advisor-ep1-jobs).
 const CUT_TOP = 600;
 const CUT_H = 910;
-// chat recording page is 1440 x 900 CSS; show its conversation, x 318..1342, at full width, the header bar cropped off
-const CHAT_X = 318;
-const CHAT_Y = 78;
-const CHAT_S = W / (1342 - CHAT_X);
+// the chat recording is 1120 x 900 CSS; show the conversation, x 218..1112, from y 135
+const CHAT_X = 218;
+const CHAT_Y = 135;
+const CHAT_S = W / (1112 - CHAT_X);
+// Job Match is shown whole, full width
+const JOBS_S = W / 1120;
 
-const Cutaway: React.FC<{ c: Cut }> = ({ c }) => {
+const Cutaway: React.FC<{ c: Cut; first: boolean }> = ({ c, first }) => {
   const f = useCurrentFrame();
   const a = sec(c.start);
   const b = sec(c.end);
   if (f < a || f >= b) return null;
-  // a quick settle in (250 ms), cut out; motion stays small so the product reads
-  const k = interpolate(f, [a, a + 8], [0, 1], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) });
-  const push = interpolate(f, [a, b], [1, 1.03], clamp);
+  // the first beat settles in (250 ms); the beats after it are straight cuts, like the rest of the film
+  const k = first ? interpolate(f, [a, a + 8], [0, 1], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) }) : 1;
   return (
     <div style={{ position: "absolute", top: CUT_TOP, left: 0, width: W, height: CUT_H, overflow: "hidden", background: "#000",
-      opacity: k, transform: `scale(${(0.98 + 0.02 * k) * push})` }}>
-      {c.kind === "chat" ? (
-        <Sequence from={a} layout="none">
-          <div style={{ position: "absolute", left: -CHAT_X * CHAT_S, top: -CHAT_Y * CHAT_S, width: 1440 * CHAT_S, height: 900 * CHAT_S }}>
-            <ChatRecording src="pkm-chat-jobs/chat/frames.json" from={c.from ?? 0} fit="contain" />
+      opacity: k, transform: `scale(${0.98 + 0.02 * k})` }}>
+      <Sequence from={a} layout="none">
+        {c.kind === "chat" ? (
+          <div style={{ position: "absolute", left: -CHAT_X * CHAT_S, top: -CHAT_Y * CHAT_S, width: 1120 * CHAT_S, height: 900 * CHAT_S }}>
+            <ChatRecording src="advisor-ep1-chat/chat/frames.json" from={c.from ?? 0} speed={c.speed ?? 1} fit="contain" />
           </div>
-        </Sequence>
-      ) : (
-        <div style={{ position: "absolute", left: 30, right: 30, top: (CUT_H - 450) / 2, borderRadius: 28, overflow: "hidden",
-          boxShadow: `0 30px 80px rgba(0,0,0,0.7), 0 0 60px rgba(${B.color.glowRgb}, 0.25)` }}>
-          <Img src={staticFile(`${DIR}/match-card.jpg`)} style={{ display: "block", width: "100%", height: "auto" }} />
-        </div>
-      )}
+        ) : (
+          <div style={{ position: "absolute", left: 0, top: (CUT_H - 900 * JOBS_S) / 2, width: W, height: 900 * JOBS_S }}>
+            <FlowRecording src="advisor-ep1-jobs/flow/frames.json" from={c.from ?? 0} speed={c.speed ?? 1} fit="contain" pointer={false} />
+          </div>
+        )}
+      </Sequence>
     </div>
   );
 };
@@ -159,7 +162,7 @@ export const AdvisorEp1: React.FC = () => {
       <Picture />
       <Title />
       <Caption />
-      {E.cutaways.map((c, i) => <Cutaway key={i} c={c} />)}
+      {E.cutaways.map((c, i) => <Cutaway key={i} c={c} first={i === 0} />)}
       <LogoEnd brand={B} at={Math.min(sec(E.logoAt), durationInFrames - 1)} x={W / 2} y={PIC_TOP + PIC_H + 240} width={420} />
     </AbsoluteFill>
   );
