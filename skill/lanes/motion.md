@@ -96,6 +96,7 @@ To make one:
 | `/light-trial-reel` | Template from the Nov 24 trial reels: soft pink ground, frame 0 opens on the UMD M and the hook with the next line faint, a real product chip slides in, an optional student clip with captions, the wordmark, the real page with red outlines that lift off as cards, ending on "Made for Terps." over a sky | A hook (1 to 3 lines), real captures with the boxes to outline, optional clip and voice. Props explained in `src/templates/TrialReel.tsx`, render from `src/templates/trial-reel-entry.tsx` | Product templates (11/25) keep the real film's motion; only the content changes. Captures are fresh `npm run flow` recordings, never mockups |
 | `/laptop-night` | Template from Feature Friday: a real laptop on a warm dark desk, real UMD pages pile onto the glass and collapse into the dashboard, captions build at the top with one red word, the camera pushes in until the named thing fills the width | The page captures, the dashboard, 4 to 10 beats (caption, capture, the box to push into), optional narration. Props in `src/templates/LaptopNight.tsx`, entry `src/templates/laptop-night-entry.tsx` | Same as above. Each caption names only what its capture shows |
 | `/monitor-tour` | Template from Keynote round 3: the product at 1440 x 900 on a monitor in a dark room, a big line with one phrase in a red box above it, the chat answering, rows assembling, a live press, red pixel dissolves | A label, beats (each a chat or flow recording, parts or a still, and its line), an end line. Props in `src/templates/MonitorTour.tsx`, entry `src/templates/monitor-tour-entry.tsx` | Same as above. Recordings come from `npm run chat` and `npm run flow` on this computer |
+| `/laptop-premiere` | Template from the evy.io laptop reel (via Muse, Dec 7): one phone shot of a real laptop in a purple LED room, a short handheld settle, then locked off for the whole piece while our finished launch film plays on the glass, a white caption box above it the whole time | A finished wide film (ours, from real captures), the caption line, optional narration. Props in `src/templates/LaptopPremiere.tsx`, entry `src/templates/laptop-premiere-entry.tsx` | Same as above. The film on the glass is ours and real. The truest version is real phone footage of a real MacBook (shoot note in lanes/product-films.md, Laptop premiere) |
 
 **Rebuilt the same day as twenty different worlds (Jacob 11/08: "these still look pretty similar", "the fonts and the
 backgrounds are also all the same"; rule in `rules/campusai.md`).** The first build put every style inside the shared
@@ -207,6 +208,20 @@ animation styles"). Jacob: Gemini is for when it helps, not every video. Doodle,
   within the reel format"). To make one part readable, lift that real piece out of the screen toward the camera.
 - Worked example: `films/cartoon-delusional/` (`CartoonDelusional-9x16`, `src/cartoon/`): the job card's skills row
   lifts out of a cartoon laptop, then Learn a skill. In Base's video backlog, not finished.
+
+### Say the look's real name (2026-12-07, Anthony Alexander's "AI design trends" reel via Muse; Jacob: "Add these styles to our studio")
+The model makes a look when it is asked for it by name. Describe it instead ("cut out and distorted", "made of clay")
+and you get a generic version. So the prompt opens with the name, then the three traits, then our scene.
+
+| Say | Not | What it is | Where it fits for us |
+|---|---|---|---|
+| **Digital Cubism** | cut out, distorted, collage | Angular cut-out photo shapes, distorted poses, a face broken into overlapping offset fragments, on one flat bold ground (his examples: red, cream) | A hook or cover about being pulled in too many directions. The Dec 7 sample is milder than his: add "sliced into offset strips" to push the fragments |
+| **Cutemorphism** | furry mascot, cute 3D | Soft rounded shapes, expressive faces, approachable and comforting, often plush or felt | A friendly helper character. Same family as our Soft 3D cartoon look, so pick one per piece |
+| **Tactile Design** | made of clay, paper craft | Material textures, uneven cuts, visible folds; things that look made by hand | Posters, covers and stills. Our paper cutout and clay explainer styles are the code-drawn cousins; type stays drawn in code over it |
+
+Samples (Dec 7, ~/Desktop/Motion/Dec 7 videos): a student pulled into fragments at a laptop, a plush study buddy at a
+laptop, a paper backpack and books on red. All three are illustration only under the rules above: no generated text,
+no product screens, the real product only played inside a blank laptop screen.
 
 ## Reference: Island "for Agents" by adiiguu (2026-11-03, Jacob: "I love the animations and the noises")
 Five-slide carousel (instagram.com/p/DfMPoqACmI3), learned through Muse. Not seen frame by frame

@@ -284,6 +284,34 @@ CampusAI launches (its grammar only: one accent for what the product does, trans
 UI expanding or collapsing, numbers resolving from noise), Swiss Motion for FigBlossom, Data
 Storytelling for numbers, One-line Drawing for Fig. A style is its rules, not its palette.
 
+## Laptop premiere (2026-12-07, the evy.io laptop reel via Muse; Jacob: "almost exactly")
+**What it is.** One phone shot of a laptop on a desk in a purple LED room, our launch film playing full screen on the
+glass at its own speed with its own sound, one white caption box above the laptop the whole time ("What if your college
+had a launch video"). The first 1.6 s are handheld: the phone starts low and close on the keyboard, lifts and pulls back
+into a locked pose with a shake that dies out, and the screen wakes at about 1.1 s as if a key was pressed. Then the shot
+is locked to the end, no cuts. Template `src/templates/LaptopPremiere.tsx` (props in `laptop-premiere.example.json`,
+compositions `Template-LaptopPremiere-9x16` and `-4x5` in `laptop-premiere-entry.tsx`), on kit `LaptopRoom` with the
+`led` preset. Skill `/laptop-premiere`. Proof: `Motion/Dec 7 videos/Laptop premiere, our launch film on a purple LED
+laptop, proof, vertical (Dec 7).mp4`.
+
+**When to use it.** When a full launch film already exists and the post should feel like someone found it playing on a
+laptop, not like an ad: the premiere of a launch film, a feature film shown to the people it is for, a school or partner
+"what if yours had one". The room carries the post; the film on the glass carries the story and ends on the logo.
+
+**The film on the glass: the default structure** (evy.io's, read frame by frame over 49.5 s). A pain hook in two lines
+("Hiring is tough. We just made it easy."), the AI introduces itself (a gradient orb, "Hi, I'm Evy, your AI
+interviewer"), setup steps with a cursor clicking glass cards, the core moment (the live interview), the results, a
+number-led payoff (a count from 3% to 50% with avatars popping in round the orb), the tagline, the logo and the call to
+action. Word-by-word headlines with one gradient word, a voice throughout. Ours: the student's pain, CampusAI saying what
+it is, one real setup step, the real chat or plan doing the core job, a true number from `facts.md`, the logo.
+
+**The truest version is real phone footage of a real MacBook playing our film**, which beats the code-drawn room. Shoot note:
+- A dark room, one purple LED strip on the wall behind the laptop, a little above the lid.
+- Phone locked on a tripod at keyboard height, slightly above, the screen almost the full frame width.
+- The film full screen (no dock, no menu bar), brightness up, keyboard backlight on.
+- One take, nothing moves; the caption box goes on in the edit.
+- Start the take with a hand reaching in to press a key, which starts the film.
+
 ## Sound
 Licensed tracks and 144 effects in `shots/audio/`. Cut to the beat with
 `shots/method/music-beat-sync.md`, and let the song's sections set each shot's energy.

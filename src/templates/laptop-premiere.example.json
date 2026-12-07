@@ -1,0 +1,15 @@
+{
+  "film": {
+    "video": "laptop-premiere/launch-film-first-cut-nov20.mp4",
+    "from": 0,
+    "length": 12.4,
+    "at": 1.1,
+    "fit": "contain",
+    "volume": 1
+  },
+  "pill": { "text": "What if your college had a launch video", "show": true },
+  "opening": true,
+  "narration": null,
+  "music": null,
+  "length": 14
+}

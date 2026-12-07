@@ -24,6 +24,10 @@
  *   studio  dark, the product red glow pooled behind and under the laptop, the Raylight look.
  *   lamp    late evening: a warm lamp off to the upper right falls across the laptop and the desk.
  *   night   near dark: the screen is the light, cool spill on the keyboard and the desk in front.
+ *   led     led (2026-12-07): purple LED room, from the evy.io laptop reel via Muse. A violet LED strip behind the
+ *           laptop washes the wall (hot magenta just above the lid, falling to electric violet), violet spill on the
+ *           desk and the palm rest, the keyboard backlight on, and the screen the brightest thing. The desk ends at a
+ *           wall a little behind the laptop (`wall.z`), so the glow sits on a wall, not in the void.
  *   Light colours are light temperatures (lamp 2700K, display white), not palette colours; the one
  *   accent still comes from `brand()`.
  *
@@ -47,7 +51,7 @@ const BASE = { x: 17.7, y0: DESK_Y + 0.06, y1: 0.5, z0: -12.6, z1: 12.4 };
 const GLASS = { half: 34.38 / 2, s0: 1.64, s1: 23.82 };
 const LID = { half: 17.7, s0: -0.3, s1: 24.4, back: -0.62 };
 
-export type RoomPreset = "studio" | "lamp" | "night";
+export type RoomPreset = "studio" | "lamp" | "night" | "led";
 
 type Light = {
   /** Base colour of the frame around the desk (the dark of the room). */
@@ -68,6 +72,11 @@ type Light = {
   /** A soft haze where the lamp would light the air, frame fractions. */
   haze: null | { x: number; y: number; strength: number };
   vignette: number;
+  /** A lit wall behind the laptop (led): the desk stops at world z `z`, and a glow centred on world point `at` is
+   *  painted on the wall, `radius` cm to its outer edge. Colours: the hot core, the glow, the wall's own colour. */
+  wall?: null | { at: Vec3; z: number; radius: number; core: Vec3; glow: Vec3; base: Vec3 };
+  /** Coloured room light added on the laptop's BASE (palm rest and deck), screen blend, strongest near `from`. */
+  wash?: null | { color: Vec3; strength: number; from: Vec3 };
 };
 
 const K2700: Vec3 = [1.0, 0.66, 0.36];
@@ -94,6 +103,25 @@ const presetLight = (p: RoomPreset, b: Brand): Light => {
       bloom: 0.16,
       haze: { x: 0.92, y: 0.06, strength: 0.16 },
       vignette: 0.55,
+    };
+  if (p === "led")
+    // Measured off the evy.io reel (strip at 3.0 s and 48.3 s): wall rgb(176,25,254) just above the lid falling to
+    // rgb(140,20,228) at the frame edges, palm rest rgb(58,11,107), hot pink-white at the strip itself.
+    return {
+      ground: "#1b0438",
+      albedo: [0.36, 0.3, 0.42],
+      ambient: [0.1, 0.02, 0.24],
+      lamp: null,
+      spill: { color: [0.82, 0.84, 1.0], power: 70 },
+      glow: { color: [0.55, 0.08, 0.95], power: 0.5, at: [0, -30], radius: 60 },
+      gloss: 0.5,
+      body: { near: [0.86, 0.62, 1.0], far: [0.42, 0.24, 0.7], litFrom: [0, 30, -30] },
+      deck: { color: [0.78, 0.6, 1.0], strength: 0.1 },
+      bloom: 0.14,
+      haze: null,
+      vignette: 0.22,
+      wall: { at: [0, 19, -35], z: -35, radius: 130, core: [0.92, 0.42, 1.0], glow: [0.7, 0.1, 1.0], base: [0.56, 0.08, 0.92] },
+      wash: { color: [0.44, 0.05, 0.86], strength: 1.0, from: [0, 0.4, 22] },
     };
   if (p === "night")
     return {
@@ -209,7 +237,7 @@ uniform vec3 uSpillColor; uniform float uSpillPower;
 uniform vec3 uScrC, uScrU, uScrV, uScrN;
 uniform vec3 uLidO, uLidA, uLidB;
 uniform float uGlowOn, uGlowPower, uGlowRadius; uniform vec2 uGlowAt; uniform vec3 uGlowColor;
-uniform float uGloss, uFade;
+uniform float uGloss, uFade, uWallZ;
 
 bool hitBox(vec3 o, vec3 d) {
   d += vec3(1e-4);
@@ -282,7 +310,11 @@ void main() {
   col *= 1.0 - smoothstep(uFade * 0.35, uFade, r);
   col = pow(max(col, 0.0), vec3(1.0 / 2.2));
   col += (hash(gl_FragCoord.xy) - 0.5) / 255.0 * 1.5;
-  gl_FragColor = vec4(col, 1.0);
+  // The desk stops at the wall (led); with no wall uWallZ is far behind everything and this is 1.
+  float a = smoothstep(uWallZ, uWallZ + 5.0, P.z);
+  if (a <= 0.0) discard;
+  col *= mix(0.35, 1.0, smoothstep(uWallZ, uWallZ + 14.0, P.z));
+  gl_FragColor = vec4(col * a, a);
 }`;
 
 const v3 = (v: Vec3 | THREE.Vector3) => (v instanceof THREE.Vector3 ? v.clone() : new THREE.Vector3(...v));
@@ -316,6 +348,7 @@ const Desk: React.FC<{ light: Light; cam: Omit<CamKey, "at">; open: number }> = 
       uGlowColor: { value: new THREE.Vector3() },
       uGloss: { value: 0 },
       uFade: { value: 90 },
+      uWallZ: { value: -1e5 },
     }),
     [],
   );
@@ -356,6 +389,7 @@ const Desk: React.FC<{ light: Light; cam: Omit<CamKey, "at">; open: number }> = 
     u.uGlowColor.value.set(...light.glow.color);
   }
   u.uGloss.value = light.gloss;
+  u.uWallZ.value = light.wall ? light.wall.z : -1e5;
   return (
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, DESK_Y - 0.01, 0]}>
       <planeGeometry args={[600, 600]} />
@@ -365,7 +399,7 @@ const Desk: React.FC<{ light: Light; cam: Omit<CamKey, "at">; open: number }> = 
 };
 
 /** One full-frame fill (its gradient passed as children, id `${id}-g`) laid only on the laptop body. */
-const BodyLayer: React.FC<{ id: string; w: number; h: number; sil: ReturnType<typeof silhouette>; blend: "multiply" | "screen"; children: React.ReactNode }> = ({ id, w, h, sil, blend, children }) => (
+const BodyLayer: React.FC<{ id: string; w: number; h: number; sil: ReturnType<typeof silhouette>; blend: "multiply" | "screen"; baseOnly?: boolean; children: React.ReactNode }> = ({ id, w, h, sil, blend, baseOnly, children }) => (
   <svg width={w} height={h} style={{ position: "absolute", inset: 0, pointerEvents: "none", mixBlendMode: blend }}>
     <defs>
       <filter id={`${id}-f`} x="-5%" y="-5%" width="110%" height="110%">
@@ -374,7 +408,7 @@ const BodyLayer: React.FC<{ id: string; w: number; h: number; sil: ReturnType<ty
       <mask id={`${id}-m`} maskUnits="userSpaceOnUse" x={0} y={0} width={w} height={h}>
         <g filter={`url(#${id}-f)`}>
           <polygon points={poly(sil.base)} fill="#fff" />
-          <polygon points={poly(sil.lid)} fill="#fff" />
+          <polygon points={poly(sil.lid)} fill={baseOnly ? "#000" : "#fff"} />
           <polygon points={poly(sil.glass)} fill="#000" />
         </g>
       </mask>
@@ -383,6 +417,28 @@ const BodyLayer: React.FC<{ id: string; w: number; h: number; sil: ReturnType<ty
     <rect x={0} y={0} width={w} height={h} fill={`url(#${id}-g)`} mask={`url(#${id}-m)`} />
   </svg>
 );
+
+/** The lit wall (led): one glow painted where world point `at` lands, sized by how big `radius` cm is at the wall. */
+const Wall: React.FC<{ wall: NonNullable<Light["wall"]>; sil: ReturnType<typeof silhouette>; w: number; h: number }> = ({ wall, sil, w, h }) => {
+  const c = sil.project(wall.at);
+  const e = sil.project([wall.at[0] + 10, wall.at[1], wall.at[2]]);
+  const r = (Math.abs(e.x - c.x) / 10) * wall.radius;
+  const rgb = (v: Vec3, a = 1) => `rgba(${Math.round(v[0] * 255)}, ${Math.round(v[1] * 255)}, ${Math.round(v[2] * 255)}, ${a})`;
+  const dark = wall.base.map((v) => v * 0.8) as Vec3;
+  return (
+    <AbsoluteFill
+      style={{
+        width: w,
+        height: h,
+        background: [
+          `radial-gradient(${(r * 0.16).toFixed(1)}px ${(r * 0.1).toFixed(1)}px at ${c.x.toFixed(1)}px ${c.y.toFixed(1)}px, ${rgb(wall.core, 0.9)} 0%, ${rgb(wall.core, 0)} 100%)`,
+          `radial-gradient(${(r * 0.55).toFixed(1)}px ${(r * 0.32).toFixed(1)}px at ${c.x.toFixed(1)}px ${c.y.toFixed(1)}px, ${rgb(wall.glow, 0.85)} 0%, ${rgb(wall.glow, 0)} 100%)`,
+          `radial-gradient(${r.toFixed(1)}px ${(r * 0.7).toFixed(1)}px at ${c.x.toFixed(1)}px ${c.y.toFixed(1)}px, ${rgb(wall.base)} 0%, ${rgb(wall.base)} 45%, ${rgb(dark)} 100%)`,
+        ].join(", "),
+      }}
+    />
+  );
+};
 
 /* ------------------------------------------------------------------ public */
 
@@ -460,6 +516,7 @@ export const LaptopRoom: React.FC<LaptopRoomProps> = (props) => {
 
   const body = light.body;
   const lit = body ? sil.project(body.litFrom) : null;
+  const washAt = light.wash ? sil.project(light.wash.from) : null;
   const deckAt = sil.project(lidPoint(open, 0, 0, 0).add(new THREE.Vector3(0, 0.4, 4)).toArray() as Vec3);
 
   return (
@@ -477,6 +534,8 @@ export const LaptopRoom: React.FC<LaptopRoomProps> = (props) => {
         />
       ) : null}
 
+      {light.wall ? <Wall wall={light.wall} sil={sil} w={w} h={h} /> : null}
+
       <ThreeCanvas width={w} height={h} dpr={1} camera={deskCam} gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }} style={{ position: "absolute", inset: 0 }}>
         <Desk light={light} cam={cam} open={open} />
       </ThreeCanvas>
@@ -491,6 +550,14 @@ export const LaptopRoom: React.FC<LaptopRoomProps> = (props) => {
             <stop offset="0" stopColor={rgb(body.near)} />
             <stop offset="0.55" stopColor={rgb(body.near.map((c, i) => (c + body.far[i]) / 2) as Vec3)} />
             <stop offset="1" stopColor={rgb(body.far)} />
+          </radialGradient>
+        </BodyLayer>
+      ) : null}
+      {light.wash ? (
+        <BodyLayer id={`${id}-wash`} w={w} h={h} sil={sil} blend="screen" baseOnly>
+          <radialGradient id={`${id}-wash-g`} gradientUnits="userSpaceOnUse" cx={washAt!.x} cy={washAt!.y} r={gw * 0.9}>
+            <stop offset="0" stopColor={rgb(light.wash.color, light.wash.strength)} />
+            <stop offset="1" stopColor={rgb(light.wash.color, light.wash.strength * 0.3)} />
           </radialGradient>
         </BodyLayer>
       ) : null}

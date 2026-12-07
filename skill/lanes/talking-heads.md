@@ -242,3 +242,21 @@ own story into it.
   answering the question, then the Job Match card, his voice carrying on; never mockups. Then the logo. Keep every line
   short enough to finish in 8 s: a line that runs out of time gets cut mid-word. Post with the AI-generated label on.
   Episode 1 (internships): `src/advisor/`, timings from `scripts/advisor-edit.py`.
+- **The type is the edit (2026-12-07, TikTok @johnbucog_/video/7712539563553541397, 32.7 s, a creator ad for ManyChat;
+  Jacob: "I love this caption and animation and movement style").** Every spoken word lands on screen, and size carries
+  meaning: the key word set 5 to 10 times the size of the words around it. Measured: about 25 shots in 32.7 s, a hard cut
+  every 1 to 2 s, each shot a new angle and often a new ground colour. One red (close to ours) for key words, small white
+  sans for the joining words, heavy condensed black on the colour walls. The moves, with what we already own for each:
+  - Opening (0 to 2.3 s): a top-down shot of him on a white floor, the camera pulling up so he halves in size by 1.0 s;
+    the line "I have over 10 terabytes of footage" slams in along a 45 degree diagonal, one phrase every 0.2 to 0.3 s,
+    each entering in about 2 frames with heavy blur along the line, and earlier lines repeat as big faded tiles behind
+    until the floor is a wall of type. **Not on the shelf**: closest are Type slam and Slam word.
+  - Colour wall (5.0 to 7.2 s): hard cut to his black silhouette on flat yellow, then flat red at 6.0 s; small words
+    ("because", "I", "never") and huge ones ("NOT", "BAD,", "ENOUGH TIME.") land one per syllable about 0.2 s apart into
+    a justified block beside him, and nothing moves once it lands. Ours: Matte reveal (silhouette and one big word).
+  - Bent word (7.4 to 9.4 s): "know exactly" in red, bent along a wave with each letter tilted, small white words
+    floating round it while the shot drifts. **Not on the shelf.**
+  - Word behind the person (14.1 s "IDEA" behind his head, 29.1 s "TIME" with him walking in front): ours is Behind
+    word and Red collage. Words on an arc round him (24 to 27 s, "DIRTY", "COMMENTING"): ours is Arc words.
+  Why it works: no two seconds look alike, yet one red, one heavy face and one light face hold it together. For CampusAI,
+  build the two missing moves (the diagonal type wall and the bent word) the first time a talking-head post needs them.
