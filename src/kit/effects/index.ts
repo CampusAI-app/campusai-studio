@@ -262,6 +262,14 @@ export { MeshWorld, FrostCard } from "./FrostDepth";
 // black whose words arrive spread wide and pull together, key words in red, the line re-centring as it grows and shrinking
 // away before the logo. Proof: src/trials/proof-desk-series.tsx (ProofDeskSeries-9x16, own entry file).
 export { TrackIn } from "./TrackIn";
+// Dec 7 (@johnbucog_'s TikTok, "The type is the edit" in skill/lanes/talking-heads.md; read frame by frame, our own builds).
+// TypeWall: the line stacking along a 45 degree diagonal over the footage while the camera pulls back, earlier phrases
+// repeating as faint tiles until the floor is a wall of type. BentWord: key words bent on a wave with small white words
+// floating round them. Proofs: src/trials/proof-kinetic-1207.tsx (own entry file).
+export { TypeWall } from "./TypeWall";
+export type { TypeWallLine, TypeWallProps } from "./TypeWall";
+export { BentWord } from "./BentWord";
+export type { BentWordItem, BentWordProps } from "./BentWord";
 // Dec 1 Muse pass (four sends read frame by frame; our own builds). MorphChain: Calbby's reel, every UI piece squashing to
 // a line and opening as the next, no cuts. LaunchType: Skromatic's Lumen type (the hot word cooling to ink, the word stack,
 // the bracket that opens). Settle: MCvisuals' Opal, one card at a time on a long ease-out with the glow blooming after it

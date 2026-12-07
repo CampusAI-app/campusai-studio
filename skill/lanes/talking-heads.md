@@ -250,13 +250,16 @@ own story into it.
   - Opening (0 to 2.3 s): a top-down shot of him on a white floor, the camera pulling up so he halves in size by 1.0 s;
     the line "I have over 10 terabytes of footage" slams in along a 45 degree diagonal, one phrase every 0.2 to 0.3 s,
     each entering in about 2 frames with heavy blur along the line, and earlier lines repeat as big faded tiles behind
-    until the floor is a wall of type. **Not on the shelf**: closest are Type slam and Slam word.
+    until the floor is a wall of type. Ours: **Type wall** (`TypeWall` in `src/kit/effects/TypeWall.tsx`, proof
+    TypeWall-Proof-9x16).
   - Colour wall (5.0 to 7.2 s): hard cut to his black silhouette on flat yellow, then flat red at 6.0 s; small words
     ("because", "I", "never") and huge ones ("NOT", "BAD,", "ENOUGH TIME.") land one per syllable about 0.2 s apart into
     a justified block beside him, and nothing moves once it lands. Ours: Matte reveal (silhouette and one big word).
   - Bent word (7.4 to 9.4 s): "know exactly" in red, bent along a wave with each letter tilted, small white words
-    floating round it while the shot drifts. **Not on the shelf.**
+    floating round it while the shot drifts. Ours: **Bent word** (`BentWord` in `src/kit/effects/BentWord.tsx`, proof
+    BentWord-Proof-9x16).
   - Word behind the person (14.1 s "IDEA" behind his head, 29.1 s "TIME" with him walking in front): ours is Behind
     word and Red collage. Words on an arc round him (24 to 27 s, "DIRTY", "COMMENTING"): ours is Arc words.
   Why it works: no two seconds look alike, yet one red, one heavy face and one light face hold it together. For CampusAI,
-  build the two missing moves (the diagonal type wall and the bent word) the first time a talking-head post needs them.
+  every move is now on the shelf: the diagonal type wall and the bent word were built on 2026-12-07 (proofs in
+  `src/trials/proof-kinetic-1207.tsx`), so a talking-head post can use the whole style.
