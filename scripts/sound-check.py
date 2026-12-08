@@ -102,9 +102,9 @@ def main():
     for e in spec["events"]:
         frame = snap(e["frame"], e["snap"], m, start_frame, fps) if e.get("snap") else e["frame"]
         kind = e["kind"]
-        alt = kind == "type" and e.get("index", 0) % 2 == 1
-        f = glob.glob(os.path.join(STUDIO, "public/sound/cues", ("type-alt" if alt else kind) + "-*.wav"))
-        f = [x for x in f if alt or "type-alt" not in x][0]
+        alt = kind in ("type", "strips", "word") and e.get("index", 0) % 2 == 1
+        f = glob.glob(os.path.join(STUDIO, "public/sound/cues", (kind + "-alt" if alt else kind) + "-*.wav"))
+        f = [x for x in f if alt or f"{kind}-alt" not in x][0]
         y = decode(f)
         h = hit_of(y)
         start, score = locate(y, yc, frame / fps - h)

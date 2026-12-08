@@ -28,7 +28,10 @@
  */
 import { staticFile } from "remotion";
 
-export type CueKind = "press" | "land" | "arrive" | "move" | "success" | "notify" | "type" | "logo";
+export type CueKind =
+  | "press" | "land" | "arrive" | "move" | "success" | "notify" | "type" | "logo"
+  // Added 2026-12-08: the four "each effect belongs to one cut" pairings (skill/lanes/product-films.md, Sound).
+  | "appear" | "strips" | "flash" | "word";
 
 export type Cue = {
   kind: CueKind;
@@ -145,6 +148,84 @@ export const CUES: Record<CueKind, Cue> = {
     ring: 2.5,
     why: "Spring (Good to Go) lands its logo on it, and Platform tour uses it on its biggest beat.",
   },
+  // The four below (2026-12-08) come from a Muse send, @1cho.mejia's "Top 5 Sound Effects" TikTok, where each sound
+  // is shown on the one cut it belongs to. Picked by measurement (envelope, length, pitch), not by ear yet: Jacob
+  // hears them first in src/trials/proof-cutsounds-1208.tsx. Use each ONLY for its move; on any other cut it reads
+  // as a soundboard.
+  appear: {
+    kind: "appear",
+    file: "sound/cues/appear-power-up-static.wav",
+    sound: "a short electric charge that rises into a hit",
+    source: "Mixkit 'Electricity static power up' https://assets.mixkit.co/active_storage/sfx/2600/2600-preview.mp3",
+    hit: 0.649,
+    level: -11.9,
+    rel: -12,
+    ring: 0.85,
+    why: "For a thing that materialises (a white silhouette flash, then the real card or person). The only shelf " +
+      "file with a real 0.4 s rise before its hit, so the charge is heard BEFORE the thing appears and the hit lands " +
+      "on the frame it does, as in the reel's first beat. Cut at 0.85 s; its static tail runs 1.4 s.",
+  },
+  strips: {
+    kind: "strips",
+    file: "sound/cues/strips-lock-quick.wav",
+    sound: "a low, dry thud, one per strip",
+    source: "Mixkit 'Quick lock sound' https://assets.mixkit.co/active_storage/sfx/2854/2854-preview.mp3",
+    hit: 0.013,
+    level: -9.6,
+    rel: -14,
+    ring: 0.15,
+    why: "For a picture that slides in as vertical strips: one thud as each strip lands, alternating with " +
+      "`STRIPS_ALT` by index. Low and short (centroid ~660 Hz, 90 ms), so a run of five reads as slabs locking, " +
+      "not as clicks. Pass `index` for each strip.",
+  },
+  flash: {
+    kind: "flash",
+    file: "sound/cues/flash-click-camera.wav",
+    sound: "a camera shutter click",
+    source: "Mixkit 'Camera shutter click' https://assets.mixkit.co/active_storage/sfx/1133/1133-preview.mp3",
+    hit: 0.194,
+    level: -23.2,
+    rel: -6,
+    ring: 0.35,
+    why: "For a hard cut to a new place behind a one-frame white flash. The template film used this file at its " +
+      "loudest SFX level (0.6) for a click that lands a shot (sound-design.md 3.1). Recorded quiet, so it sits " +
+      "high in the mix (rel -6).",
+  },
+  word: {
+    kind: "word",
+    file: "sound/cues/word-key-single-press.wav",
+    sound: "a single key press, one per word",
+    source: "Mixkit 'Single key type' https://assets.mixkit.co/active_storage/sfx/2533/2533-preview.mp3",
+    hit: 0.006,
+    level: -19.2,
+    rel: -16,
+    ring: 0.2,
+    why: "For kinetic type that lands a word at a time (about 0.25 s a word): one key per word, alternating with " +
+      "`WORD_ALT` by index and stepping down like `type`. Unlike `type` (a key per letter, very quiet), this marks " +
+      "each word as a beat.",
+  },
+};
+
+/** The second strip sample, so a run of strips alternates (sound-design.md 4.2). */
+export const STRIPS_ALT: Cue = {
+  ...CUES.strips,
+  file: "sound/cues/strips-alt-pop-hard-click.wav",
+  sound: "a low, hard click",
+  source: "Mixkit 'Hard pop click' https://assets.mixkit.co/active_storage/sfx/2364/2364-preview.mp3",
+  hit: 0.044,
+  level: -13.1,
+  why: "Partner to the lock thud: also low (centroid ~820 Hz) and short (70 ms), a different file.",
+};
+
+/** The second word sample. */
+export const WORD_ALT: Cue = {
+  ...CUES.word,
+  file: "sound/cues/word-alt-switch-click-quick.wav",
+  sound: "a quick switch click",
+  source: "Mixkit 'Quick switch click' https://assets.mixkit.co/active_storage/sfx/2582/2582-preview.mp3",
+  hit: 0.006,
+  level: -10.2,
+  why: "Partner to the key press: a real switch, no pitch, about 100 ms; sound-design.md 3.3 lists it as usable.",
 };
 
 /** The second typing sample, so a run of keys alternates instead of repeating one file (sound-design.md §4.2). */
@@ -184,6 +265,10 @@ export function cueFor(event: SoundEvent | CueKind): Cue & { src: string; trimDb
   if (e.kind === "type" && e.index !== undefined) {
     if (e.index % 2 === 1) cue = TYPE_ALT;
     trim += Math.max(-4, -0.4 * e.index);
+  }
+  if ((e.kind === "strips" || e.kind === "word") && e.index !== undefined) {
+    if (e.index % 2 === 1) cue = e.kind === "strips" ? STRIPS_ALT : WORD_ALT;
+    trim += Math.max(-3, -0.3 * e.index);
   }
   return { ...cue, src: staticFile(cue.file), trimDb: trim };
 }

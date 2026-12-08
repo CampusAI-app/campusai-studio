@@ -59,7 +59,7 @@ export type DerivedSound = ScoreProps & {
   startChosen: boolean;
 };
 
-const RANK: CueKind[] = ["logo", "press", "notify", "success", "land", "move", "arrive", "type"];
+const RANK: CueKind[] = ["logo", "flash", "press", "appear", "notify", "success", "land", "strips", "move", "arrive", "word", "type"];
 
 export function soundFromStoryboard(sb: Storyboard, opts: SoundOptions = {}): DerivedSound {
   const fps = opts.fps ?? rules.fps;

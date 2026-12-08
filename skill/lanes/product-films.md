@@ -329,6 +329,9 @@ The pairings worth keeping, with where to find ours in `shots/audio/sfx/`:
 - One mechanical click per word on kinetic type, a word about every 0.25 s ("These", "SFX",
   "are", "SO", "its crazyyyy"). `mech/` or `text/`, alternating two close samples (sound-design 4.2).
 Wrong pairing reads as a soundboard. If the sound has no move on screen, it goes.
+In code (2026-12-08): name the move and the cue library picks the sound, `appear`, `strips` (pass `index`), `flash`,
+`word` (pass `index`) in `src/system/sound/cues.ts`, placed by `Score`. Hear all four in
+`src/trials/proof-cutsounds-1208.tsx` (Cut sounds on the Studio site).
 
 ## Remotion traps (learned on real films)
 - ANGLE is OFF (`remotion.config.ts`): it dropped whole layers out of frames after layout
