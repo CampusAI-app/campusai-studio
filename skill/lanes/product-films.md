@@ -318,6 +318,18 @@ Licensed tracks and 144 effects in `shots/audio/`. Cut to the beat with
 `shots/method/sound-design.md`: a sound on the moments that matter, not every cut; the problem's
 sounds scattered, the product's sounds one family, centred; two real silences before the turn.
 
+**Each effect belongs to one cut, and lands on it (2026-12-07).** From a TikTok SFX pack promo
+(@1cho.mejia, 7.3 s, watched every 0.25 s) where every sound was shown on the move it was made for.
+The pairings worth keeping, with where to find ours in `shots/audio/sfx/`:
+- A charge into a short data blip as something materialises: a white silhouette flashes in for
+  about one frame (0.85 s), then the real figure. `data/` plus a short `light/` tail.
+- A charge into fast clicks as a picture slides in as vertical strips, about 0.3 s from first strip
+  to full (3.1 to 3.4 s). `data/` or `mech/`, one click per strip.
+- A camera flash on a hard cut to a new place, held about 0.5 s. `camera/`.
+- One mechanical click per word on kinetic type, a word about every 0.25 s ("These", "SFX",
+  "are", "SO", "its crazyyyy"). `mech/` or `text/`, alternating two close samples (sound-design 4.2).
+Wrong pairing reads as a soundboard. If the sound has no move on screen, it goes.
+
 ## Remotion traps (learned on real films)
 - ANGLE is OFF (`remotion.config.ts`): it dropped whole layers out of frames after layout
   changes. Turn it on for one composition only if GL transitions are truly needed, then check
