@@ -333,6 +333,19 @@ In code (2026-12-08): name the move and the cue library picks the sound, `appear
 `word` (pass `index`) in `src/system/sound/cues.ts`, placed by `Score`. Hear all four in
 `src/trials/proof-cutsounds-1208.tsx` (Cut sounds on the Studio site).
 
+**The sounds themselves are the weak spot (2026-12-11, @harrisonniap "Steal my favorite SFX" TikTok via Muse; Jacob:
+"these are way better than ours").** His eleven, in order: metallic riser, camera click, ding, mouse click, phone
+charging, Mac typing, gear, cellphone charging, camera shutter, punch stop riser, cinematic impact. The reel is made in
+CapCut, so they are likely CapCut library sounds, which we cannot lift. What we have against each:
+- Owned, but ours may simply sound worse: camera click and shutter (`camera/`, 13 files), ding (`ui/`, 4), gear
+  (`mech/gear-lock-metallic`), cinematic impact (`impact/`, 24), Mac typing (`text/typing-laptop`, `key-single-press`).
+- Missing: a real mouse click (ours are UI clicks, and our product films show a cursor clicking), a phone charging chirp,
+  a metallic riser, and a punch stop riser (a riser cut dead into one hit).
+- Already a rule: riser then impact closes a section (`shots/method/sound-design.md` 4.3), a click on the cut (`flash`).
+Next step: replace these from free, licence-logged sources (Mixkit, Pixabay), log each in `shots/audio/ATTRIBUTION.md`,
+and have a person listen side by side before any becomes a cue. The TikTok would not play without a sign-in, so these
+names come from Muse's frame pass.
+
 ## Remotion traps (learned on real films)
 - ANGLE is OFF (`remotion.config.ts`): it dropped whole layers out of frames after layout
   changes. Turn it on for one composition only if GL transitions are truly needed, then check

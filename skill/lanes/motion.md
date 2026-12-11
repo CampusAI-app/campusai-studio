@@ -223,6 +223,32 @@ Samples (Dec 7, ~/Desktop/Motion/Dec 7 videos): a student pulled into fragments 
 laptop, a paper backpack and books on red. All three are illustration only under the rules above: no generated text,
 no product screens, the real product only played inside a blank laptop screen.
 
+## The Zack D story shape (2026-12-11, Deser's flood film via Muse; Jacob: "I want this taken in memory")
+Watched all 71 s, a frame a second. The look is photoreal 3D (our code-drawn cousin is `/clay-explainer`; a generated
+look goes through "Generated images" above). What wins is the story shape, which works in any of our looks:
+
+| Time | Beat | In the flood film |
+|---|---|---|
+| 0 to 2 s | The odd move, said flat, no setup | "He flooded his own basement, the day before the river could." |
+| 3 to 8 s | Everyone else does the obvious thing, then we see the odd move | The street stacks sandbags; the hose goes in |
+| 9 to 13 s | A foil mocks it, in a quote | Neighbor with three pumps: "Flood's not till tomorrow, pal. You're early!" |
+| 14 to 22 s | He commits harder; the crowd gives it a name | Couch upstairs, power off, filled to the top step; "the indoor pool" |
+| 23 to 30 s | The event hits and the foil looks right | Both houses in a brown lake, the pumps winning, "how's the pool?" |
+| 31 to 42 s | The turn: one small detail that grows on a clock | A crack by sunset, wide enough for a finger by midnight, the wall bending in |
+| 43 to 55 s | Why, shown with two kitchen-table props | A red truck leaning on a wall; an empty can crushes, a full one won't |
+| 55 to 59 s | One authority line | "Real flood guides say let the water in until the river drops" |
+| 60 to 71 s | A week later, the reversal, and it ends on the picture | His four straight walls; the neighbor's kitchen down in the basement |
+
+How it is cut: a new shot about every 1 to 1.5 s, and the camera never holds still (push, whip, orbit, motion blur).
+The hidden thing is shown as a cross-section cutaway of the house. Captions are two short white lines low in the middle,
+changing about every second, read in a flat voice. No call to action; the last image is the punchline.
+
+For CampusAI: a student does the opposite of what everyone around them does, a friend says it is wrong in a quote, the
+turn is a small detail that grows (a date, a seat count), the why is a desk-top prop, and the authority line is the real
+UMD rule from `facts.md`. Every step must be true; if the true version has no twist, this shape is the wrong one.
+The "free skill" in the post (dsrx.vercel.app) hands nothing over until you follow him on X and type your username, so
+it was never seen. "Not one video under 4.8M views" is his claim from the channel's grid, not checked.
+
 ## Reference: Island "for Agents" by adiiguu (2026-11-03, Jacob: "I love the animations and the noises")
 Five-slide carousel (instagram.com/p/DfMPoqACmI3), learned through Muse. Not seen frame by frame
 here, so treat timings as feel, not measured numbers. What to take, and the part we already own for each:
