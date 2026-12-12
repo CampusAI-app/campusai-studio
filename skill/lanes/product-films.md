@@ -312,6 +312,36 @@ it is, one real setup step, the real chat or plan doing the core job, a true num
 - One take, nothing moves; the caption box goes on in the edit.
 - Start the take with a hand reaching in to press a key, which starts the film.
 
+## Archive swap (2026-12-12, Angus Sewell reel via Muse, Instagram Dg0LzIXSVIq; Jacob: "We should def do a few of these")
+
+A real TV commercial from before 1964 whose copyright was never renewed is public domain. Take one, keep every shot
+as it is, and swap only the product. The footage is genuinely old film, so the ad does not read as AI. It is the
+opposite method to "The Advisor" (an invented 1960s man, generated): here nothing is generated except the one object.
+
+What the reel showed (watched all 60.4 s, a frame every 2 s): a black and white 1960 still with a white rounded title
+card ("How to cash a dead commercial"); "1960 / Yours" split frames, the original packshot above and the swapped one
+below; proof cards (a news headline about retro AI ads, the copyright table, the Archive record reading "Usage: Public
+Domain"); the swap prompt on screen; Before / After of the same shot. His swap prompt asks for only the new product in
+colour, but in his finished shot the bottle came out black and white with the film. Decide which on purpose.
+
+The recipe:
+1. Source. Search archive.org (Prelinger and the classic TV commercials collections are the richest) for a 1950s or
+   early 1960s spot about something students do: studying, the telephone, a typewriter, a guidance or "plan your
+   future" film. Open its record and keep it only if Usage reads Public Domain and the date is before 1964. Save the
+   record link with the project. Never a spot whose brand is still trading under that mark.
+2. Shots. Break the film into shots with times and say which object in each is the product.
+3. Swap. One reference image of the new object per shot, and a preservation prompt: name the exact object to replace,
+   anchor it to the reference, give its framing and lean to match the original packshot, demand the original's camera
+   jitter, grain, lighting and softness, keep printed text exact, and ban voice, graphics, extra objects and the old
+   brand mark. Higgsfield's model is what he used; Flow (which "The Advisor" already uses) is the first thing to try,
+   because it costs no new account.
+4. CampusAI's product is software, so the swapped object is a phone (or a laptop) with a plain screen, and the real
+   product is composited onto that screen in Remotion from a real capture. Never let the video model draw our screen:
+   a drawn screen is a fake product. Then cut to the real product big, as "The Advisor" does, and end on the logo.
+5. Post with the AI-generated label on, and keep the Archive record link in the caption notes in case anyone asks.
+
+Where it goes: the weekly post run pitches it. Not made in the Muse pass. Spends credits on the swap shots.
+
 ## Sound
 Licensed tracks and 144 effects in `shots/audio/`. Cut to the beat with
 `shots/method/music-beat-sync.md`, and let the song's sections set each shot's energy.
