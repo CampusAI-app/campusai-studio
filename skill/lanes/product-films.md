@@ -252,6 +252,23 @@ capabilities as pills stacking under one phrase.
   `PhoneMove`; worked example `PostPhoneWalk-9x16` (src/phonewalk/). Screens are simulator screenshots of the real app
   in progress, and the copy says the app is being built. On a preserve-3d layer, opacity and filter flatten the phone:
   put them on the flat layer outside the perspective.
+- **Feature beats for a phone** (2026-12-15, Zak's Whop concept film via Muse, Instagram Dg_E1FEPh7y, read every
+  0.25 s on the film itself; Jacob: "love this as inspo for CampusAI video for mobile"). The shape: five features in
+  16.5 s, about 2.5 to 3 s each, one phone as the only actor on a soft peach ground with diagonal light streaks. Every beat
+  is a two-word headline at the top, verb then noun, the noun in the brand accent ("Build a course", "Take payments",
+  "Track sales", "Build community", "Cash out"), the phone on that feature's real screen, and ONE number that moves
+  ($49.00 lands, a total counts $3,185 to $3,234 over about 1.3 s, a stat ticks 65 to 66). The joins are moves, never
+  cuts: the phone spins through its back onto the next screen (3.8 to 4.3 s), an accent ring pulses behind it as a beat
+  opens, and twice a full-frame accent sheet sweeps the diagonal to change scene (6.0 and 9.1 s, each about 0.3 s).
+  Two moves the shelf did not have: *screen to cards*, the phone drops away and its screen's parts float on as separate
+  cards (notification, total, chart, two stat tiles) rising in a stagger, then fold back into the phone; and *the last
+  state becomes the logo*, the closing confirm tick lifts off the phone alone, turns edge-on and comes back round as the
+  logo tile, which then slides the wordmark out of itself. Build it from what we have: `PhoneMove` (rise, spin, lift),
+  `phone-fan` (Build community's one phone splitting into three and back), `FrostDepth` (floating cards in a warm mesh),
+  `LivePart` or the liquid glass counter (the number), `BarWipe` (the accent sweep). For CampusAI the beats are a
+  student's verbs with an honest number each (Find jobs with the match percent, Plan classes with credits left, Join
+  clubs, Track deadlines with days left, Ask anything), screens from the real phone app. The laptop, room and "an AI
+  made this" overlay around the film in the reel are the creator's packaging, not the work.
 - **Inspiration shelf, Nov 26 Muse pass** (each read frame by frame from Lucius's notes; one proof clip each):
   - *Placed* (Halmarr, a career and placement SaaS film): a mascot orb carries the story; stat cards tick beside a
     rising chart; "Build your [icon] path", a real app icon dropping into the headline (kit `InlineIcon`); lesson cards
