@@ -13,6 +13,9 @@
     #topo     topographic contour lines, with a dotted red route through them (default)
     #glass    the product itself seen through fluted glass, red light behind it
     #thermal  heat bands in red and ember, gathered where the product sits
+    #horizon  a dark planet edge with a thin red glow along it (2026-12-17, from Charles Liu's
+              "space age" gradient: the darkest colour anchors, the mid colour carries the light,
+              the lightest only touches the rim and fades fast, grain on top so it never bands)
 
   Every layer is still real: the logo is the file, the words are live type, the product is a
   capture of campusai-demo in dark mode (assets/product/planner-progress.jpg, Nov 20).
@@ -36,7 +39,7 @@
 
   /* Grounds. Only the one named in the fragment shows. */
   .ground { display: none; }
-  body.topo .ground.topo, body.glass .ground.glass, body.thermal .ground.thermal { display: block; }
+  body.topo .ground.topo, body.glass .ground.glass, body.thermal .ground.thermal, body.horizon .ground.horizon { display: block; }
 
   /* Fluted glass: red light behind reeded glass. Each flute shows the light a little to one side
      and carries its own sheen, which is what reads as glass. (Tried the product itself behind the
@@ -68,6 +71,17 @@
     opacity: .75;
   }
 
+  /* Horizon: three roles, one job each. Ground anchors (the planet), red carries the light,
+     warm ink touches only the rim. Red stays light, not paint, so the 5% rule holds. */
+  .ground.horizon .planet {
+    position: absolute; left: -420px; top: 760px; width: 1920px; height: 1500px; border-radius: 50%;
+    background: #0b0708;
+    box-shadow: 0 -1.5px 0 rgba(255, 222, 200, .80), 0 -8px 26px rgba(255, 128, 104, .50),
+                0 -36px 110px rgba(217, 32, 46, .50), 0 -150px 320px rgba(217, 32, 46, .22);
+  }
+  body.horizon .wash.key { background: radial-gradient(700px 420px at 60% 52%, rgba(217, 32, 46, .16), transparent 70%); }
+  body.horizon .wash.fill { display: none; }
+
   /* The product, bleeding off the right edge. */
   .product { position: absolute; left: 70px; top: 250px; width: 1420px; perspective: 2400px; }
   .product img {
@@ -96,6 +110,7 @@
     <canvas class="layer ground topo" id="topo" width="2160" height="2700" style="width:1080px;height:1350px"></canvas>
     <div class="layer ground glass" id="glass"><div class="tint"></div></div>
     <div class="layer ground thermal"><div class="heat"></div></div>
+    <div class="layer ground horizon"><div class="planet"></div></div>
 
     <div class="layer wash key"></div>
     <div class="layer wash fill"></div>
@@ -113,7 +128,7 @@
 
 <script>
   const ground = (location.hash || "#topo").slice(1);
-  document.body.classList.add(["topo", "glass", "thermal"].includes(ground) ? ground : "topo");
+  document.body.classList.add(["topo", "glass", "thermal", "horizon"].includes(ground) ? ground : "topo");
 
   // Topographic contours: a smooth height field, traced at even heights (marching squares).
   (function topo() {

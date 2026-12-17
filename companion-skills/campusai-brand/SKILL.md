@@ -86,6 +86,13 @@ in code in `templates/post-grounds.html`, picked with `#topo`, `#glass` or `#the
   a path or a plan, so it suits the planner, a four-year plan, getting somewhere.
 - **Red glass**: red light behind reeded glass. Bold, for a launch or a big claim.
 - **Thermal**: heat bands in red and ember. Use sparingly; it can tip into the glossy glow look.
+- **Horizon** (added 2026-12-17): a dark planet edge with a thin red glow along its rim, copy on
+  the dark below it. For a launch frame, a big moment, the night before registration.
+**Any gradient we draw gives each colour one job** (Charles Liu, Muse, 2026-12-17): the darkest
+anchors it and takes most of the frame, the middle colour carries the light, the lightest only
+touches where the light is strongest and fades fast, and grain sits over all of it so it never
+bands. For us that is ground, red, warm ink. His other three looks (butter to eggplant, lime to
+forest, ice blue to midnight) are left out: purple, blue and green are not our brand.
 They come from a reel of AI-made looks (Niki Aroca, Higgsfield, Nov 18). We draw them in code
 instead of generating them: free, the same every time, and no image model near the words. Blueprint
 grids, water and grass from the same reel are left out (blue and teal are off brand). Never put a
