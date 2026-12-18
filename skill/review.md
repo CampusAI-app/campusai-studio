@@ -65,9 +65,12 @@ not the feeling. Fail one and rework it before anyone sees it.
    more than a beat, the camera is too far back. Go in to the part that is talking.
 6. **Every second moves.** A hold is fine while something on screen acts; a held frame where only
    the cursor drifts is a stall. Stretches of 3 s with no real change are a defect. The check by
-   number, from the studio: `DYLD_LIBRARY_PATH=node_modules/@remotion/compositor-darwin-arm64
-   node_modules/@remotion/compositor-darwin-arm64/ffmpeg -i <video> -vf freezedetect=n=0.003:d=3
-   -map 0:v:0 -f null - 2>&1 | grep freeze` (a cursor counts as change here, so look too).
+   number: `npm run pace -- <video>` (scripts/pace.mjs) lists every quiet run of 0.9 s or more and
+   the three weakest 1.4 s windows, measured on the rendered pixels, and a drifting cursor counts as
+   quiet. Watch each flagged window muted, then fix that shot in the storyboard and re-render; never
+   regenerate the film to fix one weak second. (2026-12-18: replaces the freezedetect line, which
+   cannot run here because the studio's ffmpeg has no freezedetect filter. Method from Cinetic v3,
+   MIT.)
 7. **Not the template skeleton.** Hook, then feature, feature, feature, then promise, logo and
    call to action, with three feature tiles in a row, is the default every tool produces. Two of
    those without a reason in the concept means pick a different spine.

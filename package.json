@@ -57,6 +57,7 @@
     "sheet": "node scripts/sheet.mjs",
     "grab": "node scripts/grab.mjs",
     "gate": "node scripts/gate.mjs",
+    "pace": "node scripts/pace.mjs",
     "effects": "bash effects/run.sh"
   },
   "sideEffects": [
