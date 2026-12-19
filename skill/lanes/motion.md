@@ -15,6 +15,11 @@ same studio, from the same kit, with the same rules.
 - **Measured motion:** Raylight's title_text and logo_brand beat sheets
   (`Lucius/memory/motion-raylight-templates.md`).
 - **Style:** Data Storytelling for numbers; Swiss Motion for type-led pieces.
+- **Finished pieces to measure against:** posts.design, the launch films, clips, headers and post graphics
+  1,350+ brands actually shipped, updated daily (free to browse with an account; filter by Launches, Feature,
+  Teaser or Update). Before inventing a move, find two or three shipped pieces doing the same job, sheet their
+  frames and name what each one does. Take the move, never the brand's assets. (2026-12-19, Muse send; Jacob:
+  "LOVE this for motion design references".)
 
 ## How it differs from a product film
 - There is no product to show, so the carrier object matters more: one shape or word every
