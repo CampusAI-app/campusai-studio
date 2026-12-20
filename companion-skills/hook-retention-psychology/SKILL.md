@@ -40,6 +40,14 @@ Write ten openings, keep three, post one. Each opening should pull at least one 
 
 **Tension loops (2026-11-25, @byjacksonsword, Muse send).** A loop is a question the viewer cannot leave unanswered. Open the next before you close the last, keep two or three pending at all times, and close every one by the end. A clean stopping point mid-video is where they leave. Show the loops: a small card pinned on screen until it is answered. On CampusAI the product closes a loop and never opens a fake one. Worked example: the "Left on read" doodle cut (`src/muse1125/jackson`).
 
+**The line test (2026-12-20, Muse send, @theseomethod "open and close loops", 55 s, about 1M views).** Read a script one line at a time
+and ask each line two things: what does it answer from the line before, and what does it make the viewer wonder next. A
+line that only answers is an exit; a line that only asks is noise. Theirs opens a loop every 3 to 5 s, one sentence per
+line, a hard cut on every speaker change. Two ways they make the loops visible, worth taking: a second voice who says the
+viewer's question out loud ("why was it at the airport?"), so the question is spoken rather than implied; and a strip
+under the speaker that draws each beat as one small icon with a red open ring beside it until it closes. Their story never
+says who the girl is. We close every loop (the rule above), so ours ends on the answer and the follow is the next question.
+
 **The 5-part story in about 45 s (2026-11-25, @byjacksonsword).** Hook with a specific goal or problem; rising action (show the effort, most b-roll here); a second conflict that re-hooks (something goes wrong, the timeline shrinks); the climax where it is pulled off, on the music's lift; the resolution that pays it off. The second conflict is the part most people skip.
 
 **Three in-person hooks, shot as one take each (2026-12-05, Muse send, TikTok @thecreatorquest_, a 23 s compilation

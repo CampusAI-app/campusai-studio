@@ -43,3 +43,27 @@ still still has to read at phone size: check the PNG at 375 px wide before sendi
 ## Deliver
 PNG to `~/Desktop/Motion/<Mon D> videos/` named by what it shows, format in words, date at the
 end, the same as films.
+
+## Cover formats for CampusAI carousels (2026-12-20, Muse send, Logan Forsyth "20 viral carousel formats", TikTok)
+Jacob: "start looking into this for CampusAI posts". Watched all 18.8 s: a new example cover every 0.9 s, hard cuts,
+a numbered list filling in on screen as he names each. The cover is where a format lives; the slides behind it stay
+our 8-block carousel (`Carousels24.tsx`) and its one set of parts. Where each of his 20 lands for us, best first:
+- **Use first.** These carry the tension inside the cover, which our covers lack today.
+  - *Tier list* (S to D rows, red to green): campus things students argue about (study spots, dining halls, gen eds).
+    Opinion in a student's voice, so no facts.md number needed, but a CampusAI row only for something the product does.
+  - *Myth vs fact*: registration, internships, advising. Every "fact" is in the piece's facts.md.
+  - *Do vs don't*: one red X half, one green check half. Do's that the product actually does get a real screen.
+  - *Problem solution*: one highlighted problem line, the real screen that solves it, a small ">>>" swipe cue.
+- **Use with a rule.**
+  - *Old vs new* and *split screen*: only a student's own week before and after, never us against another app (we lead
+    with what it does, never by contrast).
+  - *Notes app*, *tweet*, *sticky note*, *book page* (one yellow-highlighted first line): borrowed UI that reads native.
+    Real words only: a real student's line with their yes, or our own words marked as ours. Never a fake tweet.
+  - *Storytelling* (big numerals around a photo) and *diagram* (how the agents connect): real numbers and the real
+    product only.
+  - *Minimal* (one small line on near-black) fits our dark ground as is. *Photo dump*, *maxxing* flat-lay, *4 square*
+    and *podcast clip* need real campus footage (`Content/campusai/footage/`), never stock.
+- **Not ours.** *Breaking news* (bait: an all-caps claim card) and *hype vs value* (two bars with no number behind them).
+- **The reel itself is a format too:** a numbered list that fills in on screen in time with the voice, one held-up
+  example per item, about 0.9 s each, no intro, no outro. It suits a talking head ("12 things CampusAI does before
+  registration") and goes to the talking-heads lane when the post run picks it.
