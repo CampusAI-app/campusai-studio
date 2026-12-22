@@ -177,6 +177,18 @@ capabilities as pills stacking under one phrase.
   address. Walk the room camera in on the monitor whenever the product is the subject, or its text is unreadable on a phone.
   Kit parts `ScreenLaunch` (UltrawideRoom, PillWord, HalftoneCard, HighlightSweep, BarSweep, StrokeMark, CountUp, Orb,
   Crosshair, CornerTicks). Worked example `PostKinso-9x16` (local, src/trials/).
+- **Sketch to object** (2026-12-22, Nocta Digital's 26 s studio film via Muse; Jacob: "This is sick and we need to make one
+  of these for campusAI app"). **Built from Muse's written beats, never from frames** (the reel is closed to logged-out
+  viewers), so check it against the original before calling it a match. The idea: one unbroken 3D camera move with the
+  pointer as the character. Questions land on a desk, it presses a chunky button, draws one line, the line folds up into
+  an object, colour rises through it, it takes off and the camera goes with it. Why it works: every move causes the next,
+  and one object passes through four states (line, paper, solid, in flight). Ours is the graduation cap, folded from its
+  real flat pattern; red belongs to the pointer, the button and the ribbon only. Kit part `SketchToObject`
+  (`src/kit/effects/SketchToObject.tsx`, render with `--gl=angle`), proof `SketchToObject-Proof-9x16`, 8.7 s.
+  **Storyline for the full film (about 24 s, not made):** 0 to 3 s the questions pile up on the desk; 3 to 5 the pointer
+  presses Ask CampusAI; 5 to 14 the line runs into the laptop and three REAL screens stand up off it as it passes (the
+  four-year plan, a job match with its reason, an event added to the calendar); 14 to 19 the line comes back to the page
+  and folds into the cap; 19 to 24 the toss, the sky, the logo. The middle act is the product, so it needs fresh captures.
 - **One take** (2026-11-21, Ilias Miah's 22 s Kestrel notifications film, read frame by frame; Jacob: "I love how this
   video looks for motion design"). No cuts at all: the product's screens are planes floating at different depths in a
   pale void, tilted 3 to 5 deg with soft shadows, and one camera travels through them. Open on the whole tableau (a big
