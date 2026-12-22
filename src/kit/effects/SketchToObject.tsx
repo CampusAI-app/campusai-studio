@@ -88,10 +88,10 @@ const alongStroke = (k: number) => {
 
 /* ------------------------------------------------------------ small parts */
 const UNIT = new THREE.SphereGeometry(1, 40, 28);
-const Mat: React.FC<{ color: string; rough?: number; coat?: number; clip?: THREE.Plane[] }> = ({ color, rough = 0.62, coat = 0, clip }) => (
+export const Mat: React.FC<{ color: string; rough?: number; coat?: number; clip?: THREE.Plane[] }> = ({ color, rough = 0.62, coat = 0, clip }) => (
   <meshPhysicalMaterial color={color} roughness={rough} clearcoat={coat} clearcoatRoughness={0.25} metalness={0} side={THREE.DoubleSide} clippingPlanes={clip ?? null} clipShadows />
 );
-const Box: React.FC<{ s: [number, number, number]; r?: number; p?: [number, number, number]; e?: [number, number, number]; color: string; rough?: number; coat?: number; clip?: THREE.Plane[] }> = ({ s, r = 0.05, p, e, color, rough, coat, clip }) => {
+export const Box: React.FC<{ s: [number, number, number]; r?: number; p?: [number, number, number]; e?: [number, number, number]; color: string; rough?: number; coat?: number; clip?: THREE.Plane[] }> = ({ s, r = 0.05, p, e, color, rough, coat, clip }) => {
   const g = useMemo(() => new RoundedBoxGeometry(s[0], s[1], s[2], 5, Math.min(r, Math.min(...s) / 2 - 0.0005)), [s[0], s[1], s[2], r]);
   return <mesh geometry={g} position={p} rotation={e} castShadow receiveShadow><Mat color={color} rough={rough} coat={coat} clip={clip} /></mesh>;
 };
@@ -124,7 +124,7 @@ const makeText = (text: string, color: string, size: number) => {
   return { t, ratio: c.width / c.height };
 };
 /** A puffy pill with real type on its face. `h` is its height, the width follows the words. */
-const Pill: React.FC<{ text: string; h: number; depth: number; color: string; ink: string; pad?: number }> = ({ text, h, depth, color, ink, pad = 0.9 }) => {
+export const Pill: React.FC<{ text: string; h: number; depth: number; color: string; ink: string; pad?: number }> = ({ text, h, depth, color, ink, pad = 0.9 }) => {
   const { t, ratio } = useMemo(() => makeText(text, ink, 120), [text, ink]);
   const th = h * 0.6;
   const w = th * ratio + h * pad;
@@ -136,7 +136,7 @@ const Pill: React.FC<{ text: string; h: number; depth: number; color: string; in
   );
 };
 
-const ARROW = (() => {
+export const ARROW = (() => {
   const s = new THREE.Shape();
   // tip at the origin, body falling away to the lower right, as a pointer does
   const pts: P2[] = [[0, 0], [0, -1.0], [0.24, -0.78], [0.41, -1.16], [0.6, -1.08], [0.43, -0.7], [0.74, -0.68]];
@@ -177,7 +177,7 @@ const SKULL = (() => {
   return new THREE.LatheGeometry(new THREE.SplineCurve(pts).getPoints(60), 72);
 })();
 /** `swing` leans the hanging tassel, in radians, x then z. */
-const RealCap: React.FC<{ swing: [number, number]; clip?: THREE.Plane[] }> = ({ swing, clip }) => {
+export const RealCap: React.FC<{ swing: [number, number]; clip?: THREE.Plane[] }> = ({ swing, clip }) => {
   const cord = useMemo(() => {
     const e = HALF_B - 0.02;
     const c = new THREE.CatmullRomCurve3([v(0, 0.1, 0), v(e * 0.35, 0.085, -e * 0.4), v(e * 0.75, 0.08, -e * 0.78), v(e, 0.07, -e), v(e + 0.045, 0.01, -e - 0.045)]);
@@ -218,7 +218,7 @@ const capTurn = (f: number): [number, number, number] => {
   return [0.16 * show + 0.24 * up + Math.sin(up * Math.PI) * 0.45, YAW + 0.28 * show + up * Math.PI * 2.5 + (f > SKETCH.top ? (f - SKETCH.top) * 0.009 : 0), -0.1 * show + Math.sin(up * Math.PI * 2) * 0.22];
 };
 /** Smooth keys with no stop at each one (Hermite over uneven times). */
-const through = (f: number, keys: { t: number; p: THREE.Vector3 }[]) => {
+export const through = (f: number, keys: { t: number; p: THREE.Vector3 }[]) => {
   if (f <= keys[0].t) return keys[0].p.clone();
   const n = keys.length;
   if (f >= keys[n - 1].t) return keys[n - 1].p.clone();
@@ -293,7 +293,7 @@ const Notes: React.FC<{ f: number }> = ({ f }) => (
     })}
   </>
 );
-const Laptop: React.FC<{ map: THREE.Texture }> = ({ map }) => (
+export const Laptop: React.FC<{ map: THREE.Texture }> = ({ map }) => (
   <group position={[0, 0.06, -2.15]}>
     <Box s={[3.0, 0.11, 1.9]} r={0.05} color="#E9E2DF" rough={0.4} coat={0.4} />
     <Box s={[2.6, 0.012, 1.0]} r={0.005} p={[0, 0.058, -0.25]} color="#CFC6C3" rough={0.8} />
@@ -303,14 +303,14 @@ const Laptop: React.FC<{ map: THREE.Texture }> = ({ map }) => (
     </group>
   </group>
 );
-const Mug: React.FC = () => (
+export const Mug: React.FC = () => (
   <group position={[2.25, 0, -1.55]}>
     <mesh position={[0, 0.36, 0]} castShadow receiveShadow><cylinderGeometry args={[0.36, 0.33, 0.72, 48, 1, true]} /><Mat color="#FFF4EA" rough={0.35} coat={0.6} /></mesh>
     <mesh position={[0, 0.6, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.35, 48]} /><Mat color="#5A3426" rough={0.3} /></mesh>
     <mesh position={[0.42, 0.36, 0]} castShadow><torusGeometry args={[0.18, 0.05, 14, 40]} /><Mat color="#FFF4EA" rough={0.35} coat={0.6} /></mesh>
   </group>
 );
-const Books: React.FC = () => (
+export const Books: React.FC = () => (
   <group position={[-2.35, 0, -1.7]} rotation={[0, 0.18, 0]}>
     <Box s={[1.2, 0.2, 1.6]} r={0.04} p={[0, 0.1, 0]} color="#B9525A" />
     <Box s={[1.1, 0.16, 1.5]} r={0.04} p={[0.04, 0.28, 0]} e={[0, 0.12, 0]} color="#F0D9C4" />
@@ -320,7 +320,7 @@ const Books: React.FC = () => (
 const CLOUDS: { p: [number, number, number]; s: number }[] = [
   { p: [-3.3, 8.4, -5.5], s: 1.1 }, { p: [3.4, 10.3, -6.5], s: 1.25 }, { p: [-3.0, 12.4, -7.5], s: 1.0 }, { p: [3.5, 6.6, -4.5], s: 0.7 },
 ];
-const Cloud: React.FC<{ p: [number, number, number]; s: number; f: number }> = ({ p, s, f }) => (
+export const Cloud: React.FC<{ p: [number, number, number]; s: number; f: number }> = ({ p, s, f }) => (
   <group position={[p[0] + f * 0.0018, p[1], p[2]]} scale={s}>
     {([[0, 0, 0, 0.8], [0.8, -0.12, 0.1, 0.6], [-0.8, -0.14, 0, 0.58], [0.35, 0.42, -0.1, 0.56], [-0.35, 0.34, 0.1, 0.5], [1.35, -0.28, 0, 0.36], [-1.3, -0.3, 0, 0.36]] as const).map(([x, y, z, r], i) => (
       <mesh key={i} geometry={UNIT} position={[x, y, z]} scale={r}><meshStandardMaterial color="#FFFFFF" roughness={1} emissive="#FFE3D6" emissiveIntensity={0.5} /></mesh>
@@ -346,7 +346,7 @@ const Ribbon: React.FC<{ f: number }> = ({ f }) => {
   return <mesh geometry={geo}><meshPhysicalMaterial color={RED} roughness={0.35} clearcoat={0.6} transparent opacity={gone} /></mesh>;
 };
 
-const Env: React.FC = () => {
+export const Env: React.FC = () => {
   const { gl, scene } = useThree();
   useMemo(() => {
     gl.localClippingEnabled = true;
@@ -359,7 +359,7 @@ const Env: React.FC = () => {
   return null;
 };
 /** The first frame a render tab draws can miss the scene; draw it once more after mount. */
-const Kick: React.FC = () => {
+export const Kick: React.FC = () => {
   const { advance } = useThree();
   useEffect(() => {
     const h = delayRender("sketch-to-object first frame");
