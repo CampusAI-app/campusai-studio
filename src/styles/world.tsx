@@ -35,6 +35,8 @@ export type WorldProps = {
   endGround?: string;
   /** The logo file on the ending, when the end ground differs from the scene's; defaults to `logo`. */
   endLogo?: "white" | "dark";
+  /** The music, when the film is timed to one track's beats; left out, the bed picks one. */
+  track?: string;
   children: React.ReactNode;
 };
 
@@ -51,7 +53,7 @@ const SmallLogo: React.FC<{ file: string; spot: NonNullable<WorldProps["logoSpot
   return <Img src={staticFile(file)} style={{ position: "absolute", ...pos, width: w, height: "auto", opacity: k, zIndex: 50 }} />;
 };
 
-export const World: React.FC<WorldProps> = ({ endAt, ground, ink, logo, logoSpot = "top-right", font, fontWeight = 700, cta, end = "wipe-up", endGround, endLogo, children }) => {
+export const World: React.FC<WorldProps> = ({ endAt, ground, ink, logo, logoSpot = "top-right", font, fontWeight = 700, cta, end = "wipe-up", endGround, endLogo, track, children }) => {
   useBrandFonts(B);
   const f = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
@@ -73,7 +75,7 @@ export const World: React.FC<WorldProps> = ({ endAt, ground, ink, logo, logoSpot
   const breathe = interpolate(f, [at + 20, at + END_FRAMES], [1, 1.025], clamp);
   return (
     <AbsoluteFill style={{ background: ground, overflow: "hidden" }}>
-      <Bed total={endAt + END_FRAMES} />
+      <Bed total={endAt + END_FRAMES} track={track} />
       {children}
       <SmallLogo file={file} spot={logoSpot} out={endAt} />
       {f >= endAt ? (

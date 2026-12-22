@@ -1268,3 +1268,36 @@ export const PAPER_DOC_POST: PaperDocProps = {
   // the M sits big under the hook line, over where the cards will land, so "Only 8" can land with it at 0.6 s
   umd: { bigCy: 1180, bigH: 380 },
 };
+
+/* ---- /rubber-hose (12/22, byeloya's one-shot 2D lyric cartoon via Muse, our own build on a real Job Match card). ---- */
+import type { RubberHoseProps } from "./RubberHose";
+
+/** /rubber-hose: "I need an internship that fits my major", every word a thing. films/rubber-hose-internship/facts.md. */
+export const RUBBER_HOSE: RubberHoseProps = {
+  call: ["I", "NEED"],
+  ship: { lead: "AN", cargo: "INTERN" },
+  squeeze: { lead: "THAT", word: "FITS" },
+  lift: { lead: "MY", word: "MAJOR" },
+  spill: { words: "LIKE THIS?", card: job(586, 170) },
+  source: "The CampusAI demo, Job Match, Oct 23.",
+  cta: "Find yours in CampusAI.",
+};
+
+/* ---- /red-pen (12/22, the ink love letter in byeloya's reel via Muse, ours is a cover letter getting marked up). ---- */
+import type { RedPenProps } from "./RedPen";
+
+/** /red-pen: a cover letter, a red pen, and the real reason a job fits. films/red-pen-cover-letter/facts.md. */
+export const RED_PEN: RedPenProps = {
+  marks: [
+    { lines: ["To whom it", "may concern,"], word: "whom", how: "strike", red: "(who??)", who: "writer", face: "Concerned", doodle: "none" },
+    { lines: ["I am a passionate", "self-starter."], word: "passionate", how: "ring", red: "(so is everyone)", who: "writer", face: "Suspicious", doodle: "nose" },
+    { lines: ["Please see my", "resume."], red: "(NO.)", who: "reader", face: "Serious" },
+  ],
+  writer: { face: "Calm", hair: "ShortMessy", body: "Sweater" },
+  reader: { face: "Serious", hair: "BunCurly", body: "Hoodie", glasses: "GlassRound" },
+  // the same Job Match card, Capital One; the ring sits on its own reason line
+  ask: { lines: ["Ok CampusAI,", "why do I fit?"], card: job(586, 170), ring: { x: 341 * 2, y: 684 * 2, w: 318 * 2, h: 38 * 2 } },
+  fix: { lines: ["I have financial", "statement analysis,", "Excel and a credit", "internship."], red: "(ok, hi!)", face: "SmileTeeth" },
+  source: "The CampusAI demo, Job Match, Oct 23.",
+  cta: "Know why you fit.",
+};

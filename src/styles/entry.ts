@@ -73,8 +73,10 @@ import { BrickWorld, brickEnd } from "./BrickWorld";
 import { GLOW_SKETCH } from "./examples";
 import { GlowSketch, glowEnd } from "./GlowSketch";
 import { MINIMAL_LINE } from "./examples";
+import { RubberHose, hoseEnd } from "./RubberHose";
+import { RedPen, penEnd } from "./RedPen";
 import { MinimalLine, minimalEnd } from "./MinimalLine";
-import { PIXEL_ART } from "./examples";
+import { PIXEL_ART, RED_PEN, RUBBER_HOSE } from "./examples";
 import { PixelArt, pixelEnd } from "./PixelArt";
 import { PAPER_DOC } from "./examples";
 import { PaperDoc, paperDocEnd } from "./PaperDoc";
@@ -158,6 +160,9 @@ const STYLES: { id: string; c: React.FC<any>; props: any; frames: number; dur?: 
   { id: "Style-PaperDoc-Wide", c: PaperDoc, props: { ...PAPER_DOC, format: "wide" }, frames: 0, dur: (p) => paperDocEnd(p) + END_FRAMES + 12 },
   // 11/18: the paper documentary as one postable reel, "Nobody tells you this: 8 semesters" (films/paper-doc-post)
   { id: "Style-PaperDoc-Post", c: PaperDoc, props: PAPER_DOC_POST, frames: 0, dur: (p) => paperDocEnd(p) + END_FRAMES + 12 },
+  // 12/22: byeloya's lyric-video looks (via Muse), our own builds; words land on the track's measured beats
+  { id: "Style-RubberHose", c: RubberHose, props: RUBBER_HOSE, frames: 0, dur: (p) => hoseEnd(p) + END_FRAMES + 12 },
+  { id: "Style-RedPen", c: RedPen, props: RED_PEN, frames: 0, dur: (p) => penEnd(p) + END_FRAMES + 12 },
 ];
 
 const sized = (dur?: (p: any) => number): CalculateMetadataFunction<any> => ({ props }) => ({

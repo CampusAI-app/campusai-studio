@@ -98,6 +98,8 @@ To make one:
 | `/low-poly` | A retro low-poly fly-through of McKeldin Mall: a chunky paper plane flies between blocky brick halls toward the dome, a "Quest log" billboard powers on with the real Planner capture, three title cards land | A real place, a student and their line, the answer, a real capture for the board, a source | Drawn at a third of the size with pixel snapping and dither; only the title cards and the capture are crisp. The console era is never named. Three.js, `--gl=angle` (Matt Penny via Muse, Nov 17) |
 | `/minimal-line` | Black and white line art: a stick figure asks, a column builds one white rule per true count while a dot climbs it, the top rule is red, then the dot leaps onto the real card where the answer begins and rings open there | Three pairs of short lowercase lines (the student, the count, the answer), the true count, a real card and its landing point, a source | One rule per real unit, never rounded for looks. One white, one red (Karam Mahaan and Matt Penny via Muse, Nov 17) |
 | `/pixel-art` | A pixel campus rises (McKeldin in brick), a student walks in and asks in a speech box, a red plane tows the page's own heading, a pixel phone rises with the real page on it, CampusAI answers and windows across campus turn red | A student and their question, the banner words, a two line answer, a real capture for the phone, a source | The capture stays crisp, never pixelated. Pixelify Sans, never a monospace face (Matt Penny via Muse, Nov 17) |
+| `/rubber-hose` | A 1930s rubber-hose cartoon where every word is a thing: a red backpack (its zip pocket is its mouth) says a line one word per beat and handles each one, a word that is a ship, a word squeezed into a box, a word lifted as a barbell, then the pocket unzips and a real card rides out on its tongue | One sentence split as: two short words to camera, a word ending in SHIP, a 3 to 5 letter word to squeeze, a 4 to 6 letter word to lift, and a real card with its crop, a source | The card is a real capture, crisp, above the paint. The line is what a student says, never a product claim. Words sit on the track's own measured beats, so change `track`, never the timings (byeloya's reel via Muse, Dec 22) |
+| `/red-pen` | A letter on old ruled paper gets marked up: a blue-black pen writes it, a red pen strikes words out, answers in brackets and draws on the people, then a real card is taped on, the red pen rings its reason, and the letter says that instead | 3 short lines with a word to strike or ring and the red answer to each, a question, a real card and the box to ring, the rewritten lines, a source | The rewritten letter only says what the ringed line says. The people are Open Peeps, one per ink. Never claim a cover letter writer: it is not on `main` (checked Dec 22) (byeloya's reel via Muse, Dec 22) |
 | `/light-trial-reel` | Template from the Nov 24 trial reels: soft pink ground, frame 0 opens on the UMD M and the hook with the next line faint, a real product chip slides in, an optional student clip with captions, the wordmark, the real page with red outlines that lift off as cards, ending on "Made for Terps." over a sky | A hook (1 to 3 lines), real captures with the boxes to outline, optional clip and voice. Props explained in `src/templates/TrialReel.tsx`, render from `src/templates/trial-reel-entry.tsx` | Product templates (11/25) keep the real film's motion; only the content changes. Captures are fresh `npm run flow` recordings, never mockups |
 | `/laptop-night` | Template from Feature Friday: a real laptop on a warm dark desk, real UMD pages pile onto the glass and collapse into the dashboard, captions build at the top with one red word, the camera pushes in until the named thing fills the width | The page captures, the dashboard, 4 to 10 beats (caption, capture, the box to push into), optional narration. Props in `src/templates/LaptopNight.tsx`, entry `src/templates/laptop-night-entry.tsx` | Same as above. Each caption names only what its capture shows |
 | `/monitor-tour` | Template from Keynote round 3: the product at 1440 x 900 on a monitor in a dark room, a big line with one phrase in a red box above it, the chat answering, rows assembling, a live press, red pixel dissolves | A label, beats (each a chat or flow recording, parts or a still, and its line), an end line. Props in `src/templates/MonitorTour.tsx`, entry `src/templates/monitor-tour-entry.tsx` | Same as above. Recordings come from `npm run chat` and `npm run flow` on this computer |
@@ -147,6 +149,27 @@ a ground and a face no other style uses. Current set:
 | Low Poly | purple to blue gradient sky, checkered two-green Mall, flat shaded blocky brick | Exo 2 italic |
 | Minimal Line | black, one white, one red, thin rules and dotted rings | Work Sans, lowercase |
 | Pixel Art | bright blue sky, chunky pixel clouds and skyline on a 6 px grid | Pixelify Sans |
+| Rubber Hose | painted radial strokes, violet to magenta to brand red, checkered floors | Luckiest Guy |
+| Red Pen | aged ruled paper, blue-black and red ink, real pens | Homemade Apple, Rock Salt for the red answers |
+
+**Words as things (2026-12-22, byeloya's lyric-video reel through Muse, Jacob: "Let's learn this video styles and add to
+studio").** The reel's one idea, in every look it shows: the word is never a caption, it is an object in the scene that
+somebody handles. Before setting a line as type, ask what the word could physically be. The ways seen in the reel, to
+borrow in any style:
+- **Climbed or stood on:** block letters stacked like a wall, people hanging off them.
+- **Poured or spilled:** the word is the liquid, dripping down the frame.
+- **Inside a thing:** in a gum bubble, on a glass on a bar, under an umbrella, on a street sign, on a theatre curtain.
+- **Worn or held:** one letter on each person's back, a cardboard sign, a jersey, a banknote.
+- **Made of a material:** a pile of leaves, a rope, ice cubes, a grid of slot-machine reels.
+- **Weighing something:** a barbell, an anvil that flattens whoever it lands on.
+Two of its looks are built, `/rubber-hose` and `/red-pen` (samples in `films/rubber-hose-internship/`, `films/red-pen-cover-letter/`).
+The parts inside them can be used alone: `PropWord` (a word as a solid object, letters moving one by one), `Hose`, `Glove`, `PieEye`
+and `beatFrames` (a track's beats as film frames) from `src/styles/RubberHose.tsx`. The other stills are painted and photo looks that
+code cannot draw; they would need generated images (see "Generated images" below).
+
+**Look at stills before a render (same reel).** He had about 50 looks drawn as stills and picked from those, so no time
+went into rendering a look nobody wanted. When the look is open, make one still per candidate (`npx remotion still`, a few
+seconds each), put them on one sheet, and pick from the sheet. Only the pick gets animated.
 
 **Batch 1 of the "30 Claude animations" reel (2026-11-08, Gian Angioletti through Muse, "I want all of these added to our
 video creation"; his prompts were gated and never seen, so these are our own builds of the names).** Type and number looks
