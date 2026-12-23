@@ -189,6 +189,20 @@ capabilities as pills stacking under one phrase.
   presses Ask CampusAI; 5 to 14 the line runs into the laptop and three REAL screens stand up off it as it passes (the
   four-year plan, a job match with its reason, an event added to the calendar); 14 to 19 the line comes back to the page
   and folds into the cap; 19 to 24 the toss, the sky, the logo. The middle act is the product, so it needs fresh captures.
+- **One object** (2026-12-22, Zak's (@zak_editing) 44 s Amazon spec film via Muse, Instagram DhQ8sP6vXfZ, read every
+  0.5 s and every 0.1 s at the joins; Jacob: "I want a vid like this for campusai (but just what's on computer) that
+  shows web and mobile"). The idea: one object goes through every step and is never cut away from, so the viewer always
+  knows what they are looking at. Amazon's is a pair of headphones: find, ask, every angle, one tap, packed, driven,
+  delivered, opened. A plain light ground, one accent, two words a beat (a beat is 1.2 to 2 s, the drive holds for 8), and
+  each place is reached by a move: the object lifts out of the phone (0.4 s), dives back in (0.3 s), the van's floor grows
+  into a map. The close is the best part: the recap tiles go dark, loosen and become the letters of the name (1 s).
+  Kit part `OneObject` (`src/kit/effects/OneObject.tsx`), proof `OneObject-Proof-16x9`, 23 s, no sound, 16:9 only.
+  Ours follows one event: asked for on the phone, turned over to read why it fits, added with one tap, then the phone
+  turns edge-on, comes round as a laptop and the event lands on the web calendar. Web and phone are one story because it is the
+  same event on both. **How to pick the object:** it must exist on both surfaces with the same name, date and time, so
+  record the phone app and the site on the same day (an older phone take said it clashed with a class). **Not yet:** a
+  9:16 layout, sound, and a real date (Dec 24 is in the captures). The room, laptop and "Opus 5.6 cooked this" overlay in
+  the reel are the creator's packaging.
 - **One take** (2026-11-21, Ilias Miah's 22 s Kestrel notifications film, read frame by frame; Jacob: "I love how this
   video looks for motion design"). No cuts at all: the product's screens are planes floating at different depths in a
   pale void, tilted 3 to 5 deg with soft shadows, and one camera travels through them. Open on the whole tableau (a big
