@@ -263,3 +263,14 @@ own story into it.
   Why it works: no two seconds look alike, yet one red, one heavy face and one light face hold it together. For CampusAI,
   every move is now on the shelf: the diagonal type wall and the bent word were built on 2026-12-07 (proofs in
   `src/trials/proof-kinetic-1207.tsx`), so a talking-head post can use the whole style.
+
+## The reaction before the work (2026-12-23, @ninobusinesss's Occium reel via Muse; Jacob: "This is a cool vid")
+Watched all 11 s (Instagram DhQyxYNNo6v). Two shots. **0 to 4.4 s:** one person looks past the camera and slowly lowers their
+glasses, mouth open, one fixed caption ("POV: The branding is better than the business idea."), no words spoken. **4.4 to
+11 s:** a hard cut to what they were looking at, a monitor in a dark room with a warm lamp glow and a candle, camera locked,
+while the screen runs through ten pages at about 0.6 s each, columns sliding in one after another, and lands on the logo for
+the last second. Why it holds: you see that it is good before you see it, so 4 seconds go by waiting for the reveal.
+- **For us:** a student films the 4 s reaction on a phone (a real one, to a screen they are seeing for the first time), then
+  cut to `/monitor-tour` or `/laptop-night` with real pages at that pace. Two shots, one caption, no voice.
+- The caption is about the viewer's situation, never praise for ourselves.
+- Do not copy: "comment BRAND" for a DM, or a hired reaction to something they never saw.

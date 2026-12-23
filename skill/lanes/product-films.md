@@ -203,6 +203,22 @@ capabilities as pills stacking under one phrase.
   record the phone app and the site on the same day (an older phone take said it clashed with a class). **Not yet:** a
   9:16 layout, sound, and a real date (Dec 24 is in the captures). The room, laptop and "Opus 5.6 cooked this" overlay in
   the reel are the creator's packaging.
+- **Camera moves** (2026-12-23, two reels Jacob sent minutes apart via Muse, both watched every 0.5 s and closer at the
+  joins: DAWE's "Your video isn't boring, it's static", Instagram DhQ-mR4BBV1, "Love this. Opus 5.6 should be able to do
+  this"; Sasha Faivert's Blender previz reel, DhQdTFuslhW, "learn from this and try to add this to our studio").
+  **The rule: pick the camera move by what the sentence means.** Push in: come closer, this is the part to read. Roll:
+  something is off. Orbit: there is a whole world around this. Pull out: see where it really sits. If you cannot say why a
+  line gets its move, hold the camera with a slow drift. One move a line, never two.
+  **The method: settle the camera on grey blocks first,** then make the finished shot on the same path. Cheap to change,
+  and the plan above the finished shot is a post in itself. Type stands in the room (behind the subject, round it, on the
+  floor) so it moves with the camera. Measured: 2.2 to 2.9 s a shot and the camera never stops inside it; the next room
+  tears in from the edges in streaks over 0.5 s; big words arrive letter by letter over 0.2 to 0.3 s; white hand-drawn
+  arrows point the way the camera is going; one accent colour.
+  Kit part `CameraMoves` (`src/kit/effects/CameraMoves.tsx`, render with `--gl=angle`): four rooms, one per move, a laptop
+  with your real capture, words and marks as props, real motion blur. `view`: `final`, `split` (plan over shot), `plan`,
+  or `guide` (grey blocks through the shot's own camera, the clip a video model would take). Proof 12 s, no sound, wide and
+  4:5. **Different from the originals:** both star a photoreal person, which code cannot draw; ours stars the laptop.
+  Putting a person in means footage of a real one, or a paid video model fed the `guide` clip (AI video is trial reels only).
 - **One take** (2026-11-21, Ilias Miah's 22 s Kestrel notifications film, read frame by frame; Jacob: "I love how this
   video looks for motion design"). No cuts at all: the product's screens are planes floating at different depths in a
   pale void, tilted 3 to 5 deg with soft shadows, and one camera travels through them. Open on the whole tableau (a big
