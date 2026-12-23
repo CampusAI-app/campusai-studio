@@ -30,7 +30,8 @@ import { B, OUT, SWING, clampX, k, mix } from "./shared";
 import { CAPTURE, PHONE_EASE, Phone3D, PhonePose, PressRing, ScreenPx, phoneMetrics, poseAt, poseBlur } from "./PhoneMove";
 
 const { fontFamily: INTER } = loadFont("normal", { weights: ["500", "700"], subsets: ["latin"] });
-const GROUND = "#ECEAEB", INK = "#1A1517", RED = B.color.accent, SLAB = "#151114";
+export const GROUND = "#ECEAEB", INK = "#1A1517", SLAB = "#151114";
+const RED = B.color.accent;
 const W = 1920, H = 1080;
 
 export type OneObjectProps = {
@@ -51,7 +52,7 @@ export const OBJ = { split: 16, letters: 26, blob: 64, spin: [80, 122], wake: 11
 const T = OBJ;
 
 /* ------------------------------------------------------------------ shapes that become other shapes */
-type P = [number, number];
+export type P = [number, number];
 const N = 120;
 const area = (p: P[]) => p.reduce((s, [x, y], i) => { const [u, v] = p[(i + 1) % p.length]; return s + x * v - u * y; }, 0);
 const samplePath = (d: string): P[] => {
@@ -59,7 +60,7 @@ const samplePath = (d: string): P[] => {
   const p = Array.from({ length: N }, (_, i) => { const q = getPointAtLength(d, (L * i) / N) ?? { x: 0, y: 0 }; return [q.x, q.y] as P; });
   return area(p) < 0 ? p.reverse() : p;
 };
-const rrect = (cx: number, cy: number, w: number, h: number, r: number, rot = 0): P[] => {
+export const rrect = (cx: number, cy: number, w: number, h: number, r: number, rot = 0): P[] => {
   const rr = Math.min(r, w / 2, h / 2), sx = w - 2 * rr, sy = h - 2 * rr, arc = (Math.PI * rr) / 2, L = 2 * (sx + sy) + 4 * arc;
   const c = Math.cos(rot), s = Math.sin(rot);
   return Array.from({ length: N }, (_, i) => {
@@ -72,32 +73,32 @@ const rrect = (cx: number, cy: number, w: number, h: number, r: number, rot = 0)
     return [cx + x * c - y * s, cy + x * s + y * c] as P;
   });
 };
-const box = (p: P[]) => { const xs = p.map((q) => q[0]), ys = p.map((q) => q[1]); const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys); return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0 }; };
+export const box = (p: P[]) => { const xs = p.map((q) => q[0]), ys = p.map((q) => q[1]); const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys); return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0 }; };
 /** Turn b's start point round until its outline travels least from a's, so nothing twists on the way. */
-const align = (a: P[], b: P[]): P[] => {
+export const align = (a: P[], b: P[]): P[] => {
   const A = box(a), Bx = box(b);
   const na = a.map(([x, y]) => [(x - A.cx) / A.w, (y - A.cy) / A.h]), nb = b.map(([x, y]) => [(x - Bx.cx) / Bx.w, (y - Bx.cy) / Bx.h]);
   let best = 0, score = Infinity;
   for (let o = 0; o < N; o += 2) { let s = 0; for (let i = 0; i < N; i += 4) { const q = nb[(i + o) % N]; s += (na[i][0] - q[0]) ** 2 + (na[i][1] - q[1]) ** 2; } if (s < score) { score = s; best = o; } }
   return b.map((_, i) => b[(i + best) % N]);
 };
-const lerp = (a: P[], b: P[], t: number): P[] => a.map(([x, y], i) => [mix(x, b[i][0], t), mix(y, b[i][1], t)]);
-const toD = (p: P[]) => "M" + p.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join("L") + "Z";
+export const lerp = (a: P[], b: P[], t: number): P[] => a.map(([x, y], i) => [mix(x, b[i][0], t), mix(y, b[i][1], t)]);
+export const toD = (p: P[]) => "M" + p.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join("L") + "Z";
 
 // The CampusAI wordmark (public/brand/campusai-logo.svg), letter by letter in reading order, its counters apart, then the star.
 export type Mark = { letters: { d: string; holes: string[] }[]; star: string; w: number; h: number };
-const useMark = (mark: Mark, cx: number, cy: number, width: number) =>
+export const useMark = (mark: Mark, cx: number, cy: number, width: number) =>
   useMemo(() => {
     const s = width / mark.w, fit = (p: P[]) => p.map(([x, y]) => [cx + (x - mark.w / 2) * s, cy + (y - mark.h / 2) * s] as P);
     const letters = mark.letters.map((l) => ({ p: fit(samplePath(l.d)), holes: l.holes.map((h) => fit(samplePath(h))) }));
     return { letters, star: fit(samplePath(mark.star)) };
   }, [mark, cx, cy, width]);
 
-const Glyph: React.FC<{ p: P[]; holes?: P[][]; open?: number; fill: string }> = ({ p, holes = [], open = 1, fill }) => (
+export const Glyph: React.FC<{ p: P[]; holes?: P[][]; open?: number; fill: string }> = ({ p, holes = [], open = 1, fill }) => (
   <path fillRule="evenodd" fill={fill} d={toD(p) + (open > 0.02 ? holes.map((h) => { const b = box(h); return toD(h.map(([x, y]) => [b.cx + (x - b.cx) * open, b.cy + (y - b.cy) * open] as P)); }).join("") : "")} />
 );
 /** Lit from above while it moves, flat once it settles: the original's wet black letters. */
-const Gloss: React.FC<{ id: string; amount: number; goo?: number }> = ({ id, amount, goo = 0 }) => (
+export const Gloss: React.FC<{ id: string; amount: number; goo?: number }> = ({ id, amount, goo = 0 }) => (
   <filter id={id} x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB">
     {goo > 0.2 ? <feGaussianBlur in="SourceGraphic" stdDeviation={goo} result="g0" /> : <feOffset in="SourceGraphic" result="g0" />}
     <feComponentTransfer in="g0" result="g"><feFuncA type="linear" slope={goo > 0.2 ? 18 : 1} intercept={goo > 0.2 ? -8 : 0} /></feComponentTransfer>
@@ -108,7 +109,7 @@ const Gloss: React.FC<{ id: string; amount: number; goo?: number }> = ({ id, amo
     <feMerge><feMergeNode in="g" /><feMergeNode in="lit2" /></feMerge>
   </filter>
 );
-const Svg: React.FC<{ children: React.ReactNode; shadow?: number }> = ({ children, shadow = 0 }) => (
+export const Svg: React.FC<{ children: React.ReactNode; shadow?: number }> = ({ children, shadow = 0 }) => (
   <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0, filter: shadow > 0.02 ? `drop-shadow(0 ${18 * shadow}px ${14 * shadow}px rgba(40,20,26,${0.22 * shadow}))` : undefined }}>{children}</svg>
 );
 
@@ -131,7 +132,7 @@ export const Beat: React.FC<{ text: string; at: number; out: number; x: number; 
 };
 
 /** A flat thing with real thickness: two printed faces and a stack of cut-outs between them. */
-const Solid: React.FC<{ o: OneObjectProps["object"]; done: boolean; width: number; depth?: number; ry: number; rx?: number; rz?: number }> = ({ o, done, width, depth = 16, ry, rx = 0, rz = 0 }) => {
+export const Solid: React.FC<{ o: OneObjectProps["object"]; done: boolean; width: number; depth?: number; ry: number; rx?: number; rz?: number; /** Drawn on the back face, in its own px. */ onBack?: React.ReactNode }> = ({ o, done, width, depth = 16, ry, rx = 0, rz = 0, onBack }) => {
   const h = (width * o.h) / o.w, face: React.CSSProperties = { position: "absolute", left: 0, top: 0, width, height: h, backfaceVisibility: "hidden" };
   const n = 12, lit = Math.abs(Math.sin((ry * Math.PI) / 180));
   return (
@@ -139,13 +140,14 @@ const Solid: React.FC<{ o: OneObjectProps["object"]; done: boolean; width: numbe
       {Array.from({ length: n }, (_, i) => <Img key={i} src={staticFile(o.edge)} style={{ position: "absolute", left: 0, top: 0, width, height: h, transform: `translateZ(${(-depth / 2 + (depth * (i + 0.5)) / n).toFixed(2)}px)` }} />)}
       <Img src={staticFile(done ? o.done : o.front)} style={{ ...face, transform: `translateZ(${depth / 2 + 0.5}px)`, filter: `brightness(${(1 - lit * 0.18).toFixed(3)})` }} />
       <Img src={staticFile(o.back)} style={{ ...face, transform: `rotateY(180deg) translateZ(${depth / 2 + 0.5}px)`, filter: `brightness(${(1 - lit * 0.14).toFixed(3)})` }} />
+      {onBack ? <div style={{ ...face, transform: `rotateY(180deg) translateZ(${depth / 2 + 1}px)` }}>{onBack}</div> : null}
     </div>
   );
 };
 
 /** The laptop: a real page in a thin lid, on a deck seen from just above. No browser drawn round it. */
-const LID = { w: 1160, bez: 14, r: 24 };
-const Laptop: React.FC<{ web: OneObjectProps["web"]; after: number; deck: number }> = ({ web, after, deck }) => {
+export const LID = { w: 1160, bez: 14, r: 24 };
+export const Laptop: React.FC<{ web: OneObjectProps["web"]; after: number; deck: number }> = ({ web, after, deck }) => {
   const sw = LID.w - LID.bez * 2, sh = (sw * web.h) / web.w, h = sh + LID.bez * 2;
   const alu = "linear-gradient(180deg,#8f8d92,#c9c7cb 12%,#d9d7da)";
   return (
@@ -182,7 +184,7 @@ export const GRID: { tiles: R[]; bar: R } = (() => {
     bar: { x: X0, y: Y0 + bh + G, w: W - X0 * 2, h: H - Y0 * 2 - bh - G },
   };
 })();
-const RAD = 30;
+export const RAD = 30;
 
 export const OneObject: React.FC<OneObjectProps & { mark: Mark }> = (p) => {
   const f = useCurrentFrame();
