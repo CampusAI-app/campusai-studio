@@ -219,6 +219,16 @@ capabilities as pills stacking under one phrase.
   or `guide` (grey blocks through the shot's own camera, the clip a video model would take). Proof 12 s, no sound, wide and
   4:5. **Different from the originals:** both star a photoreal person, which code cannot draw; ours stars the laptop.
   Putting a person in means footage of a real one, or a paid video model fed the `guide` clip (AI video is trial reels only).
+- **Soft sheets** (2026-12-24, NotReal's "Click, Click, Click" for Windows 11, 25.7 s, Instagram DgaafDhNXID, via Muse, watched
+  every 0.5 s and every 0.15 s on the moves; Jacob: "This is SICK"). The interface becomes paper, clay and acrylic on a pastel
+  table, seen from above on a long lens. **One action per shot, about 1.9 s each, no words at all:** an invite card ripples as
+  the pointer flies under it, a call button sinks and sends rings through the phone, a button unrolls like tape, a dialog
+  settles on its stack of sheets. The pointer is a solid object and the only character. Two dark shots break up the pastel.
+  **When to use it:** the feeling of the product being nice to touch, or a short opener. It does not explain anything on its
+  own, so pair it with a film that does. **Rules:** real card captures only; the button or chip that matters is its own raised
+  piece, and a press keeps its label flat (a warped label reads as a bug); sheets in a stack share one wave or they poke
+  through each other. Kit part `SoftSheets` (`src/kit/effects/SoftSheets.tsx`, `--gl=angle`), proof `SoftSheets-Proof-16x9`
+  (`src/trials/muse-1224b-soft-sheets.tsx`), 7.6 s, no sound, wide only. Not in ours yet: the dark shots, and motion blur.
 - **Letter carry** (2026-12-24, Bezier's 28 s "Bezier x Uber", Instagram DhTfPJZO6c7, via Muse, watched every 0.5 s and
   every 0.03 to 0.1 s at the joins; Jacob: "Movements and icons is great"). **The rule: a line of type is never cleared,
   it hands over.** One character survives while the rest blurs away, and it becomes the next thing: a street window
@@ -429,6 +439,27 @@ The recipe:
 5. Post with the AI-generated label on, and keep the Archive record link in the caption notes in case anyone asks.
 
 Where it goes: the weekly post run pitches it. Not made in the Muse pass. Spends credits on the swap shots.
+
+## 3D that looks real: three checks and twelve words (2026-12-24)
+From Graphy Arshad's "Why your 3D render looks fake" (Instagram DhSETtNuYYt; Jacob: "Need this to be applied to our stuff") and
+Ali's twelve graphics words (DhVKMwOzeMP), both via Muse. **Every new 3D shot passes all three before it is shown:**
+1. **Big, soft lights.** A smooth surface looks like whatever it reflects, so give it something: `SoftLight` in `SoftSheets.tsx`
+   (a softbox, side strips, and one wide light made of nine lamps, so shadows are tight at the contact and soft further out).
+   A single `directionalLight` over the stock room is what made ours look like plastic.
+2. **No sharp edges.** Real edges are rounded and catch a line of light. `slab()`, or a bevel with 8 or more segments.
+3. **Break up the surface.** Fibre, brush lines or grain in the gloss, never one even value. `grain("paper")` or `grain("fine")`.
+
+**Where our 3D stood that day (read from the code):** almost nothing passed the third check. The realistic laptop passes the
+first. The phone film, Sketch to object, Card drop, Low poly, Brick world and Clay explainer light with one hard lamp. Bring a piece up to
+this the next time it is used; finished films stay as they are. Low poly and Brick world are flat on purpose, so only light
+applies. Before and after on our own phone: `SoftPhone-Proof-9x16`.
+
+**Ask for the technique, never "make it realistic".** The words, and what each one buys: procedural noise (flat colour becomes
+sand or paper), normal mapping (cracks and dents), roughness map (chrome against rust), ambient occlusion (dark gaps), soft
+directional shadows (things sit on the ground), subsurface scattering (light through cloth, skin, wax), planar reflection (wet
+floor, glass table), water caustics, fresnel rim light (an edge glows), volumetric fog (depth), emissive bloom (fire, screens),
+ACES filmic tone mapping (ties it together). **For our screens use neutral tone mapping instead of ACES:** ACES shifts CampusAI
+red and greys the whites. A product shot needs about five of these: roughness, occlusion, soft shadows, rim, tone mapping.
 
 ## Sound
 Licensed tracks and 144 effects in `shots/audio/`. Cut to the beat with
