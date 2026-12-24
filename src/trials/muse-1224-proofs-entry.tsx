@@ -3,6 +3,7 @@
 // Captures: public/letter-carry (campusai-demo /ai and /map, Dec 24, light, sample student; films/letter-carry/lc-map.json
 // and capture/letter-carry-ask.mjs).
 import { Composition, registerRoot } from "remotion";
+import { LCA, LetterCarryAgents } from "./letter-carry-agents";
 import { LC, LetterCarry, LetterCarryProps } from "../kit/effects/LetterCarry";
 
 const D = "letter-carry/";
@@ -19,4 +20,9 @@ const props: LetterCarryProps = {
   ask: { frames: Array.from({ length: 17 }, (_, i) => `${D}ask-${String(i).padStart(2, "0")}.png`), w: 2076, h: 210, box: { x: 30, y: 30, w: 2016, h: 150 }, r: 60, send: { x: 1968, y: 105, r: 51 } },
   card: { src: D + "card.jpg", w: 1320, h: 2320, box: { x: 37, y: 54, w: 1258, h: 2216 }, r: 50, press: { x: 88, y: 2113, w: 674, h: 120 } },
 };
-registerRoot(() => <Composition id="LetterCarry-Proof-16x9" component={LetterCarry} defaultProps={props} durationInFrames={LC.end} fps={30} width={1920} height={1080} />);
+registerRoot(() => (
+  <>
+    <Composition id="LetterCarry-Agents-16x9" component={LetterCarryAgents} durationInFrames={LCA.end} fps={30} width={1920} height={1080} />
+    <Composition id="LetterCarry-Proof-16x9" component={LetterCarry} defaultProps={props} durationInFrames={LC.end} fps={30} width={1920} height={1080} />
+  </>
+));

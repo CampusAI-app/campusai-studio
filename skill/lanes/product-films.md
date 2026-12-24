@@ -232,10 +232,17 @@ capabilities as pills stacking under one phrase.
   a window, a cup, a coin; a full stop: a pin, a button; x: a crossing; i: a person; t: a plus). If none does, change a
   word, never force it. One carry a line. Icons follow the same rule: they stand in for a letter or a count (a person
   and a 6), never sit beside the line as decoration.
-  Kit part `LetterCarry` (`src/kit/effects/LetterCarry.tsx`), proof `LetterCarry-Proof-16x9`, 17 s, loops, no sound, 16:9
+  **Never words alone** (Jacob on the first test: "a little too slow, and it's just words there"; it had words alone for 7 of
+  17 s). A real product piece or an agent is on screen in every frame, a word gets half a second to a second beside it, and
+  something new arrives about once a second. The version to copy is `LetterCarry-Agents-16x9`
+  (`src/trials/letter-carry-agents.tsx`, 13 s): "What am I missing?" is typed, then each agent answers with a word, a thing
+  that stands in as a letter (magnifying glass, coin, clock, party hat) and the real card it flips into, held over its head.
+  **Agent cutouts:** use `films/letter-carry/cut-agents.py`, never a plain white key; it solves the soft edge, lifts the
+  floor shadow and clears the gaps between arms and head. Check every cutout on a dark and a bright ground at full size.
+  Kit part `LetterCarry` (`src/kit/effects/LetterCarry.tsx`), first proof `LetterCarry-Proof-16x9`, 17 s. Both loop, no sound, 16:9
   only. Its pieces work alone: `CarryLine`, `bentRect`, `Ring`, `strokeToRoad`. Nearest parts: `MorphChain` when the
   product's own boxes should morph, `InlineIcon` when an icon only needs to drop into a line. **Not ours yet:** the
-  original's Pixar-style friends and the city built in 3D.
+  city built in 3D.
 - **One take** (2026-11-21, Ilias Miah's 22 s Kestrel notifications film, read frame by frame; Jacob: "I love how this
   video looks for motion design"). No cuts at all: the product's screens are planes floating at different depths in a
   pale void, tilted 3 to 5 deg with soft shadows, and one camera travels through them. Open on the whole tableau (a big

@@ -85,14 +85,14 @@ export const strokeToRoad = (from: [P, P], fromW: number, to: P[], toW: number, 
 };
 
 /* ------------------------------------------------------------------ type */
-const useInter = () => {
+export const useInter = () => {
   const [ready, setReady] = useState(false);
   const [handle] = useState(() => delayRender("Inter for LetterCarry"));
   useEffect(() => { waitUntilDone().then(() => { setReady(true); continueRender(handle); }); }, [handle]);
   return ready;
 };
 let ctx: CanvasRenderingContext2D | null = null;
-const widthOf = (s: string, size: number) => {
+export const widthOf = (s: string, size: number) => {
   ctx = ctx ?? document.createElement("canvas").getContext("2d")!;
   ctx.font = `700 ${size}px ${INTER}`;
   return ctx.measureText(s).width + s.length * TRACK * size;
@@ -109,7 +109,7 @@ export const layoutLine = (text: string, size: number, cx: number, gapW: number)
     x += w;
   }
   const shift = cx - x / 2;
-  return { runs: runs.map((r) => ({ ...r, x: r.x + shift })), gap: runs.find((r) => r.gap)!.x + shift + gapW / 2, width: x };
+  return { runs: runs.map((r) => ({ ...r, x: r.x + shift })), gap: (runs.find((r) => r.gap)?.x ?? x / 2 - gapW / 2) + shift + gapW / 2, width: x };
 };
 
 /**
