@@ -219,6 +219,23 @@ capabilities as pills stacking under one phrase.
   or `guide` (grey blocks through the shot's own camera, the clip a video model would take). Proof 12 s, no sound, wide and
   4:5. **Different from the originals:** both star a photoreal person, which code cannot draw; ours stars the laptop.
   Putting a person in means footage of a real one, or a paid video model fed the `guide` clip (AI video is trial reels only).
+- **Letter carry** (2026-12-24, Bezier's 28 s "Bezier x Uber", Instagram DhTfPJZO6c7, via Muse, watched every 0.5 s and
+  every 0.03 to 0.1 s at the joins; Jacob: "Movements and icons is great"). **The rule: a line of type is never cleared,
+  it hands over.** One character survives while the rest blurs away, and it becomes the next thing: a street window
+  narrows into the o of "moving", the o flies off and lands as the full stop of "Uber.", the cup standing in for the o of
+  "Coffee" slides over and opens as the order button, the square pin in the address box grows and floods the frame, the X
+  of "UberXL" runs off the screen as two streets and a city builds on them, and the typing dots at the end become the
+  first word again. Measured: the other letters blur out in 0.13 s, the mark travels for 0.3 to 0.5 s and holds alone for
+  about 0.15 s so you see it is still the letter; shapes bend while they move and square up when they stop; words arrive
+  one at a time 0.1 s apart from just below, out of a blur.
+  **How to pick the mark:** write the line first, then look for the character that already looks like the next thing (o:
+  a window, a cup, a coin; a full stop: a pin, a button; x: a crossing; i: a person; t: a plus). If none does, change a
+  word, never force it. One carry a line. Icons follow the same rule: they stand in for a letter or a count (a person
+  and a 6), never sit beside the line as decoration.
+  Kit part `LetterCarry` (`src/kit/effects/LetterCarry.tsx`), proof `LetterCarry-Proof-16x9`, 17 s, loops, no sound, 16:9
+  only. Its pieces work alone: `CarryLine`, `bentRect`, `Ring`, `strokeToRoad`. Nearest parts: `MorphChain` when the
+  product's own boxes should morph, `InlineIcon` when an icon only needs to drop into a line. **Not ours yet:** the
+  original's Pixar-style friends and the city built in 3D.
 - **One take** (2026-11-21, Ilias Miah's 22 s Kestrel notifications film, read frame by frame; Jacob: "I love how this
   video looks for motion design"). No cuts at all: the product's screens are planes floating at different depths in a
   pale void, tilted 3 to 5 deg with soft shadows, and one camera travels through them. Open on the whole tableau (a big
