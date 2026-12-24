@@ -23,7 +23,7 @@ every film rebuilding its own camera and cursor. **This file is the only ruleboo
 here wins over every other file, skill, template, shot card or reference. If another file
 disagrees with this one, this one is right and the other file is stale: say so and fix it.
 
-Everything builds in ONE place, the studio (Remotion, 30fps): the folder this skill sits in
+Everything builds in ONE place (the 31 editing styles are the one exception, `lanes/editing-styles.md`), the studio (Remotion, 30fps): the folder this skill sits in
 (`skill/` is inside it). Since 2026-10-23 it is also the team's: one public repo,
 github.com/CampusAI-app/campusai-studio, so Jacob and the team build with the same parts and the
 same rules, and a rule added here reaches everyone once it is pushed: the studio pulls itself
@@ -76,6 +76,7 @@ lane; it still has one home lane.
 | Motion | No footage: kinetic type, logo builds, stat reveals, backgrounds, loops | `lanes/motion.md` |
 | Editing | Footage Jacob recorded: cut, sound, captions, colour | `lanes/editing.md` |
 | Talking heads | A person speaking to camera, plus on-screen effects | `lanes/editing.md`, then `lanes/talking-heads.md` |
+| Editing styles | 31 complete looks to edit a clip or a topic into (glass, giant text behind the head, whiteboard, museum poster, podcast clips, YouTube edits). Look here first when someone sends a talking clip and wants a style | `lanes/editing-styles.md` |
 | Graphics | Still images from the same parts: feed images, hero stills, thumbnails, carousel frames | `lanes/graphics.md` |
 
 For CampusAI work also read `rules/campusai.md`: everything Jacob has said across every round. They are preferences,

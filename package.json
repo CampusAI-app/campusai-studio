@@ -58,7 +58,8 @@
     "grab": "node scripts/grab.mjs",
     "gate": "node scripts/gate.mjs",
     "pace": "node scripts/pace.mjs",
-    "effects": "bash effects/run.sh"
+    "effects": "bash effects/run.sh",
+    "editing-styles": "bash scripts/editing-styles.sh"
   },
   "sideEffects": [
     "*.css"
