@@ -235,8 +235,13 @@ capabilities as pills stacking under one phrase.
   **Never words alone** (Jacob on the first test: "a little too slow, and it's just words there"; it had words alone for 7 of
   17 s). A real product piece or an agent is on screen in every frame, a word gets half a second to a second beside it, and
   something new arrives about once a second. The version to copy is `LetterCarry-Agents-16x9`
-  (`src/trials/letter-carry-agents.tsx`, 13 s): "What am I missing?" is typed, then each agent answers with a word, a thing
-  that stands in as a letter (magnifying glass, coin, clock, party hat) and the real card it flips into, held over its head.
+  (`src/trials/letter-carry-agents.tsx`, 17 s): each agent answers with a word, a thing that stands in as a letter
+  (magnifying glass, coin, clock, party hat) and the real card it flips into, held over its head.
+  **Then give it a story** (Jacob on the 13 s list of finds: "there should be a little bit more of a storyline to it"). Want,
+  find, catch, fix, win, bonus, and every beat has to cause the next. Ours: "I want to work at Goldman." A job. And they're
+  coming. But your midterm's that day. It moved. You're going. Exactly where. Scholarships found. The catch is what makes it
+  a story: the ground goes grey, the agents sink out of sight, and the fix is one agent moving the real calendar block.
+  Look for the conflict in the sample student's own data before inventing one (the demo already had both on the 30th).
   **Agent cutouts:** use `films/letter-carry/cut-agents.py`, never a plain white key; it solves the soft edge, lifts the
   floor shadow and clears the gaps between arms and head. Check every cutout on a dark and a bright ground at full size.
   Kit part `LetterCarry` (`src/kit/effects/LetterCarry.tsx`), first proof `LetterCarry-Proof-16x9`, 17 s. Both loop, no sound, 16:9

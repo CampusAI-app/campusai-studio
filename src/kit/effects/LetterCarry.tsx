@@ -71,8 +71,9 @@ const resample = (line: P[], n: number): P[] => {
  * One stroke of a letter turning into a road. `from` is the stroke's middle line, cut flat top and bottom the way a letter
  * is (`fromW` measured along the baseline); `to` is the road's middle line and true width. t runs 0 to 1.
  */
-export const strokeToRoad = (from: [P, P], fromW: number, to: P[], toW: number, t: number): string => {
-  const n = 48, a = resample(from, n), b = resample(to, n), left: P[] = [], right: P[] = [];
+export const strokeToRoad = (from: [P, P], fromW: number, to: P[], toW: number, t: number, crossAt?: number): string => {
+  // crossAt: which point of the road is the crossing; the letter's own middle lands exactly there
+  const n = 96, a = resample(from, n), b = crossAt === undefined ? resample(to, n) : [...resample(to.slice(0, crossAt + 1), n / 2), ...resample(to.slice(crossAt), n / 2)], left: P[] = [], right: P[] = [];
   for (let i = 0; i < n; i++) {
     const p = b[Math.max(0, i - 1)], q = b[Math.min(n - 1, i + 1)], d = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
     // across the road, always the same side of the stroke's direction (draw both middle lines top to bottom) so it never folds
