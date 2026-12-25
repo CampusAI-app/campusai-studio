@@ -461,6 +461,13 @@ floor, glass table), water caustics, fresnel rim light (an edge glows), volumetr
 ACES filmic tone mapping (ties it together). **For our screens use neutral tone mapping instead of ACES:** ACES shifts CampusAI
 red and greys the whites. A product shot needs about five of these: roughness, occlusion, soft shadows, rim, tone mapping.
 
+**Building a place, not a product (2026-12-25).** Nine more words, from @twentyai.xyz's sky temple (Instagram DhUiQOSNx2b, via
+Muse; 54 s, all three.js, one word added at a time): signed distance fields (smooth lumps become rock), procedural architecture
+(real columns and trim), instanced foliage (many trees, cheap), world dressing (lamps, flags, people, so it has a size), flow maps
+and mist (a blue strip becomes a waterfall), global illumination, volumetric clouds, god rays, cinematic finish. The order is the
+lesson: shapes, then things that show scale, then light, then the finish. In the frames the biggest jumps were the architecture
+and the light, not the finish. Keep the camera path the same between versions, so a before and after reads at once.
+
 ## Sound
 Licensed tracks and 144 effects in `shots/audio/`. Cut to the beat with
 `shots/method/music-beat-sync.md`, and let the song's sections set each shot's energy.
