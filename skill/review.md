@@ -37,6 +37,9 @@ watching a render ten times hides.
    watch the next three seconds? A no is one of the three worst defects, and outranks any craft defect. Its fix starts
    with the beat (re-stage it, often in a better place on campus, or cut it), not the polish. For this pass the sheet
    needs a frame every 1.5 s at least.
+   **For a film that explains, one more question (2026-12-25):** after going through the sheet once, without looking back,
+   the critic writes down what the film said. If that is not the two or three ideas in the brief, the film is saying too much.
+   Cut an idea, don't speed it up.
 4. **The hardest seconds.** Before the first full render, render only the hardest 2 to 4 seconds
    and look at every frame in a row: a sheet catches composition, only a strip catches a
    one-frame pop.

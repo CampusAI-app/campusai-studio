@@ -147,6 +147,11 @@ format beats one described from scratch. Only when none fits does the order belo
    structure, opening, signature shot, camera path, sound shape, ending. (Not for `copy-a-video`,
    which keeps the reference's look and moves on purpose; only its story and ending are ours.) Two or three real forks
    at most, each with my pick. In plain chat, never a popup.
+   **For anything that explains (a feature, a how-to, a launch), write this line into the brief and hold the script to
+   it** (2026-12-25, Alex Albert at Anthropic, his tip for explainer videos made with Opus 5.6, Muse send): "Assume the
+   viewer has no context and will only watch the video quickly once. Stick to 2-3 ideas and explain them like you're
+   talking to a friend. Save any punchy lines for a few big moments." So: name the two or three ideas before the beats, and a
+   beat that serves none of them goes. Plain sentences in between, a punchy line on one to three beats, never on every one.
 3. **He chooses.**
 4. **Write it down, then build.** Every piece, every lane, gets `films/<name>/` (next to the studio):
    - `brief.md`: the one sentence to remember, audience, length, formats, real assets by path,
