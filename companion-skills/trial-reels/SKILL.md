@@ -105,11 +105,18 @@ trial "looks like something you've shared before" and holding it back. We found 
 study going round (1,376 reels) shows no source, so read this as advice to test on our own reels:
 - Keep the one difference you're testing, usually the opening. Then also change the middle: another take, another student,
   another product screen. And write a new caption each time.
-- Leave a few hours between versions, the most different one first.
+- Leave at least three hours between versions, the most different one first. One creator's own count (Ash Harris, 12/25, his numbers,
+  no source from Instagram): 43% got through when posted under 15 minutes after a copy, 58% up to 3 hours, 90% from 3 to 48 hours,
+  86% after 2 days. Waiting doesn't save a copy: he waited days on one batch with the same body and all three were held back.
 - A winner can come back after about two months with a fresh opening and a fresh cut.
 - **Don't use the tricks:** mirroring, a 1.05x zoom, 1.1x speed, a brightness nudge, to slip the same video past the check. It makes
   the reel worse, mirrored text gives it away, and the account is what's at risk.
 - In "Trials running", note if Instagram held one back. Ten of ours will tell us more than anyone's carousel.
+
+**Songs to try, by mood (12/27, from an editor's "most used" list, @maxcreates.mp4; his picks, not tested on ours).** Now or Never:
+motivational. ELBM: storytelling. Evergreen: hopeful. Daisies: happy. Runaway: dramatic, quiet piano then a drop about 4 seconds in, good
+for a reveal. Search the name inside Instagram and add "instrumental" when someone is talking. Only use one Instagram offers our account:
+never a copy pulled from YouTube, which is what the reel suggests.
 
 ## Making the reels
 
