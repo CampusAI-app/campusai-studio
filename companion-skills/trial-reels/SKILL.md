@@ -84,12 +84,32 @@ or creator accounts under `groups`, personal ones under `watch_by_hand`).
 
 1. She says which reel. Usually 2 or 3 versions of ONE idea that differ in one thing (most often
    the opening). Not a hard rule.
-2. Read back the file and caption. On her yes:
+2. **Look at it before it posts, like a creative director would (12/27).** `npm run sheet -- <video> <out.png> <seconds>` from
+   the studio, with frame 0, one frame a caption and the last frame. Then answer each in a word, and say "Ready" or
+   "Needs a fix" with the second and the fix:
+   - Can you see the person's eyes and expression at phone size? Judge the picture, never a brightness number: darker skin
+     always measures lower, and that isn't a fault.
+   - Is every word readable where it sits? Look for signs, posters, bright windows and patterned walls behind the text.
+   - Is anything under Instagram's own buttons and caption, or cut off at the top?
+   - Does frame 0 make sense by itself, as the cover?
+   - Are the last words up long enough to read twice?
+3. Read back the file and caption. On her yes:
    `python3 scripts/post_trial.py "<file>" --caption "<caption>"`
    Default: Instagram shows it to non-followers and shares it to followers on its own if it does
    well. `--manual` keeps it with non-followers until she shares it in the app.
-3. Add it to "Trials running" in the playbook: the date, the file, what it tests.
-4. If she posts by hand instead, ask her which post it was and log it the same way.
+4. Add it to "Trials running" in the playbook: the date, the file, what it tests.
+5. If she posts by hand instead, ask her which post it was and log it the same way.
+
+**When several versions go out, make them really different (12/27, to try, not proven).** Creators report Instagram telling them a
+trial "looks like something you've shared before" and holding it back. We found no rule or number from Instagram itself, and the
+study going round (1,376 reels) shows no source, so read this as advice to test on our own reels:
+- Keep the one difference you're testing, usually the opening. Then also change the middle: another take, another student,
+  another product screen. And write a new caption each time.
+- Leave a few hours between versions, the most different one first.
+- A winner can come back after about two months with a fresh opening and a fresh cut.
+- **Don't use the tricks:** mirroring, a 1.05x zoom, 1.1x speed, a brightness nudge, to slip the same video past the check. It makes
+  the reel worse, mirrored text gives it away, and the account is what's at risk.
+- In "Trials running", note if Instagram held one back. Ten of ours will tell us more than anyone's carousel.
 
 ## Making the reels
 
