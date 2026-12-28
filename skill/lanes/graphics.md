@@ -67,3 +67,17 @@ our 8-block carousel (`Carousels24.tsx`) and its one set of parts. Where each of
 - **The reel itself is a format too:** a numbered list that fills in on screen in time with the voice, one held-up
   example per item, about 0.9 s each, no intro, no outro. It suits a talking head ("12 things CampusAI does before
   registration") and goes to the talking-heads lane when the post run picks it.
+
+## Single images for a launch: flyers, stories, emails, ads (2026-12-28, Muse send, Jake Castillo's 15 static ad formats)
+Every slide opened. He counted ads that are running, not ads that worked, so treat it as a list of shapes, not proof. These
+support a launch week; a day's main post is still a feature or a person's face. Best first:
+- **Buttons that really work.** One question, four answers, each a real link: "What do you want sorted first? An internship / My
+  classes / A club / My resume". An email can do this, and so can a story with link or poll stickers. Never draw a button, a poll or
+  a "tap to accept" that does nothing: Instagram's spam rule bans it.
+- **Name the exact person.** "Smith juniors with no summer plan yet: start here." The narrower it is, the more it reads as meant for you.
+- **One real screen, one line.** The full phone in light mode and a line a student would say: "Know what's due before the group chat does."
+- **Words on a real object, photographed.** A classroom whiteboard, a coffee sleeve: "POV: you heard about the career fair before it
+  was over." Written by hand and shot on a phone, never edited in.
+- **A handwritten note.** A real student's own words in their own writing, with their yes.
+- **Not ours:** made-up tweets, texts, testimonials and payment alerts, magazine covers, and any big result we can't show. The FTC can
+  fine invented testimonials, and a quote from someone on the team has to say they are on the team.
