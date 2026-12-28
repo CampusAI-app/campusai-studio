@@ -330,6 +330,12 @@ none of it is installed or run. Our rebuild is a Remotion composition built from
   `feGaussianBlur` with a one-axis `stdDeviation` (`"24 0"`), because CSS `blur()` smears both ways;
   a ghost trail is two to four copies behind at about 0.5, 0.3 and 0.15 opacity; grain is a seeded
   `feTurbulence` reseeded per frame.
+- **Pick the letters by the pace of the cut** (2026-12-28, @harrisonniap's "Best cinematic fonts" via Muse, 10 s, six fonts, a cut about
+  every 1.6 s): wide and heavy for quick cuts, a light serif or script for slow ones. His names are Inter Black (nearly everything), Druk
+  Wide, Akira Expanded, Instrument Serif, La Graziela and Advercase. For us, wide and heavy is Archivo at full width and weight, which
+  we own; Instrument Serif stays banned, and the rest need a licence checked before use. **The better idea is under the names:**
+  each word is shown twice, white over the shot, and again on grainy off-white with the same shot playing inside the letters.
+  That needs thick letters: it reads in the wide heavy ones and gets lost in the script.
 - **Check it the reanimate way** (full method on Jacob's Mac in `Lucius/memory/motion-library.md`, "Rebuilding motion from a
   reference"): film ours the same way as theirs, fix the biggest gap, stop at five rounds, never
   loosen a bar. Start, end and length within 80 ms is the pass mark.

@@ -468,6 +468,19 @@ and mist (a blue strip becomes a waterfall), global illumination, volumetric clo
 lesson: shapes, then things that show scale, then light, then the finish. In the frames the biggest jumps were the architecture
 and the light, not the finish. Keep the camera path the same between versions, so a before and after reads at once.
 
+## One photo, one move (2026-12-28, Mondesire Labs' "clouds to zoom" and "speedster set" reels via Muse; Jacob: "I want some of these (mostly 1st) for UMD campus")
+The real photo is the LAST frame, and everything before it is the way there. Read off the frames:
+- **The drop** (clouds to zoom, about 6.8 s): open looking steeply DOWN through broken cloud at lit streets, already moving. Cloud
+  crosses the frame in the first half second and hides the change of scale. Steady fall for 3 s, then the camera tips up and slows for
+  about 2 s, and it lands almost still on the photo. The look down is what people remember, so the ground has to show in second one.
+- **The rush** (industrial rush, 9 s): from high above to an empty lot, the building goes up floor by floor in dust, ends on the photo.
+- **It sets itself** (speedster set, 7.7 s): empty table, then one thing arrives per shot, six hard cuts about 1.1 s apart, a gold streak
+  leading each thing in and something landing at the end of it (dust, sauce, splash). Last shot is the photo, whole.
+How ours was made: a real campus photo as the first frame, ask the video model to RISE from it into the clouds, then play it backwards, so
+it lands exactly on the photo. It came out wide because the photo was wide, so crop the photo to 9:16 first. About 28,000 ElevenLabs
+credits a clip, so ask before each one, and post with the AI label. Ours sinks past the horizon instead of looking down: next time ask for
+"camera pointing straight down" at the top of the rise. No model may draw our product, a sign or a seal. Our real screen comes after the landing.
+
 ## Sound
 Licensed tracks and 144 effects in `shots/audio/`. Cut to the beat with
 `shots/method/music-beat-sync.md`, and let the song's sections set each shot's energy.
