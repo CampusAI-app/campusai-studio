@@ -124,3 +124,11 @@ Reels are made in the studio (the `studio` skill), not here. For trial reels the
 `rules/campusai.md` has a "Trial reels" section with every rule Jacob has given (web product only,
 never a phone; the whole page; real interviews first). Bring the playbook's Working list into the
 pitch.
+
+**Cross what a post says with how it's shown (12/28, Muse send, Ponce de León Studio's ad map).** Eight things a post can say:
+the problem, the result, how it works, proof, an answer to a doubt, a comparison, the founder, the offer. Ways to show it: words
+on a still, a product still, before and after, talking to camera, a screen demo, motion graphics, a student's own video, POV, a
+joke. Before pitching, put each post already planned in its square. Two posts in one square say the same thing the same way,
+however different they look. The next idea goes in an empty square that matters, or beside one the numbers say is working. For
+trial versions, moving one square over is a real difference and a new colour is not. His slide says Meta advises the same for ads
+(ideas that differ in message and format); we haven't checked that.

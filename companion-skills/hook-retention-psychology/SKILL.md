@@ -50,6 +50,13 @@ says who the girl is. We close every loop (the rule above), so ours ends on the 
 
 **The 5-part story in about 45 s (2026-11-25, @byjacksonsword).** Hook with a specific goal or problem; rising action (show the effort, most b-roll here); a second conflict that re-hooks (something goes wrong, the timeline shrinks); the climax where it is pulled off, on the music's lift; the resolution that pays it off. The second conflict is the part most people skip.
 
+**How long each part runs (2026-12-28, Muse send, Ponce de León Studio, read off the timeline of his own one-minute fiber
+film).** The conflict takes 0 to 8 s ("Fiber is the new protein"). Making it real takes 8 to 24 s, with things people already
+know on screen. The complication is one question and four seconds, 24 to 28 s: "But how do you sell that to everyone else?"
+The reveal runs 28 to 58 s, about half the film, and answers that exact question. The ask is the last few seconds. So the
+second conflict is a line, not a scene, and the time goes to the answer. In a 30 s video that is about 4, 8, 2, 14 and 2
+seconds. One film by one maker, so use it to check a storyboard, not as a rule.
+
 **Three in-person hooks, shot as one take each (2026-12-05, Muse send, TikTok @thecreatorquest_, a 23 s compilation
 of three viral clips).** All three are filmed in person, with no edit tricks, which is why they suit a campus. Each one
 is a different way to open a loop in the first frame:
