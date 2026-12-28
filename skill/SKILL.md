@@ -268,7 +268,7 @@ Studio site so every later film can use it. This is how the kit grows from real 
 
 **Other skills, and when (they never override this file):**
 - `remotion-best-practices`: Remotion API questions only. Ignore its "creating a video" route.
-- `remotion-captions`: the transcription mechanics only. We transcribe with WhisperX and place
+- `remotion-captions`: the transcription mechanics only. We transcribe with `npm run sentences` and place
   captions by our rules, not its centred-over-the-frame default.
 - `remotion-transitions`: `TransitionSeries` mechanics only. Its overshoot and flash recipes are
   not our taste.

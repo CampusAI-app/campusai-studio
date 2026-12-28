@@ -6,6 +6,11 @@ here and add `talking-heads.md`.
 ## Cutting
 - **Cut on what is said, not on a frame number.** Transcribe first, then anchor scenes, zooms
   and callouts to transcript phrases, so a re-recorded take or a trimmed pause re-times the edit.
+- **Someone talking for more than about 20 seconds: pick sentences first (2026-12-28, from a skill Jacob sent in Muse).**
+  `npm run sentences -- <video>` lists what was said as numbered sentences with their lengths. Show the person the list with
+  your picks and why, let them change it, then `--keep 6,7,9-12` makes the video in that order. Read the picks out loud as one
+  piece before you offer them: the first one has to make sense with nothing before it, and a cut must never change what the
+  person meant. It never touches the original. Each join can carry a faint tick, so put room tone or music under it.
 - Exact durations and frames for any clip: `npm run probe -- <file>`.
 - Cut dead air and false starts freely; never cut inside a word.
 - Footage goes in `studio/public/<film>/`, the brief names each file by path.
@@ -20,23 +25,22 @@ here and add `talking-heads.md`.
   uses the same order (`review.md`, step 3).
 
 ## Captions (word level)
-**Not set up yet (2026-10-23):** WhisperX is installed on no machine, Jacob's included, and the
-studio has no caption command. Until it does, captions come burned in from the person's own editor
-(CapCut, as Ashley's study spot cut did) and the studio keeps clear of them. The rules below are
-the target for when it is built.
+**The words and their times work now (2026-12-28).** `npm run sentences -- <video>` saves every word to
+`out/sentences/<video>.json`. It uses Apple's own speech model on a Mac with macOS 26 or newer, with nothing to install, and
+Whisper anywhere else (it installs itself once). There is still no command that draws captions on a video: build them in the
+film from that file, or have them burned in by the person's own editor (CapCut) and keep clear of them.
 
-Transcribe with **WhisperX** (`m-bain/whisperX`): a timestamp on every word, not every sentence.
-That difference is most of what separates produced captions from automatic ones.
-- One timing shape: lines, each with words `{ w, start, end, conf }` in seconds, saved to
-  `films/<name>/captions.json`; convert to frames only at the last step. Check low-confidence
-  words first.
+- One timing shape: lines, each with words `{ w, start, end }` in seconds, saved to
+  `films/<name>/captions.json`; convert to frames only at the last step. A timestamp on every word is most of what
+  separates produced captions from automatic ones.
+- **Read every line against the video before it is burned in.** The model gets names wrong ("missile business" was the Smith
+  School of Business). Add what it hears to `scripts/names.txt` once and it is fixed for everyone.
 - **Never highlight ahead of the voice.** Show the line dim up to 0.3 to 0.4 s before its first
   word, light each word from its exact start, return finished words to normal ink. A word held
   longer than 0.6 s lights over its first 0.4 s, so pauses never crawl. The wipe is the word drawn
   twice, the bright copy clipped to `inset(0 X% 0 0)`.
 - **Fix the aligner where it is late:** pull starts back on s, sh, f and th; keep a per-film table
-  of manual fixes with a reason each; spell our words phonetically for it (CampusAI, UMD, GPA,
-  Got60). Separate the voice from music first only when music sits under the speaker.
+  of manual fixes with a reason each. Separate the voice from music first only when music sits under the speaker.
 - An MP3 carries about 23 ms of encoder delay, visible on a word wipe: analyse WAV.
 - Caption placement: below the footage over a product; outside the face-safe zone over a person.
   Over a person, `PlacedCaptions` places each line clear of every face and the platform's buttons (talking-heads lane).
@@ -48,7 +52,7 @@ That difference is most of what separates produced captions from automatic ones.
 - Colour: match every clip to one look before anything else; never grade the product's own UI.
 
 ## Tools
-- WhisperX for transcription (the `remotion-captions` skill's whisper.cpp route is not ours).
+- `npm run sentences` for words and times (the `remotion-captions` skill's whisper.cpp route is not ours).
 - `video-use` (browser-use, MIT) is the candidate for automated talking-head cutting; NOT adopted.
   It needs the adoption gate (read in place, sandbox, security pass) and calls paid ElevenLabs
-  Scribe, so ask Jacob before using it.
+  Scribe, so ask Jacob before using it. `npm run sentences` now does the main job for free.

@@ -53,6 +53,9 @@ These parts default to our colours and fonts. In a copy, restyle them to the ref
 - **The look:** the background, colours, type, texture, how full the frame is.
 - **The motion:** how things come in, move and leave, the one signature move, the pace.
 - **The shape:** the beats in order, roughly how long each one is.
+- **The finish:** how much of the frame has real light, shade and texture, and how much of it never stops moving. Ask,
+  "would this still work if every shot were a flat card?" If it wouldn't, flat cards are the wrong build, so plan the depth and
+  light before the layout. This is the usual reason a copy looks blocky next to the original.
 - **What code can't copy:** real people and footage (the person films that themselves) and
   realistic generated people (an AI video tool, not the studio). Say this plainly when the video
   depends on it.

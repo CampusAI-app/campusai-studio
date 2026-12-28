@@ -1,0 +1,10 @@
+# What the speech model hears = what was said. One per line. Add one when it gets a name wrong.
+# Only things nobody would really say, because every match is changed.
+campus AI = CampusAI
+missile business = Smith School of Business
+smith school business = Smith School of Business
+van munching = Van Munching
+terp link = TerpLink
+test udo = Testudo
+mckelden = McKeldin
+D. Bailey = Dean Bailey
