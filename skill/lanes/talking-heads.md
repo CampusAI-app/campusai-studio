@@ -152,6 +152,11 @@ All three are in the kit (`import { DotGlobe, BehindWord, ReededTitle } from "..
   own keyword. The room darkens a little behind the type, fading out well above the cutout's bottom edge. Hold each beat
   its reading time; a fast talker gets one or two beats, not one per sentence. The kit had nothing like it (the Python
   renderer's `backdrop-word` is one fixed word with no timing).
+- **Words that stand in the room, five checks** (2026-12-29, DAWE's "5 steps", Instagram DhgjW0XBw8q, 27 s, via Muse). For a word behind someone in real
+  footage: (1) it leans the way the wall leans, (2) it stays put when the camera moves, (3) the person passes in front of it, (4) it is as soft as the wall
+  behind it, (5) it has the same grain as the footage. Miss one and it looks like a sticker. `BehindWord` does 3 and leaves out 4 and 5, which is right for
+  a graphic look and wrong for "it is really in the room". For that look, blur the word to match the wall and put grain over it last.
+  Also worth taking: what the graphics break stays broken. The arrow smashes a pillar at 2 s and the rubble is there in every shot after.
 - **Reeded title** (`ReededTitle`): a full-frame overlay of the closing words seen through vertical glass ribs, built from
   slices (each rib magnifies its own copy of the scene; no `backdrop-filter`). The glass slides in from the right in 8
   frames with a light streak, ribs relax from 2x to 1.32x as the type drifts under them; the small lead line (already

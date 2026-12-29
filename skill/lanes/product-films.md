@@ -124,6 +124,10 @@ capabilities as pills stacking under one phrase.
   the process and the result. Kit part `StoryboardVsFinal` wraps any film (boards are your own `Rough*` sketches, one per
   beat, or frozen washed-out frames as a quick fallback); keep the film's sound outside the part. Worked example
   `PostStoryboardFinal-4x5` stays local.
+  **The drawing beside the shot (2026-12-29, Miles Holden's wallet film, Instagram DhgzGiLgtAc, 15 s, via Muse).** Same idea, smaller: a pencil sketch sits
+  left of the finished shot the whole time and changes with it, with notes on it like "drop, drop, drop" and "tap, they fly out". Each sketch is one move, so it
+  doubles as the shot list. The film's own shape suits us: too many things pile up until they cover the screen (0 to 2.5 s), they swirl into a ring
+  (2.7 to 4.2 s), the ring bursts and one icon is left, and at the end each thing flies into it. Ours would be tabs and apps going into CampusAI.
 - **Constant motion** (2026-11-24, bemx.studio's Lovable promo, read frame by frame; Jacob: "you see how there's always
   something moving and to catch ur eye on"): a laptop in a dark room, the camera drifting by hand, a sticky note under the
   screen, and on the screen not one still second. The grammar, measured: an icon inside the sentence blooms to fill the
@@ -392,6 +396,13 @@ compositions `Template-LaptopPremiere-9x16` and `-4x5` in `laptop-premiere-entry
 `led` preset. Skill `/laptop-premiere`. Proof: `Motion/Dec 7 videos/Laptop premiere, our launch film on a purple LED
 laptop, proof, vertical (Dec 7).mp4`.
 
+**A second way to light the room (2026-12-29, EyesOn Studio's Google Maps film, Instagram DhgpXxCg9r1, 22.6 s, via Muse; Jacob: "Great vid").** One light
+washes the whole wall and changes colour the whole time: green, blue, violet, red, back to green, about 6 s a lap. **It does not change on the cuts**, it
+drifts across them, so a fast film feels calm. The desk is glossy and shows the screen upside down underneath. A hand taps a key at 0.6 s to start it.
+The film on the glass is worth copying too: one round light becomes the search bar, then a ring, and the ring turns edge-on and comes back as the map pin
+(5.4 to 7.0 s). A calm voice says one short line a beat, and each line is two or three words on screen ("Search / The area"). For us the shape that travels
+could be the Ask CampusAI bar: a dot, the bar, then the pin on the campus map. Not built.
+
 **When to use it.** When a full launch film already exists and the post should feel like someone found it playing on a
 laptop, not like an ad: the premiere of a launch film, a feature film shown to the people it is for, a school or partner
 "what if yours had one". The room carries the post; the film on the glass carries the story and ends on the logo.
@@ -494,6 +505,21 @@ How ours was made: a real campus photo as the first frame, ask the video model t
 it lands exactly on the photo. It came out wide because the photo was wide, so crop the photo to 9:16 first. About 28,000 ElevenLabs
 credits a clip, so ask before each one, and post with the AI label. Ours sinks past the horizon instead of looking down: next time ask for
 "camera pointing straight down" at the top of the rise. No model may draw our product, a sign or a seal. Our real screen comes after the landing.
+
+## A model on a table becomes the place: plan it grey first (2026-12-29, Niko Baratashvili's two Blender reels, Instagram DhXbIBrx0Zd 20 s and Dhe6oR0xH6d 24 s, via Muse; Jacob: "Can we do one of these around UMD campus but w campusAI components popping up?" and "They have people")
+Both were watched every 0.5 s with sound. The finished picture runs on top, the grey 3D plan underneath, on the same camera path.
+- **The shape:** a small model on a table (0 to 2.8 s), the camera dives into it (2.8 to 4.2 s), one unbroken flight at eye level past things that
+  matter, then up and out to see the whole of it. No cuts. The only trick is the dive: small becomes full size inside the blur while the camera looks down.
+- **Sound:** a held soft chord over the table, and the beat drops exactly as the camera dives (about 2 s in one, 3 s in the other).
+- **Speed comes from near things:** a column, a tree or a wall passes close to the lens between stops. The stops themselves are slow.
+- **People are pegs in the plan.** Plain capsules with no arms or legs, each standing where a person should be. The video model turns each one into a
+  person in that same spot. Limbs on the stand-ins make the motion stiff.
+- **What we have:** the flight round the real Maryland campus is built (on Jacob's Mac, `films/campus-flight/`): Van Munching with a job match, McKeldin Mall
+  with a club, Stamp with an event, Hornbake (where the Career Center is) with a resume suggestion. Real cards stand up like a page in a pop-up book as
+  the camera arrives, then all four show on the model at the end.
+- **To make it photoreal:** ElevenLabs' own pages say Happy Wan takes reference videos up to 45 s in total and Seedance 2.5 clips run to 30 s, with a video
+  reference guiding the camera path. **We have not tried it**, and it spends credits, so ask first. Send the grey plan WITHOUT the cards, then lay the real cards
+  on afterwards from the same camera. No model may draw our product, a sign or the words on a building.
 
 ## Sound
 Licensed tracks and 144 effects in `shots/audio/`. Cut to the beat with
