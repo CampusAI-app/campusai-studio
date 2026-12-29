@@ -6,6 +6,12 @@ brand" in `../SKILL.md`).
 
 ## Good
 
+- **`good/2026-12-24-team-post-product.jpg`** (the team post, Jacob's pick, Dec 24). One word as wide as the slide, the
+  team cut out on red, names on a black panel underneath. A lot of information that still reads in a second.
+- **`good/2026-12-22-chat-whole-screen.jpg`** (the Chat post). Three short lines with the last one in near-black, and the
+  whole laptop screen in light mode. The screen is never cropped.
+- **`good/2026-12-21-wrapped-cover.jpg`** (Fall 2026 Wrapped). Size does the work: the headline fills the width. The gold
+  and the Maryland M belong to Wrapped only.
 - **`good/2026-10-16-dashboard-laptop.jpg`** (Jacob, Oct 16). The look to match: the real
   dashboard on the near-black ground, one red glow behind it, the product big enough to read.
   The phone that sat next to it in the original was cropped out, because it showed Testudo and

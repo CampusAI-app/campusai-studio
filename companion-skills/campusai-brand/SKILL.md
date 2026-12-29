@@ -19,6 +19,33 @@ not a writing guide. What a post says is the writer's job; this is how it looks.
 swapped the logo? If yes, it is generic however clean it looks, and the fix is structural (the
 composition, the product, the crop), not colour.
 
+## Social posts (Instagram and LinkedIn posts, carousels, stories)
+
+This look leads. It comes from Fall 2026 Wrapped, the team post and the Chat post, and Jacob called it "our new design
+system for now, or theme" (Dec 22) and had the brand kit rebuilt on it (Dec 24). **See it, copy the colors and download
+the backgrounds and logos at https://campusai-brand.vercel.app.** Finished posts: https://campusai-post-templates.vercel.app.
+It replaces the colour, type and ground sections further down for these posts only.
+
+| Part | What it is |
+|---|---|
+| Backgrounds | Red `#E21833` and near-black `#0d0709`, switching slide to slide. Always with the blurred contour texture, never flat |
+| Headline | Archivo, weight 900, `font-stretch:125%`, `letter-spacing:-.05em`, line height .93. As wide as the slide, up to about 200px on 1080 |
+| The colored line | One whole line of the headline: `#0d0709` on red, `#FF2F4B` on black. The rest is white |
+| Support | One plain line about the student. Weight 600, `font-stretch:108%`, about 34px, never under 27px |
+| Logo | `assets/campusai-logo-allwhite.svg`, 46px high at 64, 60. All white, because the red spark disappears on red |
+| Name cards | Solid red or white tiles, 26px corners, first name very large, the person cut out at the bottom right |
+
+- **One idea a slide.** A headline of two or three short lines, one line of support, one picture.
+- **People or a whole screen.** Real people cut out onto the color, never anything over a face, never someone added who was
+  not in the photo. Or the full phone or laptop from the demo, in **light mode**, never cropped or run off the edge.
+- **No Zodiak here** ("I don't like that font"). No gold, and no Maryland M beside the logo: those are Wrapped's. Campus
+  behind our own team in a real photo is fine, as in the team post.
+- **Posts borrowed from a trend look like the trend,** not like this: real photos, the trend's own fonts, our logo, one
+  light mention of us.
+- Start from `templates/social-post.html`. It draws the background and sizes the headline.
+
+**Everything else** (the website, decks, banners, posters, signage) keeps the look described below.
+
 ## Start here, every time
 
 1. **Look at `references/`.** Open `references/README.md`, then look at the images it lists. The
@@ -30,13 +57,13 @@ composition, the product, the crop), not colour.
 3. **Decide the one thing that leads.** One headline, or one piece of the product, or one number.
    Never three equal things.
 
-## The brand
+## The brand (banners, decks, posters and signage)
 
 ### Logo
 - Files in `assets/`: `campusai-logo-white.svg` (on dark, the default), `campusai-logo.svg` (on light),
   `campusai-logo-white.png` and `campusai-logo-black.png` (large transparent PNGs for tools that
   cannot place an SVG, for print, or for sending), `campusai-spark.svg`
-  (the four-point spark on its own, for profile pictures, favicons and anywhere the wordmark would
+  (the four-point spark on its own, for favicons and anywhere the wordmark would
   be under about 24px tall).
 - The wordmark is lowercase **campusai** with the red spark over the i. Never retype it in a font,
   never recolour it, never stretch it, never put it in a box, circle or badge you drew.
@@ -93,10 +120,13 @@ product capture behind the glass: its coloured bars smear into dots.
 
 ### The product
 The product is the best image we have. Use it.
-- **Real screenshots only**, from the live demo (campusai-demo) in dark mode. `assets/product/` has
+- **Real screenshots only**, from the live demo (campusai-demo), dark for these and light for posts. `assets/product/` has
   a current one. Never a mockup, never a redrawn UI, never AI-generated screens.
-- Crop hard to the one part that makes the point (the daily brief, a job match, a chat answer).
-  A whole page shrunk down reads as nothing.
+- Show the full screen, not a zoomed crop of one card (Jacob, 2026-12-02: "I don't want a shrunken
+  version of the feature, I'd rather show the full screen"). Scroll the page so the feature sits at
+  the top of the frame. Zoom into one part only when the full page would show something not live yet.
+- Leave out what is not live yet. `templates/capture.mjs` takes those out of the menu for you (the list is in `demo.md`).
+- Improving a teammate's graphic means keeping their styling and changing only the content.
 - Real perspective is fine (a 3D tilt in CSS with `perspective`). A light glow behind it and a
   shadow falling away from the light.
 - No fake browser bars, window dots or drawn phone frames around it.
@@ -106,45 +136,9 @@ The product is the best image we have. Use it.
 
 ## Getting screenshots of the demo
 
-Anyone can take fresh screenshots of the real product. The demo is public and needs no sign-in:
-**https://campusai-demo.vercel.app**. Nothing you press there changes anything, so click around freely.
-
-**Pages worth shooting**
-
-| Page | Address | The part to crop |
-|---|---|---|
-| Dashboard | `/` | The daily brief card (Your week, Worth a look) |
-| Resume Review | `/career?view=resume` | The score ring and "How a recruiter reads this", or one suggestion |
-| Job Match | `/career?view=jobs` | One job with its match reason. The first job's reason names Sandy Spring, so pick another |
-| Events | `/events` | Two or three event cards |
-| My Calendar | `/calendar` | The week grid |
-| Academic planner | `/academics/planner` | One semester column |
-| Chat | Ask CampusAI on the dashboard | A question and its answer |
-
-**By hand, in any browser (Claude on the web, ChatGPT, anyone)**
-1. Open the demo in Chrome and switch to dark mode with the moon icon next to Maya Chen at the bottom
-   of the sidebar. Always dark.
-2. Make the window about 1440 wide and keep the browser zoom at 100%.
-3. Take only the part you need, as sharp as possible:
-   - Best: Chrome DevTools (Cmd+Option+I on a Mac, Ctrl+Shift+I on Windows), click the arrow tool,
-     click the card you want, then right-click its line in the Elements panel and choose
-     "Capture node screenshot". You get exactly that card, at full sharpness, with nothing around it.
-   - Quick: Cmd+Shift+4 and drag on a Mac (a Retina screen gives a sharp 2x image), or
-     Win+Shift+S on Windows.
-4. Save it as PNG. Never screenshot a screenshot, never stretch it up, never use a phone photo of a screen.
-
-**In Claude Code, inside the studio**
-`node templates/capture.mjs <page> <out.png> [width] [height] [--full]` opens the demo headless, in
-dark mode, and saves a sharp 2x PNG, for example `node templates/capture.mjs / out/dashboard.png`.
-For a recording of a whole path through the demo, the studio has `npm run flow`.
-
-**What to keep out of the frame**
-- The red Maryland M next to the logo in the sidebar. Crop the sidebar off, or crop it to start below the logo.
-- The campus photos on the dashboard's Ask CampusAI cards (one is the Testudo statue). Crop to the
-  daily brief, or to the card text only.
-- The Sandy Spring internship anywhere on Maya's profile or resume.
-- The mobile app. It is parked; use the web product.
-- Anything mid-load: wait until the page settles before you shoot.
+Everything about it is in **`demo.md`** in this folder: which features can be posted today, how to take a clean picture or a
+recording, and what never goes in one. The tool is `templates/capture.mjs`. It takes light pictures, for posts. Add `--dark` for
+banners, decks and films. For a recording of a whole path through the demo, the studio has `npm run flow`.
 
 ## What makes it look designed
 
@@ -182,7 +176,7 @@ For a recording of a whole path through the demo, the studio has `npm run flow`.
 Build every graphic as **HTML and CSS at the exact pixel size**, with real layers: the logo as the
 file, the words as live text, the product as the real screenshot. Then export it as a PNG at 2x.
 
-- **In Claude Code (inside the studio):** copy `templates/linkedin-banner.html`, change it, and run
+- **In Claude Code (inside the studio):** copy the template for the job, change it, and run
   `node templates/render.mjs <file.html> <out.png> <width> <height>`.
 - **In Claude on the web:** build it as an HTML artifact at the exact size, then screenshot it at
   2x or ask for a PNG export.
@@ -190,7 +184,7 @@ file, the words as live text, the product as the real screenshot. Then export it
   texture with no words, no logo, no faces, no hands and no UI. Put the logo, type and real
   product on top yourself (HTML, Figma or Canva).
 
-`templates/linkedin-banner.html` is the worked example. Read its comments before making a new one.
+`templates/social-post.html` is the start for a post, `templates/linkedin-banner.html` for a banner. Read the comments first.
 
 ## Sizes
 
@@ -198,12 +192,12 @@ file, the words as live text, the product as the real screenshot. Then export it
 |---|---|---|
 | LinkedIn profile banner | 1584 x 396 | The profile photo covers the bottom left (about x 40 to 380, y 180 down). Keep it empty. |
 | LinkedIn company cover | 1128 x 191 | Very short. Logo and one line, nothing else. |
-| LinkedIn or Instagram post | 1080 x 1350 (4:5) | Read at thumbnail size first. |
+| LinkedIn or Instagram post | 1080 x 1350 (4:5) | Uses the social look above. Read at thumbnail size first. |
 | Story or Reel cover | 1080 x 1920 | Top 250px and bottom 300px are covered by the app. |
 | X header | 1500 x 500 | Profile photo bottom left again. |
 | Slide | 1920 x 1080 | |
 | YouTube thumbnail | 1280 x 720 | Huge type or none. |
-| Profile picture | 400 x 400 | The spark alone, centred on the ground. Never the full wordmark. |
+| Profile picture | 1024 x 1024 | Always `assets/campusai-profile-picture.png`: the full wordmark on black with gold and red light, the same as Instagram, LinkedIn and the phone app. Never the spark alone, never a C. |
 
 ## Before it goes out
 
@@ -211,7 +205,7 @@ file, the words as live text, the product as the real screenshot. Then export it
 2. The one test: could it be another company's with the logo swapped?
 3. Run down the AI tells table. Any hit gets fixed.
 4. Logo is the real file, not retyped or recoloured. Name spelled CampusAI.
-5. No blue, no em dashes, no monospace, no Maryland imagery, no invented numbers.
+5. No blue, no em dashes, no monospace, no invented numbers. No Maryland imagery, apart from what the social section allows.
 6. Compare it to `references/good/`. Does it sit next to them without looking like it came from
    somewhere else?
 

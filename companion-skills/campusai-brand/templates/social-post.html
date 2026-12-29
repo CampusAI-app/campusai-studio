@@ -1,0 +1,19 @@
+<!doctype html><!-- A CampusAI social slide, 1080 x 1350, in the look of Wrapped, the team post and the Chat post.
+Change the four things in SLIDE, then: node templates/render.mjs templates/social-post.html out.png 1080 1350
+Switch `red` from slide to slide. Put a cut-out person or a whole phone or laptop screen in `picture`. -->
+<meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=block">
+<style>*{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;overflow:hidden;position:relative;color:#fff;font-family:Archivo}canvas{position:absolute;inset:0;width:1080px;height:1350px}
+h1{position:absolute;left:54px;top:166px;font-weight:900;font-stretch:125%;letter-spacing:-.05em;line-height:.93;white-space:nowrap;width:max-content}
+#logo{position:absolute;left:64px;top:60px;height:46px}#pic{position:absolute;left:0;right:0;margin:auto;bottom:210px;max-width:960px;max-height:640px;border-radius:18px}
+#line{position:absolute;left:60px;right:60px;bottom:70px;font-size:34px;font-weight:600;font-stretch:108%;letter-spacing:-.015em;line-height:1.28;text-wrap:balance}</style>
+<body><img id="logo" src="../assets/campusai-logo-allwhite.svg" alt=""><h1></h1><img id="pic" alt="" hidden><p id="line"></p><script>
+const SLIDE = { red: true, headline: ["You ask.", "It checks.", "It answers."], line: "Ask on Job Match, finish on your dashboard.", picture: "" }; // the last headline line gets the color
+const { red, headline, line, picture } = SLIDE, H = document.querySelector("h1"), P = document.querySelector("#pic");
+document.body.style.background = red ? "#E21833" : "#0d0709"; H.innerHTML = headline.map((l, i) => i === headline.length - 1 && i ? `<span style="color:${red ? "#0d0709" : "#FF2F4B"}">${l}</span>` : l).join("<br>"); document.querySelector("#line").textContent = line; if (picture) { P.src = picture; P.hidden = false; }
+/* the background: the same recipe the posts use */
+const n = red ? 7 : 4, pm = [...Array(512)].map((_, i) => { const x = Math.sin((i % 256) * 127.1 + n * 31.7) * 43758.5453; return x - Math.floor(x); }), vn = (x, y) => { const a = Math.floor(x), b = Math.floor(y), f = x - a, g = y - b, u = f * f * (3 - 2 * f), w = g * g * (3 - 2 * g), h = (i, j) => pm[((i & 255) * 57 + (j & 255) * 131) & 511]; return (h(a, b) * (1 - u) + h(a + 1, b) * u) * (1 - w) + (h(a, b + 1) * (1 - u) + h(a + 1, b + 1) * u) * w; };
+const R = red ? [[0, 226, 24, 51], [.42, 226, 24, 51], [.5, 150, 8, 30], [.55, 226, 24, 51], [.66, 240, 70, 90], [.72, 226, 24, 51], [1, 190, 14, 40]] : [[0, 13, 7, 9], [.44, 13, 7, 9], [.54, 150, 12, 34], [.6, 226, 24, 51], [.66, 120, 8, 26], [.76, 13, 7, 9], [1, 13, 7, 9]];
+const c = document.createElement("canvas"); c.width = 540; c.height = 675; const x = c.getContext("2d"), im = x.createImageData(540, 675); for (let j = 0; j < 675; j++) for (let i = 0; i < 540; i++) { const t = .62 * vn(i / 150, j / 150) + .38 * vn(i / 70 + 9, j / 70 + 4); let k = 1; while (k < 6 && R[k][0] < t) k++; const a = R[k - 1], b = R[k], m = (t - a[0]) / (b[0] - a[0]), o = (j * 540 + i) * 4; for (let z = 0; z < 3; z++) im.data[o + z] = a[z + 1] + (b[z + 1] - a[z + 1]) * m; im.data[o + 3] = 255; } x.putImageData(im, 0, 0); c.style.cssText = "filter:blur(7px);transform:scale(1.04)"; document.body.prepend(c);
+/* the headline goes as wide as the slide, up to 190 px */
+document.fonts.load("900 100px Archivo").then(() => { H.style.fontSize = "100px"; H.style.fontSize = Math.min(190, 100 * 960 / H.offsetWidth) + "px"; });
+</script></body>
