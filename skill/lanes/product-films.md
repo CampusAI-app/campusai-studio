@@ -468,6 +468,20 @@ and mist (a blue strip becomes a waterfall), global illumination, volumetric clo
 lesson: shapes, then things that show scale, then light, then the finish. In the frames the biggest jumps were the architecture
 and the light, not the finish. Keep the camera path the same between versions, so a before and after reads at once.
 
+## A whole ad in Blender (2026-12-28, seungho__yeo's Mammoth Coffee spec ad, Instagram DhXMbFGhegO, 29 s, via Muse; Jacob: "How can we do this")
+He says Claude wrote it all in Blender, 720 frames, no AI video. Watched every 0.5 s and every 0.1 s at the joins; the sound was not heard.
+**Start with the idea, not the look** (Jacob, same day): the subject has to be about CampusAI and what it does, or it isn't worth making.
+- **One idea, and it is in the name.** The mammoth is inside the coffee. The film goes in to find it, it comes out at 13 s and is held for more
+  than 4 of the 29 seconds. The shots before it are about 2.5 s or less. So: say what is inside our thing before choosing a single shot.
+- **Every join is a way through something**, always moving forward: into the crack of a bean (1.0 to 1.5 s), out through a blown-out light
+  (2.9 to 3.0), down a tunnel into white (5.2 to 5.5), into the eye (17.8 to 18.1), out of a bright hole onto a cold glass (18.9 to 19.0).
+  Two unlike places feel like one move. Cut on the frame that is all bright or all dark.
+- **One big moment, then slow motion.** Straight down on the drawing in the cup, it spins (12.2 to 12.9 s), the thing comes up while the
+  picture is still blurred, the camera drops to the side in half a second, and then everything hangs for 2 s so you can look at it.
+- **One small thing to find.** The mammoth's eye is a coffee bean, and the caption asks what it is made of.
+- **For us:** app screens are real captures standing in the 3D place. First the story, then grey blocks on the camera's path, then one
+  finished frame, then the film.
+
 ## One photo, one move (2026-12-28, Mondesire Labs' "clouds to zoom" and "speedster set" reels via Muse; Jacob: "I want some of these (mostly 1st) for UMD campus")
 The real photo is the LAST frame, and everything before it is the way there. Read off the frames:
 - **The drop** (clouds to zoom, about 6.8 s): open looking steeply DOWN through broken cloud at lit streets, already moving. Cloud
