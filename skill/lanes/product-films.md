@@ -535,7 +535,7 @@ Watched every 0.5 s, and every 0.1 s round the press, the build and the break-ou
   When a piece turns over, pin its picture to where it will land, or the picture slides while it moves.
 
 ## Finish after it's drawn, and start with three moods (2026-12-29, @yuliva1dez's cyberpunk city made with Claude and Blender, Instagram Dhg4qD7NETg, 39 s, via Muse; Jacob: "Should learn from this")
-Watched every 0.5 s, and every 0.1 s round four of the changes. The sound was not heard.
+Watched every 0.5 s, and every 0.1 s round four of the changes. Gemini heard the sound: no one speaks, one dreamy electronic track, no drop, no effects it could make out.
 - **Half the look never touches the 3D scene.** Of the 17 steps named on screen, nine are the scene and the air in it: blocks, buildings, the person,
   surfaces, light, signs, traffic, haze, rain. The last eight are done to the finished picture: contrast, colour, depth, light wrapping round edges,
   a wide soft glow, sign glow, lens smudges, last accents. So a note like "bluer" or "more mist" should not mean drawing the film again.
