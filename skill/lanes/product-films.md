@@ -534,6 +534,22 @@ Watched every 0.5 s, and every 0.1 s round the press, the build and the break-ou
   Maryland campus on its underside, then the buildings and trees come up. No car and no mascot: the thing being built has to be the student's own world.
   When a piece turns over, pin its picture to where it will land, or the picture slides while it moves.
 
+## Finish after it's drawn, and start with three moods (2026-12-29, @yuliva1dez's cyberpunk city made with Claude and Blender, Instagram Dhg4qD7NETg, 39 s, via Muse; Jacob: "Should learn from this")
+Watched every 0.5 s, and every 0.1 s round four of the changes. The sound was not heard.
+- **Half the look never touches the 3D scene.** Of the 17 steps named on screen, nine are the scene and the air in it: blocks, buildings, the person,
+  surfaces, light, signs, traffic, haze, rain. The last eight are done to the finished picture: contrast, colour, depth, light wrapping round edges,
+  a wide soft glow, sign glow, lens smudges, last accents. So a note like "bluer" or "more mist" should not mean drawing the film again.
+- **Save three things with every 3D frame:** the picture in linear light (EXR), a depth map (how far away each pixel is), and any lamp that matters
+  drawn by itself. Mood, mist and glow can then change in seconds.
+- **Three moods of one frame, before anything moves** (the creator's tip: ask for three versions, pick one, go forward with that). Draw one finished frame, make
+  three clearly different moods from it, and let the person pick. It comes before the 3 to 5 finished frames in the order.
+- **Each step controls one thing, and says so** ("controls the mood", "controls the distance"). Give notes and changes the same way, one step at a time.
+- **As a format:** the finished shot for under 4 s, then grey blocks, then a new layer about every 2 s on one camera. A layer arrives over what is already
+  there in about 0.3 s, never a cut. Our McKeldin film already has this shape, so don't make it twice.
+- **Ours, tried the same day (on Jacob's Mac, `films/_blender-kit/depth.py` and `after.py`):** the McKeldin night picture became clear night, blue hour and
+  fog. The depth map took 8 seconds with the scene built, each mood about half a second. Turn the whole picture's colour as well as adding mist, or a
+  reflection keeps the old mood. Mist does not reach reflections, and none of this has been tried on a moving shot yet.
+
 ## Sound
 Licensed tracks and 144 effects in `shots/audio/`. Cut to the beat with
 `shots/method/music-beat-sync.md`, and let the song's sections set each shot's energy.

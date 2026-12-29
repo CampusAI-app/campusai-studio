@@ -132,3 +132,12 @@ joke. Before pitching, put each post already planned in its square. Two posts in
 however different they look. The next idea goes in an empty square that matters, or beside one the numbers say is working. For
 trial versions, moving one square over is a real difference and a new colour is not. His slide says Meta advises the same for ads
 (ideas that differ in message and format); we haven't checked that.
+
+**A reel that sends strangers to our profile (12/29, Muse send, @heydominik's "trial reel ads"; to try once, not proven).** Its only job
+is a follow. Three parts in this order: one student's exact problem, a bit of the help, then "look at our videos and follow". In the
+example that is about 7 seconds, 6 seconds and under 2. It suits a trial because only strangers see it.
+- **The bit of help is the real product answering**, never a hint that something good is on the profile. No "comment a word and I'll send it".
+- **The profile has to be ready first**, since that is where it sends people. Hold it until the three pinned posts are up (parked 12/23).
+- **Judge it on follows for every 1,000 views**, not on views. The two number cards shown work out to about 8 and 12. The reel doesn't say
+  where they came from, so that's a rough mark and not a target.
+- Run it beside a normal trial on the same problem. If the normal one brings as many follows, we don't need this kind.
