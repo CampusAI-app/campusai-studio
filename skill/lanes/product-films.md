@@ -521,6 +521,19 @@ Both were watched every 0.5 s with sound. The finished picture runs on top, the 
   reference guiding the camera path. **We have not tried it**, and it spends credits, so ask first. Send the grey plan WITHOUT the cards, then lay the real cards
   on afterwards from the same camera. No model may draw our product, a sign or the words on a building.
 
+## One press, and it builds itself on the keyboard (2026-12-29, Motion IA's "Blender & Claude code" reel, Instagram DhfV__AI-M2, 27 s, via Muse; Jacob: "We should do a vid like this where it's like computer / college got an upgrade")
+Watched every 0.5 s, and every 0.1 s round the press, the build and the break-out. The sound was not heard.
+- **One cause, one chain.** A key is pressed (1.8 s) and nothing after it needs explaining: lightning, the keys jump, one red key stands up (5.2 s),
+  the car builds out of it (5.5 to 14 s), it drives (15 s), it bursts through the screen (18.1 s) and it is outside. Each step is bigger than the last.
+- **The seed is a part of the place.** The red key is the first piece of the car, so the thing never "appears". Pick the seed first.
+- **The build is half the film,** about 8.5 of 27 s, on a camera that slowly circles at key height. Small parts first, big shells last, sparks where they meet.
+- **The way out is the screen.** The lid cracks into pieces in 0.1 s, the pieces keep flying in the next place for about 1 s, and the camera whips to the
+  side of the car while they do. The room is still visible behind it for half a second, so the two places overlap instead of cutting.
+- **What scale does:** keys the size of paving stones, a very soft background, the camera almost on the keys. That is what makes it feel small and real.
+- **Ours, tried the same day (on Jacob's Mac, `films/campus-upgrade/`):** the C key is pressed, the keys turn over and each one carries a piece of the real
+  Maryland campus on its underside, then the buildings and trees come up. No car and no mascot: the thing being built has to be the student's own world.
+  When a piece turns over, pin its picture to where it will land, or the picture slides while it moves.
+
 ## Sound
 Licensed tracks and 144 effects in `shots/audio/`. Cut to the beat with
 `shots/method/music-beat-sync.md`, and let the song's sections set each shot's energy.
