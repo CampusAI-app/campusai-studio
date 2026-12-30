@@ -279,3 +279,15 @@ the last second. Why it holds: you see that it is good before you see it, so 4 s
   cut to `/monitor-tour` or `/laptop-night` with real pages at that pace. Two shots, one caption, no voice.
 - The caption is about the viewer's situation, never praise for ourselves.
 - Do not copy: "comment BRAND" for a DM, or a hired reaction to something they never saw.
+
+## Bring the shots back as proof (2026-12-29, @jacksholdies's lazy artist reel via Muse; Jacob: "Great inspo")
+Watched all 52 s in frames, every half second (Instagram DhicEmMyzjk). The sound was not heard. For 28 s it plays as one person
+talking about their goals. **At 28 s the opening shot shrinks into a white-framed tile on black,** a cursor beside it, and a
+scan line wipes across it. Then two more shots you already watched come back the same way, about 2 s each, each with the
+same few words next to it on torn paper labels. The third one adds "Even this was". It works because you check your own memory: you already saw these.
+- **Also in it:** "explode" sits behind the head for 2.5 s, then the letters burst apart over about 1 s. The phone call at 5 s comes back
+  at 44 s as the ending, so the film closes where the story started.
+- **For us:** a student talks through a normal week. Then three moments from it come back as tiles, and beside each one is the
+  real CampusAI screen that helped with it: the club, the study hour, the job. The first half never names the app.
+- The tile has to be the same shot, uncut. A new shot proves nothing.
+- Do not copy: "comment 2027" for a link, or a person made with AI presented as a student.
