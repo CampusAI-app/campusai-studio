@@ -598,7 +598,9 @@ and have a person listen side by side before any becomes a cue.
 0.3 s, dry; ding 0.6 s, one pure bell; mouse click 0.15 s, a dry plastic tick; phone charging 0.8 s, two warm notes going up; Mac
 typing 0.9 s; gear 0.6 s of ratchet ticks; shutter 0.4 s; punch stop riser 0.7 s, then a hard stop; cinematic impact 2.4 s, deep.
 What makes them better than ours: each is one clean event with a sharp start and nothing under it. The four we lacked are now
-made from scratch (no licence to log) and wait on Jacob's ear. They are on his Mac, not in this repo yet.
+made from scratch (no licence to log) and in Jacob's sound library on his Mac since 2026-12-31, by his word:
+`shots/audio/sfx/riser/riser-metallic.wav`, `riser/riser-punch-stop.wav`, `ui/click-mouse-real.wav`, `ui/phone-charging.wav`. The files
+are not in this repo, and none is a cue yet.
 
 ## Remotion traps (learned on real films)
 - ANGLE is OFF (`remotion.config.ts`): it dropped whole layers out of frames after layout
