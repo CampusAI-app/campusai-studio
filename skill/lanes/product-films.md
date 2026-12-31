@@ -262,6 +262,18 @@ capabilities as pills stacking under one phrase.
   only. Its pieces work alone: `CarryLine`, `bentRect`, `Ring`, `strokeToRoad`. Nearest parts: `MorphChain` when the
   product's own boxes should morph, `InlineIcon` when an icon only needs to drop into a line. **Not ours yet:** the
   city built in 3D.
+- **Window cloud** (2026-12-31, @jilrock1's 16 s "2026 recap", Instagram DhlEVi3qiWO, via Muse, watched every 0.5 s and every
+  0.05 to 0.1 s at the joins; Jacob: "I want to make one like this"). **For showing a lot of work at once without a montage.** One
+  folder opens on a laptop and everything in it flies out and hangs in the room, playing. The camera whips from one to the next,
+  pulls back to the desk, and goes into the last one until it is the whole screen. No cuts. Measured: the title's letters fly out one
+  by one (0.8 to 1.2 s), the films burst out in 0.3 s, each is held about 1.5 s with a slow push, a whip is 0.5 s, the dive is 0.5 s.
+  **Three things make it work:** the room turns to a quiet grey grid while the films are on and gets its colour back at the end; only
+  the film being visited is in focus, so twenty others can be there without a mess; the last film has to be one worth ending on,
+  because it is what people are left with.
+  **Whose room it is matters.** The reel is a real desk, filmed. Ours is a built one, so for a film of a person swap in their own.
+  Kit part `WindowCloud` (`src/kit/effects/WindowCloud.tsx`, `--gl=angle`): give it a folder name, two title words, about six films, the
+  last film and some stills. Proof `WindowCloud-Proof-9x16`, 15 s, no sound, 9:16 only. It isn't a finished film: it has no story
+  yet, and needs one (what changed over the year, not only what was made). Nearest parts: `UIWorld`, `PostWall`, `OneTake`.
 - **One take** (2026-11-21, Ilias Miah's 22 s Kestrel notifications film, read frame by frame; Jacob: "I love how this
   video looks for motion design"). No cuts at all: the product's screens are planes floating at different depths in a
   pale void, tilted 3 to 5 deg with soft shadows, and one camera travels through them. Open on the whole tableau (a big
