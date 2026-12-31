@@ -152,6 +152,18 @@ a ground and a face no other style uses. Current set:
 | Rubber Hose | painted radial strokes, violet to magenta to brand red, checkered floors | Luckiest Guy |
 | Red Pen | aged ruled paper, blue-black and red ink, real pens | Homemade Apple, Rock Salt for the red answers |
 
+**A song line inside a screen they already use (2026-12-31, @nimanjames' Steph Curry lyric edit through Muse, Jacob: "this is
+so cool. If we can make one like this that would be insane"; watched with its sound).** Eighteen seconds, about fourteen lines,
+and every line is typed into a phone screen the viewer knows on sight: a music player, a YouTube row, an Instagram post, a lyrics
+page, a map. The words take the place of that screen's own words (the song title, the channel name, the caption), so a new
+picture every 1 to 1.5 s still reads. What to copy:
+- Each line starts exactly when it is sung, and the cut is the start of the next line. The hand-over is a fast blurred slide or
+  zoom in the direction the last screen was already moving.
+- One line in the middle gets something that isn't a screen (his clock, with the words bent round the dial), then back to screens.
+- It opens on black with one small thing and ends on one word, on black, held.
+For us the screens are ours and real: the chat, a job card, My Calendar, the campus map, a class row. **The song is not a
+blocker:** cut to the track, deliver it silent, and add the song inside Instagram when it's posted.
+
 **Words as things (2026-12-22, byeloya's lyric-video reel through Muse, Jacob: "Let's learn this video styles and add to
 studio").** The reel's one idea, in every look it shows: the word is never a caption, it is an object in the scene that
 somebody handles. Before setting a line as type, ask what the word could physically be. The ways seen in the reel, to
@@ -339,3 +351,10 @@ none of it is installed or run. Our rebuild is a Remotion composition built from
 - **Check it the reanimate way** (full method on Jacob's Mac in `Lucius/memory/motion-library.md`, "Rebuilding motion from a
   reference"): film ours the same way as theirs, fix the biggest gap, stop at five rounds, never
   loosen a bar. Start, end and length within 80 ms is the pass mark.
+
+**Liquid chrome (2026-12-31, Charles Liu's Liquid Logo reel through Muse; Jacob: "I want Lucius to make a video of CampusAi logo
+like this as a hype video for a launch").** What makes metal look liquid instead of grey: a silver body that goes from near
+white to charcoal, one dark core ringed white, then yellow, orange and blue, and the ring drifting slowly inside a shape that
+holds still. Two traps from building ours: two rings side by side read as eyes, so let each ring run off an edge as an arc; and a
+black ring touching the edge looks like a bite out of the shape, so keep a thin rim of light all the way round. Thick shapes only:
+our four-point star carries it, and the wordmark needs the camera close. First cut waits on Jacob's look before it becomes a part.

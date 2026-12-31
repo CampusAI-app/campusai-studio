@@ -593,8 +593,12 @@ CapCut, so they are likely CapCut library sounds, which we cannot lift. What we 
   a metallic riser, and a punch stop riser (a riser cut dead into one hit).
 - Already a rule: riser then impact closes a section (`shots/method/sound-design.md` 4.3), a click on the cut (`flash`).
 Next step: replace these from free, licence-logged sources (Mixkit, Pixabay), log each in `shots/audio/ATTRIBUTION.md`,
-and have a person listen side by side before any becomes a cue. The TikTok would not play without a sign-in, so these
-names come from Muse's frame pass.
+and have a person listen side by side before any becomes a cue.
+**Heard properly on 2026-12-31**, so here is what his sounds do: metallic riser 1.6 s, rising, glossy, cut clean; camera click
+0.3 s, dry; ding 0.6 s, one pure bell; mouse click 0.15 s, a dry plastic tick; phone charging 0.8 s, two warm notes going up; Mac
+typing 0.9 s; gear 0.6 s of ratchet ticks; shutter 0.4 s; punch stop riser 0.7 s, then a hard stop; cinematic impact 2.4 s, deep.
+What makes them better than ours: each is one clean event with a sharp start and nothing under it. The four we lacked are now
+made from scratch (no licence to log) and wait on Jacob's ear. They are on his Mac, not in this repo yet.
 
 ## Remotion traps (learned on real films)
 - ANGLE is OFF (`remotion.config.ts`): it dropped whole layers out of frames after layout
