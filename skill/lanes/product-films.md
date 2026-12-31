@@ -274,6 +274,18 @@ capabilities as pills stacking under one phrase.
   Kit part `WindowCloud` (`src/kit/effects/WindowCloud.tsx`, `--gl=angle`): give it a folder name, two title words, about six films, the
   last film and some stills. Proof `WindowCloud-Proof-9x16`, 15 s, no sound, 9:16 only. It isn't a finished film: it has no story
   yet, and needs one (what changed over the year, not only what was made). Nearest parts: `UIWorld`, `PostWall`, `OneTake`.
+- **Time windows** (2026-12-31, @byuidaho's 73 s "Peak editing. Peak campus.", Instagram DgX2PC_Bhsg, via Muse, watched every 0.5 s and every
+  0.1 s round four moves, sound heard by Gemini; Jacob: "Let's do this for a UMD video about campus"). **For showing off a place.** The camera
+  never moves. Pieces of the frame change instead: a rectangle is suddenly night, a strip is suddenly dusk, one building is the only colour in a
+  grey shot, or it builds itself out of the ground. Measured: night windows are hard cuts, 0.4 s on and 0.4 s off, one more rectangle each time;
+  a strip opens from the middle to a third of the frame in 0.8 s, waits, then takes the frame in 0.4 s; a building rises middle first (0.7 s), then
+  its sides, with 0.3 s of rest between; a label is a thin line out of the building, then its name.
+  **It works because both versions are the same framing.** So film each spot twice, by day and after dark, from marked tripod feet, camera locked. A
+  colour change of one shot passes for a flash or a strip, but nobody walks through it and it isn't a real night. One trick per place, and a hard
+  cut to the next place. Small clicks and shutters land on the changes over a soft piano; nobody speaks. End wide from above with the name.
+  Kit part `TimeWindows` (`src/kit/effects/TimeWindows.tsx`: `NightFlashes`, `StripTakeover`, `RiseInPieces`, `Pane`, `Grey`, `Outline`, `PlaceLabel`).
+  Proof `TimeWindows-Proof-16x9`, 18.5 s, on photos of McKeldin, Tydings, Iribe and Shipley Field: clicks only, no music, 16:9 only. Not a finished film.
+  **Not built:** the key-shaped opening, the stamp frames and the diamond mirrors. Nearest parts: `CampusWalk`, `GreenScreen`.
 - **One take** (2026-11-21, Ilias Miah's 22 s Kestrel notifications film, read frame by frame; Jacob: "I love how this
   video looks for motion design"). No cuts at all: the product's screens are planes floating at different depths in a
   pale void, tilted 3 to 5 deg with soft shadows, and one camera travels through them. Open on the whole tableau (a big
